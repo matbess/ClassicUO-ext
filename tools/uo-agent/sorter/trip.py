@@ -63,6 +63,8 @@ class Trip:
         self.taken = set()        # backpacks taken from the spare backpacks chest
         self.scissors = None      # (serial, chest, x, y) while borrowed
         self.carrying = set()     # what this load carries
+        self.carried_bags = []    # loot bags in his pack, to go to the spare backpacks chest once emptied
+        self.stowed = set()       # loot bags put away
         st = self.b.status()
         self.pack = st['backpack']['serial']
         self.spine = self.site.route(DEPOT, (S.TABLE_BEHIND[0], S.TABLE_BEHIND[1], 'g'), self.open_blocked())
@@ -178,8 +180,10 @@ class Trip:
         """As few standing spots as reach these (x, y, z) spots, the walkway's first."""
         return self.site.cover(spots, self.spine, self.w.blocked())
 
-    def go(self, stand, what=''):
-        self.w.go(stand, what)
+    def go(self, stand, what='', reach=None):
+        """To a standing spot; a tile off will do when everything in `reach` (spots) is still in reach from there."""
+        accept = (lambda h: all(self.site.reaches(h, sp) for sp in reach)) if reach else None
+        self.w.go(stand, what, accept=accept)
 
     def reach(self, serial):
         """Walk within reach of a container (and of everything it's in), by the plan's spot for a castle chest."""
@@ -543,6 +547,9 @@ class Trip:
             load = self.load_up(bags)
             if load:
                 self.walk_out(load)
+            if self.carried_bags and self.dests:
+                self.go(DEPOT, 'back to the dump chests')
+                self.put_away_bags(self.carried_bags)
             if not load or len(self.dests) == before:  # nothing more he can do anything with: say what's left
                 self.report['left where it was'] += [self.name_of(s) or s for s in self.dests]
                 break
@@ -550,11 +557,16 @@ class Trip:
                 self.go(DEPOT, 'back to the dump chests')
         self.put_away_bags(bags)
 
+    def inside(self, bag):
+        """The loot still to deliver that's in this bag (or the bags in it)."""
+        return [x for x in self.dests if bag in self.holders(x)]
+
     def load_up(self, bags):
-        """Into his pack: what's left, as much as he can carry, the farthest-bound first (they share the long walk).
-        The load is chosen first, by weight, keeping room for the empty backpacks its new bags need; then those
-        backpacks, then the things. Never over his maximum: what would take him over goes back where it was
-        (2026-11-26: the reagents took him to 415/390). Returns the serials carried."""
+        """Into his pack: what's left, as much as he can carry. Whole loot bags where they fit (one move, and the
+        bag's things come along without his client losing them), the farthest-bound first; a bag too heavy, piece
+        by piece. Room is kept for the empty backpacks the load's new bags need. Never over his maximum: what would
+        take him over goes back where it was (2026-11-26: the reagents took him to 415/390). Returns the serials of
+        the things now carried."""
         st = self.b.status()
         room = st['weightMax'] - st['weight']
 
@@ -567,44 +579,52 @@ class Trip:
                 return 0
             stands = self.site.stands_for(self.spot(self.chest_of(r[0]) if not r[2] else r[0]))
             return max((self.far(x) for x in stands), default=0)
-        chosen, new = [], set()
-        for s in sorted(self.dests, key=far, reverse=True):
-            it = self.items.get(s)
-            if it is None:
-                continue
-            if self.carried(s):
-                chosen.append(s)
-                continue
+
+        def new_bag(s):
             r = target(s)
-            bag = (r[0], r[2]) if r and r[2] else None
-            extra = BAG_WEIGHT * 1.2 if bag and bag not in new and len(new) >= len(self.empties) else 0
-            w = I.weight(it) * 1.15 + extra  # the estimate can be short (the test castle's are up to 15% light)
-            if w > room:
-                continue
-            room -= w
-            chosen.append(s)
-            if bag:
-                new.add(bag)
+            return (r[0], r[2]) if r and r[2] else None
+        new = {b for b in map(new_bag, [s for s in self.dests if self.carried(s)]) if b}
+        room -= BAG_WEIGHT * 1.2 * max(0, len(new) - len(self.empties))
+
+        def est(serials):
+            return sum(I.weight(self.items[x]) * 1.15 for x in serials if x in self.items)
+
+        # whole bags, the ones going farthest first; then single pieces from what's left
+        whole, pieces = [], []
+        outer = [b for b in bags if b != USER_LOOT_BAG and not self.carried(b) and self.inside(b)]
+        for bag in sorted(outer, key=lambda b: max(far(x) for x in self.inside(b)), reverse=True):
+            inner = self.inside(bag)
+            more = {x for x in map(new_bag, inner) if x} - new
+            w = est(inner) + BAG_WEIGHT * (1 + 1.2 * len(more))
+            if w <= room:
+                whole.append(bag)
+                new |= more
+                room -= w
+        loose = [x for x in self.dests if not self.carried(x) and not any(h in whole for h in self.holders(x))]
+        for x in sorted(loose, key=far, reverse=True):
+            more = {new_bag(x)} - {None} - new
+            w = est([x]) + BAG_WEIGHT * 1.2 * len(more)
+            if w <= room:
+                pieces.append(x)
+                new |= more
+                room -= w
         for _ in range(max(0, len(new) - len(self.empties))):  # the empty backpacks first
             i = self.empty_backpack()
             if i is None:
                 break
             self.move(i['serial'], self.pack)
             self.empties.append(i['serial'])
-        carried = []
-        for s in chosen:
-            if self.carried(s):
-                carried.append(s)
-                continue
-            self.known(s)
-            if self.move(s, self.pack) is None:
+        for bag in whole + pieces:
+            self.known(bag)
+            if self.move(bag, self.pack) is None:
                 break
             st = self.b.status()
-            if st['weight'] > st['weightMax']:
-                self.move(s, self.items[s]['bag'])  # heavier than it looked: back it goes, for the next load
+            if st['weight'] > st['weightMax']:  # heavier than it looked: back it goes, for the next load
+                self.move(bag, self.bag_holder.get(bag) or self.items[bag]['bag'])
                 break
-            carried.append(s)
-        return carried
+            if bag in whole:
+                self.carried_bags.append(bag)
+        return [x for x in self.dests if self.carried(x)]
 
     def empty_backpack(self):
         """An empty plain backpack from the spare backpacks chest (he's in reach of it), or None."""
@@ -640,7 +660,7 @@ class Trip:
             if not spots:
                 break
             stand, reached = min(self.stand_for(list(spots)), key=lambda c: self.far(c[0]))
-            self.go(stand)
+            self.go(stand, reach=reached)
             for sp in reached:
                 for s in spots[sp]:
                     if s in self.dests and self.deliver(s, self.dests[s]):
@@ -653,26 +673,40 @@ class Trip:
         self.scissors_back()
 
     def put_away_bags(self, bags):
-        """The emptied loot bags to the spare backpacks chest (the user's own loot bag stays in his pack)."""
-        self.go(DEPOT, 'to the spare backpacks')
+        """The emptied loot bags (and the empty bags inside them) to the spare backpacks chest, beside the depot, or
+        the barrel once it holds 125 (the user, 2026-11-18). The user's own loot bag goes back in his pack, emptied
+        (the user, 2026-11-24: "that's my loot bag, leave it alone")."""
+        self.go(DEPOT, 'to the spare backpacks', reach=[self.spot(self.spare_chest())] +
+                [self.spot(c) for c in castle_site.intake(SIDE)])
         spare = self.spare_chest()
         self.look(spare)
-        for b in bags:
-            if b == USER_LOOT_BAG:  # emptied, the user's loot bag goes back in his pack (the user, 2026-11-24)
-                if not self.carried(b):
-                    self.known(b)
-                    self.move(b, self.pack)
-                continue
-            self.known(b)
-            left = self.look(b)
-            if left:
-                self.report['bags still holding things'].append(b)
-                continue
+
+        def away(b):
             if self.has_room(spare):
                 self.move(b, spare, *Layout(self.seen[spare], AREA).spot({'w': 30, 'h': 30, 'visible': [0, 0, 30, 30]}))
                 self.seen[spare].append({'serial': b})
             else:
                 self.move(b, S.BARREL)
+        for b in list(bags):
+            if b in self.stowed:
+                continue
+            if not self.carried(b):
+                self.known(b)
+            inner = [i for i in self.look(b) if I.kind(i) == 'container']
+            for i in inner:
+                if not self.look(i['serial']):
+                    away(i['serial'])
+            if b == USER_LOOT_BAG:
+                if not self.carried(b):
+                    self.move(b, self.pack)
+                continue
+            if self.look(b):
+                self.report['bags still holding things'].append(b)
+                continue
+            away(b)
+            self.stowed.add(b)
+            if b in self.carried_bags:
+                self.carried_bags.remove(b)
 
 
 def main():

@@ -55,39 +55,51 @@ class Walker:
         return b
 
     # ---- walking ----
-    def go(self, goal, what=''):
+    def go(self, goal, what='', accept=None):
+        """To goal, one straight leg at a time, the route worked out again from wherever each leg ends: the bridge's
+        ride stops a tile short of its last point, and the next leg starts from there (no step spent on that tile).
+        Only the last one is made exact, unless `accept(here)` says where he is will do (still in reach)."""
         goal = (goal[0], goal[1], goal[2] if len(goal) > 2 else 'g')
-        here = self.here()
-        if here == goal:
-            return
-        legs = self.site.way(here, goal, self.blocked())
-        if legs is None:
-            raise Stop(f"no way {what or 'to %d,%d' % goal[:2]} from {here[0]},{here[1]}")
-        for k, leg in enumerate(legs):
-            self.leg(leg, what, last=k == len(legs) - 1)
-
-    def leg(self, leg, what, last=False):
-        self.legs.append(leg)
-        if leg.kind == 'stairs':
-            for _ in range(2):
-                self.bridge.walk(leg.end[0], leg.end[1], 0)
-                if self.here()[:2] == leg.end:
-                    return
-            raise Stop(f"stuck on the stairs going {what} at {self.here()[:2]} (next {leg.end})")
-        r = self.bridge.travel(leg.waypoints())
-        here = self.here()
-        if here[:2] == leg.end and here[2] == leg.floor:
-            return
-        if here[2] == leg.floor and S.cheb(here, leg.end) <= 2:
-            self.bridge.walk(leg.end[0], leg.end[1], 0)  # the last tile or two: one plain step
+        for _ in range(60):
             here = self.here()
-            if here[:2] == leg.end:
+            if here == goal or accept and here[2] == goal[2] and S.cheb(here, goal) <= 1 and accept(here):
                 return
-            if last and S.cheb(here, leg.end) <= 1:
-                self.say(f'{leg.end[0]},{leg.end[1]} is taken; next to it at {here[0]},{here[1]}')
-                return
-        raise Stop(f"the way {what} stopped at {here[0]},{here[1]} ({r.get('stopped') or 'not there'}); "
-                   f"the leg was {leg.start} to {leg.end}")
+            legs = self.site.way(here, goal, self.blocked())
+            if legs is None:
+                raise Stop(f"no way {what or 'to %d,%d' % goal[:2]} from {here[0]},{here[1]}")
+            leg = legs[0]
+            self.legs.append(leg)
+            if leg.kind == 'stairs':
+                self.bridge.walk(leg.end[0], leg.end[1], 0)
+                if self.here()[:2] != leg.end:
+                    self.bridge.walk(leg.end[0], leg.end[1], 0)
+                    if self.here()[:2] != leg.end:
+                        raise Stop(f"stuck on the stairs going {what} at {self.here()[:2]} (next {leg.end})")
+                continue
+            if S.cheb(here, leg.end) == 1:
+                # one tile: a plain step (a ride to its last point stops a tile short, so it wouldn't move)
+                self.bridge.walk(leg.end[0], leg.end[1], 0)
+                if len(legs) > 1 and self.here()[:2] == leg.end:
+                    continue
+            else:
+                r = self.bridge.travel(leg.waypoints())
+                after = self.here()
+                if after[2] == leg.floor and S.cheb(after, leg.end) <= 1:
+                    continue
+                if after == here:
+                    raise Stop(f"the way {what} stopped at {here[0]},{here[1]} ({r.get('stopped') or 'no progress'}); "
+                               f"the leg was {leg.start} to {leg.end}")
+                continue
+            after = self.here()
+            if after[:2] != leg.end:
+                if S.cheb(after, leg.end) <= 1 and (accept is None or accept(after)):  # someone stands there
+                    self.say(f'{leg.end[0]},{leg.end[1]} is taken; next to it at {after[0]},{after[1]}')
+                    return
+                raise Stop(f"could not get onto {leg.end[0]},{leg.end[1]} going {what}: he is at {after[0]},{after[1]}")
+        raise Stop(f'too many legs on the way {what}')
+
+    def leg(self, leg, what, last=False):  # kept for callers that walk one leg
+        self.go((leg.end[0], leg.end[1], leg.floor), what)
 
     # ---- the table ----
     def table_at(self):

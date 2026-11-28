@@ -2,6 +2,7 @@
 import unittest
 
 import castle_plan
+import castle_site
 from sorter import items as I
 from sorter import rules as R
 from sorter import site as S
@@ -67,14 +68,26 @@ class TestASort(unittest.TestCase):
         c = self.castle
         wrong = []
         for s, it in self.loot.items():
-            if I.kind(it) == 'container' or s not in c.items and it['type'] and R.destination(it, '')[0] == 'trash':
-                continue
-            if s not in c.items:  # merged onto a pile, or trashed: checked by kind below
+            name = (c.items.get(s) or {}).get('name') or it.get('true_name') or it.get('name') or ''
+            d = R.destination(it, name)
+            if s not in c.items:  # trashed, cut, or merged onto a pile
+                if d[0] not in ('trash', 'cut', 'pile', 'bag', 'limit', 'smelt') or \
+                        d[0] in ('bag', 'limit') and not it.get('stackable') and d[1:2] != ('gems',) and \
+                        I.kind(it) != 'scroll' and d[0] != 'limit':
+                    wrong.append((name or it['type'], d, 'gone'))
                 continue
             chain = [x['serial'] for x in c.chain(s)]
             top = chain[-1] if chain else c.items[s]['parent']
-            if top in c.intake or c.carried(s):
-                wrong.append((s, it['type'], 'not put away'))
+            kind = {'bag': lambda: d[2], 'chest': lambda: d[1], 'pile': lambda: d[1], 'potion': lambda: d[1],
+                    'smelt': lambda: 'smelting', 'spares': lambda: 'supplies', 'backpacks': lambda: 'new backpacks',
+                    'limit': lambda: d[3]}.get(d[0], lambda: None)()
+            ok = kind and top in castle_site.targets(kind, 'east')
+            if d[0] == 'limit':
+                ok = ok or top in castle_site.targets('smelting', 'east')
+            if d[0] == 'backpacks' and s == world.LOOT_BAG:
+                ok = c.carried(s)
+            if not ok:
+                wrong.append((name or it['type'], d, PLAN.get(top, {}).get('what', top)))
         self.assertEqual(wrong, [])
 
     def test_nothing_is_left_over(self):
