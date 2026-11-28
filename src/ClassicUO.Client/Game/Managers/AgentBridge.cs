@@ -39,7 +39,7 @@ namespace ClassicUO.Game.Managers
     {
         private const int FIRST_PORT = 7780;
         private const int LAST_PORT = 7789;
-        private const int VERSION = 15; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18)
+        private const int VERSION = 16; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35)
         private const int GUARD_INTERVAL = 250;  // milliseconds between the guard's checks
         private const int GUARDS_GAP = 2000;     // milliseconds: no yelling for the guards more often than this
         private const int ALARM_FILE_INTERVAL = 1000;
@@ -844,6 +844,12 @@ namespace ClassicUO.Game.Managers
                     CheckNotHalted();
 
                     return UseSkill(GetRequiredInt(query, "id"), query.ContainsKey("target") ? GetSerial(query, "target") : 0, GetInt(query, "cursor", 0) != 0);
+
+                case "/statlock":
+                    RequireMethod(method, "POST");
+                    CheckNotHalted();
+
+                    return SetStatLock(query.TryGetValue("stat", out string stat) ? stat : "", query.TryGetValue("lock", out string lockName) ? lockName : "");
 
                 case "/dismount":
                     RequireMethod(method, "POST");
@@ -2537,6 +2543,36 @@ namespace ClassicUO.Game.Managers
             _world.TargetManager.Target(target);
         }
 
+        // game thread: one of the user's own characters the rules name in "aimAt" (training together: spells at a
+        // partner to raise his Resisting Spells, Eval Int on another), within range; null when the rules don't name it,
+        // so the caller's own checks apply
+        private Mobile CheckAimAt(uint serial, Rules rules, int range)
+        {
+            if (rules.AimAt.Count == 0)
+            {
+                return null;
+            }
+
+            Mobile m = _world.Mobiles.Get(serial);
+
+            if (m == null || !rules.AimAt.Contains(Hex(m.Serial)) && !rules.AimAt.Contains(m.Name ?? ""))
+            {
+                return null;
+            }
+
+            if (m.IsDestroyed || m.IsDead)
+            {
+                throw new BridgeException(409, "that character is dead or gone");
+            }
+
+            if (m.Distance > range)
+            {
+                throw new BridgeException(409, $"too far away ({m.Distance} tiles, the most is {range})");
+            }
+
+            return m;
+        }
+
         // game thread: one of the user's own characters the rules name as a patient (Isabel's ghost, for bandages),
         // alive or dead, within reach: a bandage reaches 1 tile on this server's era (2 from AOS on), and the server
         // says "You are too far away" itself, but nothing further than REACH is ever aimed at
@@ -2567,6 +2603,13 @@ namespace ClassicUO.Game.Managers
         // Never anything blue or green, so a fight can't make him a criminal or touch another player.
         private Mobile CheckFightTarget(uint serial, Rules rules)
         {
+            Mobile named = CheckAimAt(serial, rules, FIGHT_RANGE);
+
+            if (named != null)
+            {
+                return named;
+            }
+
             if (!rules.Fight)
             {
                 throw new BridgeException(403, "the rules don't let this character aim at creatures");
@@ -3463,6 +3506,71 @@ namespace ClassicUO.Game.Managers
         // a skill, and for one that asks for a target, the target: only ever one of the character's own mounts from
         // the rules (Animal Taming on a horse that has gone wild, the user 2026-11-02)
         // keepCursor: a skill that asks for targets (Provocation) leaves its cursor up, and /target answers it
+        private static string LockName(ClassicUO.Game.Data.Lock state)
+        {
+            return state == ClassicUO.Game.Data.Lock.Up ? "up" : state == ClassicUO.Game.Data.Lock.Down ? "down" : "locked";
+        }
+
+        // sets one of the character's own stat locks (str, dex or int: up, down or locked) and waits for the server to
+        // send the new state back (Bananas' Dex locked at 35 once snooping has raised it there; the user, 2026-11-28)
+        private byte[] SetStatLock(string stat, string lockName)
+        {
+            Rules rules = RequireRules();
+
+            if (!rules.StatLocks)
+            {
+                throw new BridgeException(403, "the rules don't let this character set its stat locks");
+            }
+
+            byte index = stat switch
+            {
+                "str" => 0,
+                "dex" => 1,
+                "int" => 2,
+                _ => throw new BridgeException(400, "stat= is str, dex or int")
+            };
+
+            ClassicUO.Game.Data.Lock state = lockName switch
+            {
+                "up" => ClassicUO.Game.Data.Lock.Up,
+                "down" => ClassicUO.Game.Data.Lock.Down,
+                "locked" => ClassicUO.Game.Data.Lock.Locked,
+                _ => throw new BridgeException(400, "lock= is up, down or locked")
+            };
+
+            Func<ClassicUO.Game.Data.Lock> current = () => index == 0 ? _world.Player.StrLock : index == 1 ? _world.Player.DexLock : _world.Player.IntLock;
+            WaitForActionSlot();
+
+            OnGame
+            (
+                () =>
+                {
+                    LogAction($"stat lock {stat} {lockName}", 0);
+                    GameActions.ChangeStatLock(index, state);
+
+                    return 0;
+                }
+            );
+
+            // the client sets the lock itself when it sends the request; the server's next status confirms it
+            bool set = WaitFor(() => current() == state, MOVE_TIMEOUT);
+
+            return OnGame
+            (
+                () => Json
+                (
+                    w =>
+                    {
+                        w.WriteStartObject();
+                        w.WriteString("stat", stat);
+                        w.WriteString("lock", LockName(current()));
+                        w.WriteBoolean("set", set);
+                        w.WriteEndObject();
+                    }
+                )
+            );
+        }
+
         private byte[] UseSkill(int skill, uint target = 0, bool keepCursor = false)
         {
             Rules rules = RequireRules();
@@ -3473,9 +3581,11 @@ namespace ClassicUO.Game.Managers
                 throw new BridgeException(403, "the rules don't allow that skill");
             }
 
-            if (target != 0 && !rules.Mounts.Contains(target))
+            bool atCharacter = target != 0 && OnGame(() => CheckAimAt(target, rules, TARGET_REACH) != null);
+
+            if (target != 0 && !atCharacter && !rules.Mounts.Contains(target))
             {
-                throw new BridgeException(403, "a skill is only aimed at one of the mounts in the rules");
+                throw new BridgeException(403, "a skill is only aimed at one of the mounts in the rules, or a character the rules name in aimAt");
             }
 
             if (_alarm != null)
@@ -3489,7 +3599,11 @@ namespace ClassicUO.Game.Managers
             (
                 () =>
                 {
-                    if (target != 0)
+                    if (atCharacter)
+                    {
+                        CheckAimAt(target, rules, TARGET_REACH);
+                    }
+                    else if (target != 0)
                     {
                         Mobile m = _world.Mobiles.Get(target) ?? throw new BridgeException(404, "that mount isn't nearby");
 
@@ -4267,6 +4381,12 @@ namespace ClassicUO.Game.Managers
             w.WriteNumber("manaMax", p.ManaMax);
             w.WriteNumber("weight", p.Weight);
             w.WriteNumber("weightMax", p.WeightMax);
+            w.WriteNumber("str", p.Strength);
+            w.WriteNumber("dex", p.Dexterity);
+            w.WriteNumber("int", p.Intelligence);
+            w.WriteString("strLock", LockName(p.StrLock));
+            w.WriteString("dexLock", LockName(p.DexLock));
+            w.WriteString("intLock", LockName(p.IntLock));
             w.WriteBoolean("warMode", p.InWarMode);
             w.WriteBoolean("mounted", p.FindItemByLayer(Layer.Mount) != null);
             w.WriteBoolean("hidden", p.IsHidden);
@@ -4853,6 +4973,7 @@ namespace ClassicUO.Game.Managers
             public readonly HashSet<ushort> DropOnGround = new HashSet<ushort>(); // carried kinds that may be put down at the character's feet (ore, when a dig overloads the miner)
             public readonly HashSet<ushort> UseOnGround = new HashSet<ushort>(); // kinds that may be double-clicked where they lie, within reach and inside the area (a pile of bandages)
             public readonly HashSet<string> Patients = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // the user's own characters an item's cursor may be aimed at (bandages), by name or serial
+            public readonly HashSet<string> AimAt = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // the user's own characters spells, skills and cursors may be aimed at, by name or serial (Icepick's Lightning at Bananas, Bananas' Eval Int on Machete: training together, the user, 2026-11-28)
             public readonly HashSet<string> Say = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // the only words the character may say ("bank")
             public readonly HashSet<int> Spells = new HashSet<int>(); // the only spells it may cast (32 is Recall)
             public readonly HashSet<int> Skills = new HashSet<int>(); // the only skills it may use (21 is Hiding)
@@ -4862,6 +4983,7 @@ namespace ClassicUO.Game.Managers
             public readonly HashSet<string> Vendors = new HashSet<string>(StringComparer.OrdinalIgnoreCase); // titles of the vendors it may buy from and sell to ("mapmaker")
             public readonly HashSet<ushort> Goods = new HashSet<ushort>(); // the only kinds it may buy or sell (blank and drawn maps)
             public int Spend; // the most gold one purchase may cost
+            public bool StatLocks; // may set its own stat locks (/statlock: Bananas' Dex locked at 35, the user, 2026-11-28)
             public bool Fight; // may aim skills and spells at creatures anybody may attack, and at itself, and walk without waiting
             public bool HandOver; // a command the user gives themselves (a step, a spell, a skill, a click, a target) stops all actions until /resume
             public bool PauseForPeople = true;
@@ -4953,6 +5075,7 @@ namespace ClassicUO.Game.Managers
                 ReadNumbers(root, "dropOnGround", n => rules.DropOnGround.Add((ushort)n));
                 ReadNumbers(root, "useOnGround", n => rules.UseOnGround.Add((ushort)n));
                 ReadStrings(root, "patients", rules.Patients);
+                ReadStrings(root, "aimAt", rules.AimAt);
                 ReadStrings(root, "ignorePeople", rules.IgnorePeople);
                 ReadStrings(root, "partners", rules.Partners);
                 ReadStrings(root, "say", rules.Say);
@@ -4987,6 +5110,11 @@ namespace ClassicUO.Game.Managers
                 if (root.TryGetProperty("fight", out JsonElement fight))
                 {
                     rules.Fight = fight.GetBoolean();
+                }
+
+                if (root.TryGetProperty("statLocks", out JsonElement statLocks))
+                {
+                    rules.StatLocks = statLocks.GetBoolean();
                 }
 
                 if (root.TryGetProperty("handOver", out JsonElement handOver))
@@ -5168,6 +5296,7 @@ namespace ClassicUO.Game.Managers
                 WriteList(w, "dropOnGround", DropOnGround, g => Hex(g));
                 WriteList(w, "useOnGround", UseOnGround, g => Hex(g));
                 WriteList(w, "patients", Patients, s => s);
+                WriteList(w, "aimAt", AimAt, s => s);
                 WriteList(w, "say", Say, s => s);
                 w.WriteStartArray("spells");
 
@@ -5189,6 +5318,7 @@ namespace ClassicUO.Game.Managers
                 WriteList(w, "doors", Doors, s => Hex(s));
                 WriteList(w, "keys", Keys, s => Hex(s));
                 w.WriteBoolean("fight", Fight);
+                w.WriteBoolean("statLocks", StatLocks);
                 w.WriteBoolean("handOver", HandOver);
 
                 if (Guard != null)
