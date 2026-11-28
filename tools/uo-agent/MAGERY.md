@@ -21,7 +21,9 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
   spell ... it will succeed more often and you get less experience gains from it ... use all the scrolls first ...
   Use them in order, so lighting, then energy bolt, then flamestrike. When the scrolls are out we move on to spells."
   Claude pointed out that, on the standard T2A difficulty, a Lightning scroll can't fail (so can't teach) above
-  about 34 Magery, and Icepick was at 38.8. `--scrolls useful` (Energy Bolt scrolls below 62.9, Flamestrike scrolls
+  about 34 Magery, and Icepick was at 38.8 (an inference: SKILLGAIN.md's "too easy means no gains" and the macro's
+  62.7 matching Lightning's top; not measured for Magery, and his base is 28.1 under the shown 38.8). Offered: test
+  15-20 Lightning scrolls on the first run and count fizzles and gains. `--scrolls useful` (Energy Bolt scrolls below 62.9, Flamestrike scrolls
   from 37.1 to 77.1) and `--scrolls ordered` (the user's order) are both there. **Waiting on the user's choice.**
 - **Bananas** "should just be standing there doing Evaluating Intelligence on Machete". He alternates that with
   **Snooping** on Machete's pack "until his Dex reaches 35, then he should stop doing that, we need to lock his dex
@@ -33,8 +35,11 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
 - **Icepick stops casting** "whenever Bananas HP <= 35 so he doesn't kill him". Bananas has 81 hits. Raised to
   **45** for now (the user: "We could raise it to 45 to be safer for now until we have more data"). The loop logs
   every hit (exact) per spell; decide the line from those numbers.
-- Offered, not yet answered: Machete heals at 60 so Icepick rarely waits (`--heal-at 60`); meditating to full
-  instead of casting at 55 (`--meditate-to full`, the default; `--meditate-to 55` is the macro's way).
+- **Machete bandages at 60** so Icepick rarely waits (the user, 2026-11-28: "Yes you can start bandaging at 60";
+  `--heal-at 60`, the default).
+- **Meditation as the macro does it** (the user, 2026-11-28: "Follow the macro for meditation"): cast at 55 mana
+  or more, otherwise meditate up to 55 (`--meditate-to 55`, the default). While Bananas is too low to cast at, he
+  meditates meanwhile.
 
 ## Safety
 
@@ -47,7 +52,7 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
 ## Running it
 
 ```
-python3 -I magery.py run [--scrolls useful|ordered] [--heal-at 45] [--stop-at 45] [--meditate-to full|55]
+python3 -I magery.py run [--scrolls useful|ordered] [--heal-at 60] [--stop-at 45] [--meditate-to 55|full]
 python3 -I magery.py stop        # after the actions under way
 python3 -I magery.py report
 ```

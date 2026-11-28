@@ -4,7 +4,7 @@ raises Resisting Spells from being hit, Eval Int on Machete and (until his Dex i
 and Machete bandages Bananas. Needs bridge 16 (build cuo-agent35): spells and skills aimed at the user's own
 characters ("aimAt"), and stats with their locks.
 
-  python3 -I magery.py run [--to 100] [--scrolls useful|ordered] [--heal-at 45] [--stop-at 45] [--meditate-to full]
+  python3 -I magery.py run [--to 100] [--scrolls useful|ordered] [--heal-at 60] [--stop-at 45] [--meditate-to 55]
   python3 -I magery.py stop      everyone stops after the action they are on; the command waits
   python3 -I magery.py report    casts, results, damage per spell, gains
   python3 -I magery.py rules     put the three rules files into the client
@@ -354,7 +354,8 @@ def caster(icepick, bananas, args, state):
         if not scroll:
             load_reagents(icepick, reagents)
         want = icepick.status()['manaMax'] if args.meditate_to == 'full' else int(args.meditate_to)
-        if icepick.status()['mana'] < mana:
+        # the macro: cast at 55 mana or more, otherwise meditate (and never below the spell's own cost)
+        if icepick.status()['mana'] < max(want, mana):
             meditate(icepick, max(want, mana))
         # never while Bananas is low: wait for Machete's bandage (meditating meanwhile)
         while not STOPPING.is_set():
@@ -553,9 +554,10 @@ def main():
     r = sub.add_parser('run')
     r.add_argument('--to', type=float, default=100.0)
     r.add_argument('--scrolls', choices=sorted(SCROLL_ORDER), default='useful')
-    r.add_argument('--heal-at', type=int, default=45)
+    r.add_argument('--heal-at', type=int, default=60)  # the user, 2026-11-28: "Yes you can start bandaging at 60"
     r.add_argument('--stop-at', type=int, default=45)
-    r.add_argument('--meditate-to', default='full', help='"full", or the mana to meditate up to (the macro: 55)')
+    r.add_argument('--meditate-to', default='55', help='the mana to meditate up to before casting, or "full" '
+                   '(the user, 2026-11-28: "Follow the macro for meditation": cast at 55 or more, else meditate)')
     sub.add_parser('stop')
     sub.add_parser('report')
     sub.add_parser('rules')
