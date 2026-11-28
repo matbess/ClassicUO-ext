@@ -3,7 +3,7 @@ import unittest
 
 import castle_plan
 from sorter import site as S
-from sorter.bridge import Bridge, UserHas
+from sorter.bridge import Bridge, Stop, UserHas
 from sorter.tests import world
 from sorter.trip import Trip
 
@@ -90,11 +90,50 @@ class TestStopping(unittest.TestCase):
         self.assertGreater(len(c.events('step')), steps)
         assert_done(self, c, report)
 
+    def test_any_other_stop_still_locks_the_table_on_the_way_out(self):
+        # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE": doors and the table always end locked
+        c = world.build()
+        c.people |= {(948, 2340), (949, 2340)}  # someone standing across the east walkway: no way to the dump chests
+        trip = trip_for(c)
+        with self.assertRaises(Stop):
+            trip.run(sort=True)
+        self.assertTrue(trip.report['STOPPED'])
+        t = c.items[S.TABLE]
+        self.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
+        self.assertEqual(c.here(), S.PARK)
+
+    def test_a_quiet_server_stops_everything_where_it_is(self):
+        # 2026-11-27 01:10: the server went quiet (423); the rule: stop and tell the user, resume only when they say
+        c = world.build()
+        c.faults.append((120, 'quiet', 'no answer after dropping 0x40954627'))
+        with self.assertRaises(Stop) as e:
+            trip_for(c).run(sort=True)
+        self.assertIn('no answer', str(e.exception))
+        sent = c.actions
+        self.assertTrue(c.halted)  # nothing resumed it
+        self.assertEqual(len([x for x in c.log if x[1] == 'step' and x[0] > c.time]), 0)
+
     def test_the_barrel_emptying_itself_is_carried_on_from(self):
         c = world.build()
         c.barrel_count = 47
         report = trip_for(c).run(sort=True)
         self.assertGreaterEqual(c.barrel_count, 50)
+        assert_done(self, c, report)
+
+
+class TestKeepRules(unittest.TestCase):
+    def test_a_gm_piece_fills_the_first_set_missing_it(self):
+        c = world.build(loot=False)
+        gm = next(s for s, e in PLAN.items() if e['what'] == 'GM armour sets')
+        sets = sorted((i for i in c.children(gm) if c.labels.get(i['serial'], '').startswith('bag: GM set ')),
+                      key=lambda i: c.labels[i['serial']])
+        self.assertTrue(sets)
+        bag = c.add({'graphic': '0x0E75', 'type': 'backpack', 'weight': 3}, parent=INTAKE[0])
+        piece = c.add({'graphic': '0x1413', 'type': 'platemail gorget', 'weight': 2,
+                       'name': 'an exceptional platemail gorget crafted by Icepick'}, parent=bag)
+        report = trip_for(c).run(sort=True)
+        holder = c.where(piece)
+        self.assertTrue(c.labels.get(holder, '').startswith('bag: GM set '), (holder, report.get('tell the user')))
         assert_done(self, c, report)
 
 

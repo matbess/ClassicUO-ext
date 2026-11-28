@@ -26,7 +26,7 @@ import castle_site  # noqa: E402
 from sorter import items as I  # noqa: E402
 from sorter import rules as R  # noqa: E402
 from sorter import site as S  # noqa: E402
-from sorter.bridge import Stop  # noqa: E402
+from sorter.bridge import Stop, UserHas  # noqa: E402
 from sorter.placement import AREA, BAG_AREA, Layout  # noqa: E402
 from sorter.walker import Walker  # noqa: E402
 
@@ -45,11 +45,15 @@ TOPUP = 250                    # the entrance reagent chest is kept at 250 of ea
 ENTRANCE = '0x406F2466'        # the user's secure entrance reagent chest, 938 2nd, by the window
 BACKUP = '0x4059020A'          # the user's own backup reagents chest by the forge, 2327 2nd: the first source
 BAGS_IN_BACKUP = {'0x0E75', '0x0E76'}  # looked in: backpacks and bags, never pouches (trapped) or boxes
+# a GM armour set's pieces, by the client's type names (sortbatch.SET_PIECES)
+SET_PIECES = {'ringmail gloves': 'gloves', 'ringmail sleeves': 'sleeves', 'chainmail leggings': 'leggings',
+              'chainmail tunic': 'tunic', 'platemail gorget': 'gorget', 'plate helm': 'helm', 'close helmet': 'helm',
+              'close helm': 'helm', 'helmet': 'helm', 'nose helm': 'helm'}
 
 
 class Trip:
     def __init__(self, bridge, site=None, say=print, save_label=None, names=None, estimates=None, state=None,
-                 save_state=None):
+                 save_state=None, record_chest=None):
         self.b, self.site, self.say = bridge, site or S.Site(), say
         self.w = Walker(bridge, self.site, say)
         self.save_label = save_label or (lambda serial, text: None)
@@ -58,6 +62,7 @@ class Trip:
         # the loot he has in his pack, kept across a stop so a run after it knows those are loot, not his own
         self.state = state if state is not None else {}
         self.save_state = save_state or (lambda state: None)
+        self.record_chest = record_chest or (lambda chest, items: None)
         self.opened = set()       # containers opened on this trip (his client knows them while they're near)
         self.seen = {}            # container -> its items as last seen
         self.parent_of = {}       # item -> the container he last saw it in
@@ -223,23 +228,46 @@ class Trip:
     # ---------------------------------------------------------------------------------------------------------
     # the trip
     def run(self, sort=True, topup=False):
-        self.w.enter()
-        if topup:
-            self.topup_take()  # he comes in at the forge end, where the backup chest is
-        if sort:
-            self.wand_on_the_way()
-        self.go(DEPOT, 'to the dump chests')
-        if topup:
-            self.topup_put()
-        if sort:
-            self.sort()
-        if self.dests:  # what's still to go (the top-up's surplus, back where it came from) on the way out
-            load = [s for s in self.dests if self.carried(s)]
-            self.walk_out(load)
-        if topup:
-            self.topup_report()
-        self.leave()
+        """The whole trip. A takeover or the bridge stopping (the server quiet) stops it where it is, nothing more
+        sent; any other stop still takes him out past the table and locks it (the table always ends locked down),
+        then says why."""
+        try:
+            self.w.enter()
+            if topup:
+                self.topup_take()  # he comes in at the forge end, where the backup chest is
+            if sort:
+                self.wand_on_the_way()
+            self.go(DEPOT, 'to the dump chests')
+            if topup:
+                self.topup_put()
+            if sort:
+                self.sort()
+            if self.dests:  # what's still to go (the top-up's surplus, back where it came from) on the way out
+                self.walk_out([s for s in self.dests if self.carried(s)])
+            if topup:
+                self.topup_report()
+            self.record()
+            self.leave()
+        except UserHas:
+            raise
+        except Stop as e:
+            if str(e).startswith('the bridge stopped'):
+                raise
+            self.report['STOPPED'].append(str(e))
+            try:
+                self.leave()
+            except Stop as e2:
+                self.report['STOPPED'].append(f'and on the way out: {e2}')
+            raise
         return self.report
+
+    def record(self):
+        """What the castle chests hold now, for layout.json (read from his client; nothing is sent)."""
+        for c in list(self.seen):
+            if c in PLAN:
+                got = self.b.contents(c)
+                if got is not None:
+                    self.record_chest(c, got['items'])
 
     def leave(self):
         self.w.leave()
@@ -538,6 +566,8 @@ class Trip:
         if kind == 'return':  # the top-up's surplus: onto its pile in the chest (or bag) it came from
             pile = self.pile_in(dest[1], item) if dest[1] in self.seen else None
             return (dest[1], pile, None)
+        if kind == 'sets':  # a GM set bag in the GM armour sets chest: which one is seen when he's there
+            return (castle_site.targets('GM armour sets', SIDE)[0], None, None)
         if kind == 'cut':  # where the scissors are: the tools chest by the forge
             return (castle_site.targets('tools', SIDE)[0], None, None)
         if kind == 'limit':
@@ -588,6 +618,8 @@ class Trip:
         self.known(serial)
         if dest[0] == 'cut':
             return self.cut(serial)
+        if dest[0] == 'sets':
+            return self.set_piece(serial)
         for _ in range(3):
             r = self.resolve(serial, dest)
             if r is None:
@@ -649,6 +681,29 @@ class Trip:
                 self.dests[i['serial']] = R.destination(i)
                 self.carrying.add(i['serial'])
         return True
+
+    def set_piece(self, serial):
+        """A GM piece into the first GM set bag that hasn't got one like it (sortbatch, "GM armour sets"); none
+        missing it: to the user ("needs your decision"), since a new set is theirs to start."""
+        chest = castle_site.targets('GM armour sets', SIDE)[0]
+        item = self.items.get(serial) or {}
+        kind = SET_PIECES.get(' '.join(item.get('type', '').split()).lower())
+        labels = self.labels()
+        sets = sorted((i for i in self.look(chest) if labels.get(i['serial'], '').startswith('bag: GM set ')),
+                      key=lambda i: labels[i['serial']])
+        for bag in sets:
+            pieces = {SET_PIECES.get(' '.join(i.get('type', '').split()).lower()) for i in self.look(bag['serial'])
+                      if 'exceptional' in (i.get('name') or self.name_of(i['serial'])).lower()}
+            if kind not in pieces:
+                x, y = Layout(self.seen[bag['serial']], BAG_AREA).spot(item.get('art') or
+                                                                       {'w': 30, 'h': 30, 'visible': [0, 0, 30, 30]})
+                if self.move(serial, bag['serial'], x, y):
+                    self.say(f"{self.name_of(serial)} -> {labels[bag['serial']]}")
+                    return True
+        self.dests[serial] = ('chest', 'needs your decision')
+        self.tell(f'a GM {kind or "piece"} no set is missing ({self.name_of(serial)}): in "needs your decision"')
+        return self.deliver(serial, self.dests[serial]) if self.site.reaches(
+            self.w.here(), self.spot(castle_site.targets('needs your decision', SIDE)[0])) else False
 
     def scissors_back(self):
         if self.scissors and not any(d[0] == 'cut' for s, d in self.dests.items() if s in self.carrying):
@@ -859,18 +914,75 @@ class Trip:
                 self.carried_bags.remove(b)
 
 
+STATE = os.path.expanduser('~/claude/uo-agent-work/castle/trip-state.json')
+LOGS = os.path.expanduser('~/claude/uo-agent-work/castle')
+
+
+def show(report):
+    """The report for the session to pass on (it leads with anything the user must hear)."""
+    lines = []
+    for k in ('STOPPED', 'tell the user', 'NO ROOM', 'could not put away', 'left where it was',
+              'bags still holding things', 'needs your decision'):
+        if report.get(k):
+            lines.append(f"{k.upper()}: " + '; '.join(map(str, report[k])))
+    for k, v in report.items():
+        if k == 'reagent top-up':
+            lines.append('REAGENT TOP-UP (entrance chest, and the backup chest left):')
+            lines.append(f"  {'reagent':15} {'before':>6} {'backup':>6} {'main':>6} {'now':>6} {'short':>6} {'backup left':>12}")
+            for r in v:
+                lines.append(f"  {r['reagent']:15} {r['before']:6} {r['from backup']:6} {r['from main']:6} {r['now']:6} "
+                             f"{r['short']:6} {r['backup left']:12}")
+        elif k not in ('STOPPED', 'tell the user'):
+            lines.append(f'{k}: {len(v)}' + (': ' + '; '.join(map(str, v)) if k in ('trash', 'chest', 'ID wand',
+                                                                                    'in his pack for the tools room (tools_room.py put)') else ''))
+    return '\n'.join(lines)
+
+
 def main():
+    import time
     import uo
     import razor
+    import layout as layout_mod
+    args = sys.argv[1:]
+    sort, topup = '--sort' in args or not args, '--topup' in args
     info = uo.find_bridge('Clem')
+    st = uo.call(info, 'GET', '/status')
+    if st.get('takenOver') or st.get('halted'):
+        sys.exit(f"Clem isn't ours to drive: {st.get('takenOver') or st.get('halted')} (the user hands him back: "
+                 "uo --char Clem handback)")
+    import castle
+    if not castle.inside((st['x'], st['y'])):
+        sys.exit(f"Clem isn't inside the castle ({st['x']},{st['y']}): castle.py in first")
     razor.install(uo, info)
+    log = open(os.path.join(LOGS, time.strftime('trip-%Y%m%d-%H%M.log')), 'a', encoding='utf-8')
+
+    def say(text):
+        line = time.strftime('%H:%M:%S ') + text
+        print(line, flush=True)
+        log.write(line + '\n')
+        log.flush()
+    try:
+        state = json.load(open(STATE, encoding='utf-8'))
+    except (OSError, ValueError):
+        state = {}
+
+    def save_state(st):
+        with open(STATE, 'w', encoding='utf-8') as fh:
+            json.dump(st, fh)
     from sorter.bridge import Bridge
-    b = Bridge(lambda m, e, **p: uo.call(info, m, e, **p), labels=uo.load_labels)
+    b = Bridge(lambda m, e, **p: uo.call(info, m, e, **p), labels=uo.load_labels, say=say)
     layout = json.load(open(os.path.join(TOOLS, 'layout.json'), encoding='utf-8'))
-    trip = Trip(b, save_label=uo.save_label, names=uo.load_names,
-                estimates={s: e.get('items', 0) for s, e in layout.items()})
-    report = trip.run(sort='--sort' in sys.argv or len(sys.argv) == 1, topup='--topup' in sys.argv)
-    print(json.dumps(report, indent=1))
+    trip = Trip(b, say=say, save_label=uo.save_label, names=uo.load_names,
+                estimates={s: e.get('items', 0) for s, e in layout.items()}, state=state, save_state=save_state,
+                record_chest=layout_mod.record)
+    try:
+        report = trip.run(sort=sort, topup=topup)
+    except Stop as e:
+        say(f'STOPPED: {e}')
+        say(show(trip.report))
+        sys.exit(1)
+    say('TRIP DONE')
+    say(show(report))
 
 
 if __name__ == '__main__':

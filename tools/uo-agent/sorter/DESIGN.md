@@ -177,3 +177,21 @@ Run before every change goes live: `python3 -I sorter_test.py`. Each regression 
    top-up with a sort. 3. Then the skills (`uo-castle`, `uo-sort`) point at `trip.py`, and the old five scripts stay
    only for the tower until the user says to remove them. Shared tools (`uo.py`, `look.py`, `tools_room.py`) are not
    changed by this: version 2 imports what it needs.
+
+## Status (2026-11-28)
+
+Built and passing offline (`python3 -I sorter_test.py`, 47 tests): the castle map from the game's data, walking in
+straight legs, the test castle, the keep rules, the whole sort, the reagent top-up in the same trip, and a test for
+each thing that went wrong in the game. Tonight's ten loot bags (batches 34-43) sort in the test castle in 570 paced
+actions, about 12 simulated minutes at the bridge's 1.1 s.
+
+**Not yet run in the game.** The first live trips are watched by the user: a small batch, then a top-up with a
+sort. Until then the skills still use version 1.
+
+Left for later, said in the report when it comes up:
+- the tools room: shovels and lumberjacking axes found in the loot go into Clem's pack, and `tools_room.py put` puts
+  them away (version 1 did the same through tools_room);
+- a GM set piece no set is missing goes to "needs your decision" (version 1 started a new set bag), and plain
+  stand-ins in a set aren't swapped out for GM pieces;
+- the forge room floor's loot bags (version 1's `--floor`), and the west side (not sorted for now anyway);
+- the vault page isn't updated by a trip (only when the user asks, as before).
