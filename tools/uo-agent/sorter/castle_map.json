@@ -1,0 +1,4035 @@
+{
+"about": "Make sorter/castle_map.json: the castle's floor plan from the game's own data, and its furniture.",
+"origin": [
+920,
+2320
+],
+"size": [
+31,
+34
+],
+"floors": {
+"ground": 6,
+"upper": 26
+},
+"legend": {
+".": "floor",
+"#": "wall or blocked",
+"D": "door",
+"s": "stairs",
+" ": "no floor"
+},
+"grid": {
+"ground": [
+"                               ",
+"###############################",
+"#......#...............#......#",
+"#.............................#",
+"#ss...........................#",
+"#ss....#######DD########......#",
+"#ss....#     ssss      #......#",
+"#......#               #......#",
+"##..####               #####..#",
+"#...#                     #...#",
+"#...#                     #...#",
+"#...#  #################  #...#",
+"#...#  #..sss..........#  #...#",
+"#...#  #..sss..........#  #...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  ########DD#######  #...#",
+"#...#         ssss        #...#",
+"#...#                     #...#",
+"##..####               #####..#",
+"#......#               #......#",
+"#......#      ssss     #......#",
+"#......########DD#######......#",
+"#......#......#..#.....#......#",
+"#.............#..#............#",
+"#.............#..#............#",
+"###############DD##############",
+"              ssss             ",
+"                               "
+],
+"upper": [
+"                               ",
+"###############################",
+"#  ....#...............#......#",
+"#ss...........................#",
+"#ss#..........................#",
+"#ss#...########...######......#",
+"#ss#...#      #...#    #......#",
+"###....#      #...#    #......#",
+"##..####      #...#    #####..#",
+"#...#         #...#       #...#",
+"#...#         #...#       #...#",
+"#...#  #########..######  #...#",
+"#...#  # ssss  #.......#  #...#",
+"#...#  # ssss  #.......#  #...#",
+"#...####..#####........####...#",
+"#......#...............#......#",
+"#.............................#",
+"#.............................#",
+"#...####...............####...#",
+"#...#  #...............#  #...#",
+"#...#  #...............#  #...#",
+"#...#  ########..#######  #...#",
+"#...#        #...#        #...#",
+"#...#        #...#        #...#",
+"##..####     #...#     #####..#",
+"#......#     #...#     #......#",
+"#......#     #...#     #......#",
+"#......#######...#######......#",
+"#......#...............#......#",
+"#.............................#",
+"#.............................#",
+"###############################",
+"                               ",
+"                               "
+]
+},
+"furniture": [
+{
+"serial": "0x405AEFB8",
+"type": "wooden box",
+"graphic": "0x09AA",
+"x": 935,
+"y": 2349,
+"z": 12,
+"blocks": true,
+"height": 3
+},
+{
+"serial": "0x405E250F",
+"type": "table",
+"graphic": "0x0B90",
+"x": 937,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405E6FA9",
+"type": "table",
+"graphic": "0x0B90",
+"x": 938,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405E7C85",
+"type": "table",
+"graphic": "0x0B34",
+"x": 943,
+"y": 2323,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405EA675",
+"type": "table",
+"graphic": "0x0B90",
+"x": 939,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405F4598",
+"type": "table",
+"graphic": "0x0B90",
+"x": 936,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405F8AFF",
+"type": "table",
+"graphic": "0x0B90",
+"x": 937,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x406003DC",
+"type": "throne",
+"graphic": "0x0B33",
+"x": 930,
+"y": 2335,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40601739",
+"type": "throne",
+"graphic": "0x0B33",
+"x": 930,
+"y": 2338,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4060FAD8",
+"type": "table",
+"graphic": "0x0B90",
+"x": 939,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40611238",
+"type": "table",
+"graphic": "0x0B90",
+"x": 936,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40611770",
+"type": "table",
+"graphic": "0x0B90",
+"x": 938,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x406322E9",
+"type": "chair",
+"graphic": "0x0B4F",
+"x": 936,
+"y": 2334,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4063316B",
+"type": "chair",
+"graphic": "0x0B4F",
+"x": 937,
+"y": 2334,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x406365B4",
+"type": "chair",
+"graphic": "0x0B50",
+"x": 937,
+"y": 2337,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x406370F9",
+"type": "chair",
+"graphic": "0x0B50",
+"x": 938,
+"y": 2337,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40637D2E",
+"type": "chair",
+"graphic": "0x0B50",
+"x": 936,
+"y": 2337,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4063955A",
+"type": "chair",
+"graphic": "0x0B4F",
+"x": 939,
+"y": 2334,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40639F0F",
+"type": "chair",
+"graphic": "0x0B4F",
+"x": 938,
+"y": 2334,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4063A660",
+"type": "chair",
+"graphic": "0x0B4E",
+"x": 935,
+"y": 2335,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4069C044",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 936,
+"y": 2335,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4077EB03",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 934,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40781C66",
+"type": "table",
+"graphic": "0x0B35",
+"x": 936,
+"y": 2349,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x407DCB68",
+"type": "bellows",
+"graphic": "0x197A",
+"x": 945,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 3
+},
+{
+"serial": "0x407DCB69",
+"type": "forge",
+"graphic": "0x197E",
+"x": 946,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 3
+},
+{
+"serial": "0x407DCB6A",
+"type": "forge",
+"graphic": "0x19A2",
+"x": 947,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 3
+},
+{
+"serial": "0x407DCB70",
+"type": "bellows",
+"graphic": "0x199E",
+"x": 948,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 3
+},
+{
+"serial": "0x407E85C6",
+"type": "anvil",
+"graphic": "0x0FB0",
+"x": 948,
+"y": 2323,
+"z": 6,
+"blocks": true,
+"height": 5
+},
+{
+"serial": "0x407EECC7",
+"type": "barrel",
+"graphic": "0x0E77",
+"x": 949,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 5
+},
+{
+"serial": "0x407FBBFA",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 949,
+"y": 2351,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40805671",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 947,
+"y": 2351,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4081E173",
+"type": "table",
+"graphic": "0x0B90",
+"x": 940,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4081E6BA",
+"type": "table",
+"graphic": "0x0B90",
+"x": 940,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4081ED74",
+"type": "chair",
+"graphic": "0x0B50",
+"x": 939,
+"y": 2337,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4081F177",
+"type": "chair",
+"graphic": "0x0B50",
+"x": 940,
+"y": 2337,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4081F51A",
+"type": "chair",
+"graphic": "0x0B51",
+"x": 941,
+"y": 2335,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4081F987",
+"type": "chair",
+"graphic": "0x0B4F",
+"x": 940,
+"y": 2334,
+"z": 6,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40821553",
+"type": "armoire",
+"graphic": "0x0A4F",
+"x": 925,
+"y": 2345,
+"z": 6,
+"blocks": true,
+"height": 15
+},
+{
+"serial": "0x40822C33",
+"type": "armoire",
+"graphic": "0x0A4D",
+"x": 939,
+"y": 2332,
+"z": 6,
+"blocks": true,
+"height": 15
+},
+{
+"serial": "0x40823A36",
+"type": "armoire",
+"graphic": "0x0A4D",
+"x": 937,
+"y": 2332,
+"z": 6,
+"blocks": true,
+"height": 15
+},
+{
+"serial": "0x4082B376",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 937,
+"y": 2336,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408344D0",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 937,
+"y": 2335,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40835277",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 936,
+"y": 2336,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4083655D",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 938,
+"y": 2336,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40836BDB",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 939,
+"y": 2336,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40836E00",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 940,
+"y": 2336,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408370A9",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 940,
+"y": 2335,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40837340",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 939,
+"y": 2335,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408375C5",
+"type": "cut cloth",
+"graphic": "0x1766",
+"x": 938,
+"y": 2335,
+"z": 12,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408558B4",
+"type": "pouch",
+"graphic": "0x0E79",
+"x": 935,
+"y": 2348,
+"z": 26,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408638A2",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 940,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40878931",
+"type": "table",
+"graphic": "0x0B35",
+"x": 930,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40878D18",
+"type": "table",
+"graphic": "0x0B35",
+"x": 931,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40878FFB",
+"type": "table",
+"graphic": "0x0B35",
+"x": 932,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x408793A4",
+"type": "table",
+"graphic": "0x0B34",
+"x": 943,
+"y": 2324,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x408795D2",
+"type": "table",
+"graphic": "0x0B35",
+"x": 935,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40879E2E",
+"type": "table",
+"graphic": "0x0B35",
+"x": 937,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40879FE1",
+"type": "table",
+"graphic": "0x0B35",
+"x": 933,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4087A2B1",
+"type": "table",
+"graphic": "0x0B35",
+"x": 934,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4087A63F",
+"type": "table",
+"graphic": "0x0B35",
+"x": 936,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4087AB58",
+"type": "table",
+"graphic": "0x0B35",
+"x": 939,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4087AE2E",
+"type": "table",
+"graphic": "0x0B35",
+"x": 938,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4087B2A8",
+"type": "armoire",
+"graphic": "0x0A4F",
+"x": 945,
+"y": 2345,
+"z": 6,
+"blocks": true,
+"height": 15
+},
+{
+"serial": "0x408A688B",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 945,
+"y": 2351,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408A6E83",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 938,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408AE601",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 926,
+"y": 2351,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408B0332",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B03F9",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 8,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B2C7C",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 942,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408B7881",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B89E1",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 9,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B8C85",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 10,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B90CA",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 11,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B94F8",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 940,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B976C",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 940,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B9955",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 940,
+"y": 2349,
+"z": 8,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408B9F70",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2349,
+"z": 12,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BA7EF",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 940,
+"y": 2349,
+"z": 9,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BAFBE",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 941,
+"y": 2349,
+"z": 8,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BB25E",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 941,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BB549",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 941,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BB8E7",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 932,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BD6F0",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 932,
+"y": 2349,
+"z": 8,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BDB6E",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 932,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BE021",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 932,
+"y": 2349,
+"z": 9,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BE22F",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 931,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BE5E9",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 931,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BE71B",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 929,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BE7FC",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 930,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BE9F8",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 930,
+"y": 2348,
+"z": 22,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408BF1F6",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 929,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C0407",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 931,
+"y": 2349,
+"z": 11,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C141E",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 930,
+"y": 2349,
+"z": 7,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C15EC",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 930,
+"y": 2349,
+"z": 8,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C1AAB",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 930,
+"y": 2349,
+"z": 9,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C1FE5",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 931,
+"y": 2349,
+"z": 8,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C2257",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 931,
+"y": 2349,
+"z": 9,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C258A",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 931,
+"y": 2349,
+"z": 10,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C28B1",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 928,
+"y": 2349,
+"z": 6,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408C40C6",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 939,
+"y": 2348,
+"z": 22,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408CB8EB",
+"type": "key ring",
+"graphic": "0x1769",
+"x": 935,
+"y": 2326,
+"z": 22,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408CB8EE",
+"type": "key ring",
+"graphic": "0x1769",
+"x": 936,
+"y": 2342,
+"z": 23,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408D5582",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 950,
+"y": 2346,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408E944A",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 930,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408F25D9",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 928,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x408F6A64",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 941,
+"y": 2349,
+"z": 9,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408F6D18",
+"type": "gold coin",
+"graphic": "0x0EED",
+"x": 941,
+"y": 2348,
+"z": 22,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x408F768E",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 950,
+"y": 2348,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40908C14",
+"type": "table",
+"graphic": "0x0B35",
+"x": 935,
+"y": 2349,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40908E5D",
+"type": "table",
+"graphic": "0x0B34",
+"x": 925,
+"y": 2350,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x40909037",
+"type": "table",
+"graphic": "0x0B34",
+"x": 927,
+"y": 2350,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x4090A8EC",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 924,
+"y": 2351,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4090E7D6",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 932,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4090F4F5",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 936,
+"y": 2351,
+"z": 35,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40913567",
+"type": "metal door",
+"graphic": "0x0675",
+"x": 935,
+"y": 2351,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913568",
+"type": "metal door",
+"graphic": "0x0677",
+"x": 936,
+"y": 2351,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913569",
+"type": "brass sign",
+"graphic": "0x0BD2",
+"x": 940,
+"y": 2353,
+"z": 16,
+"blocks": false,
+"height": 0
+},
+{
+"serial": "0x4091356F",
+"type": "metal door",
+"graphic": "0x0679",
+"x": 935,
+"y": 2347,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913570",
+"type": "metal door",
+"graphic": "0x067B",
+"x": 936,
+"y": 2347,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913571",
+"type": "metal door",
+"graphic": "0x0675",
+"x": 935,
+"y": 2341,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913572",
+"type": "metal door",
+"graphic": "0x0677",
+"x": 936,
+"y": 2341,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913573",
+"type": "metal door",
+"graphic": "0x0675",
+"x": 934,
+"y": 2325,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913575",
+"type": "metal door",
+"graphic": "0x0677",
+"x": 935,
+"y": 2325,
+"z": 6,
+"blocks": true,
+"height": 20
+},
+{
+"serial": "0x40913C66",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 922,
+"y": 2351,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x409234FA",
+"type": "crystal ball",
+"graphic": "0x0E2D",
+"x": 950,
+"y": 2350,
+"z": 55,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4093D68E",
+"type": "key ring",
+"graphic": "0x1769",
+"x": 935,
+"y": 2346,
+"z": 23,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x4093D690",
+"type": "key ring",
+"graphic": "0x1769",
+"x": 936,
+"y": 2352,
+"z": 23,
+"blocks": false,
+"height": 1
+},
+{
+"serial": "0x40589C3C",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2326,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058A89F",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2327,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058B001",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2326,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058C67C",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2326,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058CCBA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2326,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058D51C",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2322,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058DAD8",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2327,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058E2D7",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2322,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058E8DE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2327,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4058EDBE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4059020A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2327,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40590715",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 944,
+"y": 2322,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x405ED284",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2339,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x405FC0B3",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2339,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x405FCA71",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2340,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x405FDBE0",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2338,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x405FE634",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2339,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406753EE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2333,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40675957",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2333,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406760BC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2332,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067662F",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2338,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067713D",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2333,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067781A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2336,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40679018",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2332,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406796A5",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2331,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40679D7A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2329,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067A4A3",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2338,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067B297",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2332,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067B75E",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2335,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067C2CC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2334,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067C762",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2337,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067E91C",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2330,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067EE5F",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2334,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067F9A2",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2330,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4067FFCE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2337,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406806CD",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2330,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40681301",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2331,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40681C72",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2337,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40682592",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2334,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40682B64",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2336,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406832B2",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2329,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40683C22",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2331,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406843CA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2329,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40684BB7",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2335,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068662E",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2343,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40686854",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2334,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40686A97",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2336,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40686EC4",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2335,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40688377",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2341,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40688E85",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2342,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40689743",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2342,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068A204",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2330,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068A945",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2342,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068B367",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068B9D5",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2333,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068BFE8",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2343,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068CEF0",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2343,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068D80B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2329,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068E2C5",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2331,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068EB44",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2337,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4068F808",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2332,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40690051",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2342,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40690608",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40691061",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2339,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40691B20",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2343,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406923BE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2338,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40692FC7",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2340,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B35F4",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2335,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B3D52",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2336,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B4455",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2342,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B4D0D",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2334,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B5A69",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2334,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B630F",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2340,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B68FC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2341,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B6F43",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2337,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B75B0",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2340,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B84A2",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2335,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B8B00",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2333,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B9124",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2333,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406B996B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2338,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BA1AC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2333,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BB2E2",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2336,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BC073",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2340,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BC7BC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2339,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BCE69",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2342,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BD592",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2341,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BDBD7",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2333,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BE5CF",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2336,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BEF1A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2342,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406BF924",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2339,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C01AD",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2332,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C08EB",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2338,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C0FB3",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2336,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C1A08",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2340,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C2406",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2337,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C2CF8",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2335,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C374C",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2332,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C3CEA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2335,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C4DA6",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2339,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C57AE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2331,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C5FE8",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2332,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C6A1A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2337,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C71AF",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2331,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C7AEA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2334,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C80EE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2332,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C8AC2",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2339,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C9241",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2331,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406C9B38",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2331,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CA3C4",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2338,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CA946",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2329,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CB34A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2330,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CBA5B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2330,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CBEE6",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2338,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CD208",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2330,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CEC4A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2334,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CF6F8",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2330,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406CFDBC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2329,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D0AF9",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2341,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D171A",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2341,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D22C9",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2329,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D26D4",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2340,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D313E",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2337,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D3AC9",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2341,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D42BB",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2329,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D4905",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2341,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D51C3",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2341,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D570B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2342,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D5EAA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 921,
+"y": 2340,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D706B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 928,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406D8317",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 928,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406DD7D0",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 941,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406DDDA7",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 933,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406DEDCE",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 933,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406DF442",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 942,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406DFE61",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 928,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E05D1",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 930,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E1054",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 933,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E178D",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 932,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E2570",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 939,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E2D98",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 941,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E34E8",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 941,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E3BFC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 940,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E477B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 931,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E4F2F",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 939,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E5DAB",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 940,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E6238",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 929,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E6A20",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 938,
+"y": 2349,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E70A6",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 938,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E7AA0",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 939,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E85EC",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 938,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E93E5",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 933,
+"y": 2350,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406E9CD6",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2343,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EA395",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2343,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EB4CD",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 933,
+"y": 2349,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EB990",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 933,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EC384",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 940,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406ECA50",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 942,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406ED0AA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 938,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EDB9B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 940,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EE45B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 942,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EEA7B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 939,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406EF58B",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 941,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406F02E2",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2343,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406F0BF5",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 947,
+"y": 2343,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406F2466",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 938,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406F29C0",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 942,
+"y": 2348,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x406F31E5",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 938,
+"y": 2350,
+"z": 6,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40873984",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 929,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40874881",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 930,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40874EBA",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 929,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40875299",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 931,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40875E86",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 929,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40876658",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 931,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40876C92",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 930,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40877048",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 932,
+"y": 2348,
+"z": 10,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40877360",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 928,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x408776D7",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 930,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x40877C35",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 932,
+"y": 2348,
+"z": 18,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4087804E",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 932,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+},
+{
+"serial": "0x4087850E",
+"type": "wooden chest",
+"graphic": "0x0E43",
+"x": 931,
+"y": 2348,
+"z": 14,
+"blocks": true,
+"height": 4
+}
+],
+"walked": [
+[
+921,
+2322,
+26
+],
+[
+921,
+2323,
+23
+],
+[
+921,
+2324,
+18
+],
+[
+921,
+2325,
+13
+],
+[
+921,
+2326,
+8
+],
+[
+921,
+2327,
+6
+],
+[
+921,
+2331,
+26
+],
+[
+921,
+2345,
+6
+],
+[
+922,
+2322,
+26
+],
+[
+922,
+2327,
+6
+],
+[
+922,
+2328,
+26
+],
+[
+922,
+2329,
+26
+],
+[
+922,
+2330,
+26
+],
+[
+922,
+2331,
+26
+],
+[
+922,
+2332,
+6
+],
+[
+922,
+2332,
+26
+],
+[
+922,
+2333,
+26
+],
+[
+922,
+2335,
+26
+],
+[
+922,
+2336,
+26
+],
+[
+922,
+2338,
+6
+],
+[
+922,
+2343,
+6
+],
+[
+922,
+2345,
+6
+],
+[
+923,
+2322,
+26
+],
+[
+923,
+2327,
+6
+],
+[
+923,
+2327,
+26
+],
+[
+923,
+2328,
+6
+],
+[
+923,
+2328,
+26
+],
+[
+923,
+2329,
+6
+],
+[
+923,
+2329,
+26
+],
+[
+923,
+2330,
+6
+],
+[
+923,
+2330,
+26
+],
+[
+923,
+2331,
+26
+],
+[
+923,
+2332,
+26
+],
+[
+923,
+2333,
+6
+],
+[
+923,
+2333,
+26
+],
+[
+923,
+2334,
+6
+],
+[
+923,
+2334,
+26
+],
+[
+923,
+2335,
+26
+],
+[
+923,
+2336,
+6
+],
+[
+923,
+2336,
+26
+],
+[
+923,
+2338,
+6
+],
+[
+923,
+2342,
+6
+],
+[
+923,
+2343,
+6
+],
+[
+923,
+2348,
+6
+],
+[
+924,
+2322,
+26
+],
+[
+924,
+2323,
+26
+],
+[
+924,
+2326,
+6
+],
+[
+924,
+2327,
+6
+],
+[
+924,
+2327,
+26
+],
+[
+924,
+2336,
+26
+],
+[
+925,
+2322,
+26
+],
+[
+925,
+2323,
+26
+],
+[
+925,
+2324,
+26
+],
+[
+925,
+2325,
+6
+],
+[
+925,
+2325,
+26
+],
+[
+925,
+2327,
+6
+],
+[
+925,
+2327,
+26
+],
+[
+925,
+2336,
+26
+],
+[
+925,
+2348,
+6
+],
+[
+925,
+2349,
+6
+],
+[
+926,
+2323,
+6
+],
+[
+926,
+2324,
+6
+],
+[
+926,
+2325,
+6
+],
+[
+926,
+2326,
+6
+],
+[
+926,
+2336,
+26
+],
+[
+926,
+2349,
+6
+],
+[
+927,
+2323,
+6
+],
+[
+927,
+2336,
+26
+],
+[
+928,
+2332,
+26
+],
+[
+928,
+2333,
+26
+],
+[
+928,
+2334,
+26
+],
+[
+928,
+2335,
+26
+],
+[
+928,
+2336,
+26
+],
+[
+929,
+2323,
+6
+],
+[
+929,
+2332,
+23
+],
+[
+929,
+2333,
+23
+],
+[
+929,
+2334,
+26
+],
+[
+929,
+2349,
+6
+],
+[
+930,
+2323,
+6
+],
+[
+930,
+2332,
+18
+],
+[
+930,
+2333,
+18
+],
+[
+931,
+2323,
+6
+],
+[
+931,
+2333,
+13
+],
+[
+931,
+2349,
+6
+],
+[
+932,
+2323,
+6
+],
+[
+932,
+2324,
+6
+],
+[
+932,
+2332,
+8
+],
+[
+932,
+2333,
+8
+],
+[
+933,
+2323,
+6
+],
+[
+933,
+2332,
+6
+],
+[
+933,
+2333,
+6
+],
+[
+933,
+2334,
+6
+],
+[
+933,
+2335,
+6
+],
+[
+933,
+2336,
+6
+],
+[
+933,
+2337,
+6
+],
+[
+933,
+2338,
+6
+],
+[
+934,
+2323,
+6
+],
+[
+934,
+2333,
+6
+],
+[
+934,
+2334,
+6
+],
+[
+934,
+2335,
+6
+],
+[
+934,
+2336,
+6
+],
+[
+934,
+2337,
+6
+],
+[
+934,
+2338,
+6
+],
+[
+935,
+2323,
+6
+],
+[
+935,
+2338,
+6
+],
+[
+935,
+2340,
+6
+],
+[
+935,
+2341,
+6
+],
+[
+935,
+2342,
+3
+],
+[
+935,
+2343,
+0
+],
+[
+935,
+2344,
+0
+],
+[
+935,
+2350,
+6
+],
+[
+935,
+2352,
+3
+],
+[
+935,
+2353,
+0
+],
+[
+936,
+2323,
+6
+],
+[
+937,
+2323,
+6
+],
+[
+938,
+2323,
+6
+],
+[
+939,
+2323,
+6
+],
+[
+939,
+2350,
+6
+],
+[
+940,
+2323,
+6
+],
+[
+940,
+2349,
+6
+],
+[
+940,
+2350,
+6
+],
+[
+941,
+2323,
+6
+],
+[
+941,
+2349,
+6
+],
+[
+942,
+2323,
+6
+],
+[
+942,
+2350,
+6
+],
+[
+943,
+2323,
+6
+],
+[
+943,
+2349,
+6
+],
+[
+943,
+2350,
+6
+],
+[
+944,
+2323,
+6
+],
+[
+944,
+2349,
+6
+],
+[
+944,
+2350,
+6
+],
+[
+945,
+2323,
+6
+],
+[
+945,
+2324,
+6
+],
+[
+945,
+2350,
+6
+],
+[
+946,
+2323,
+6
+],
+[
+946,
+2325,
+6
+],
+[
+946,
+2349,
+6
+],
+[
+946,
+2350,
+6
+],
+[
+947,
+2323,
+6
+],
+[
+947,
+2324,
+6
+],
+[
+947,
+2326,
+6
+],
+[
+947,
+2349,
+6
+],
+[
+947,
+2350,
+6
+],
+[
+948,
+2326,
+6
+],
+[
+948,
+2327,
+6
+],
+[
+948,
+2328,
+6
+],
+[
+948,
+2329,
+6
+],
+[
+948,
+2330,
+6
+],
+[
+948,
+2332,
+6
+],
+[
+948,
+2333,
+6
+],
+[
+948,
+2334,
+6
+],
+[
+948,
+2335,
+6
+],
+[
+948,
+2336,
+6
+],
+[
+948,
+2337,
+6
+],
+[
+948,
+2338,
+6
+],
+[
+948,
+2339,
+6
+],
+[
+948,
+2340,
+6
+],
+[
+948,
+2341,
+6
+],
+[
+948,
+2342,
+6
+],
+[
+948,
+2343,
+6
+],
+[
+948,
+2344,
+6
+],
+[
+948,
+2345,
+6
+],
+[
+948,
+2347,
+6
+],
+[
+948,
+2348,
+6
+],
+[
+948,
+2349,
+6
+],
+[
+948,
+2350,
+6
+],
+[
+949,
+2328,
+6
+],
+[
+949,
+2330,
+6
+],
+[
+949,
+2334,
+6
+],
+[
+949,
+2337,
+6
+],
+[
+949,
+2340,
+6
+],
+[
+949,
+2343,
+6
+],
+[
+949,
+2346,
+6
+]
+]
+}
