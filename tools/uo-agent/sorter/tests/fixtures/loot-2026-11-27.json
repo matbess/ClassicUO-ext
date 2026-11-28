@@ -1,0 +1,4224 @@
+[
+{
+"batch": 34,
+"items": [
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F58",
+"hue": 0,
+"serial": "0x40922ED6",
+"type": "Invisibility Scrol"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4C",
+"hue": 0,
+"serial": "0x40923EEB",
+"type": "Recall"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4E",
+"hue": 0,
+"serial": "0x409207B1",
+"type": "Dispel Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F66",
+"hue": 0,
+"serial": "0x4092A875",
+"type": "Energy Vortex Scro"
+},
+{
+"amount": 4,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F53",
+"hue": 0,
+"serial": "0x40927990",
+"type": "Poison Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5D",
+"hue": 0,
+"serial": "0x409207B2",
+"type": "Chain Lightning Sc"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F50",
+"hue": 0,
+"serial": "0x409284C9",
+"type": "Magic Reflection S"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F63",
+"hue": 0,
+"serial": "0x4092423B",
+"type": "Meteor Storm Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F54",
+"hue": 0,
+"serial": "0x409270F9",
+"type": "Summon Creature Sc"
+}
+],
+"serial": "0x40832F90",
+"stones": 15,
+"type": "backpack"
+},
+{
+"batch": 34,
+"items": [
+{
+"amount": 3,
+"art": {
+"h": 34,
+"visible": [
+10,
+1,
+22,
+20
+],
+"w": 44
+},
+"graphic": "0x0F88",
+"hue": 0,
+"serial": "0x4091190B",
+"type": "Nightshade"
+},
+{
+"amount": 7630,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x40911905",
+"type": "gold coin"
+},
+{
+"amount": 10,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+17,
+15
+],
+"w": 44
+},
+"graphic": "0x09F1",
+"hue": 0,
+"name": "10 cut of raw ribs",
+"serial": "0x409218A0",
+"type": "cuts of raw ribs"
+},
+{
+"amount": 20,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+37,
+34
+],
+"w": 44
+},
+"graphic": "0x1081",
+"hue": 0,
+"serial": "0x40921B78",
+"type": "cut up leather"
+},
+{
+"amount": 1,
+"art": {
+"h": 43,
+"visible": [
+19,
+1,
+24,
+27
+],
+"w": 44
+},
+"graphic": "0x1405",
+"hue": 0,
+"name": "a magic war fork",
+"serial": "0x409224B3",
+"true_name": "a surpassingly accurate war fork of might",
+"type": "war fork"
+},
+{
+"amount": 4,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x409224B9",
+"type": "pieces of amber"
+},
+{
+"amount": 2,
+"art": {
+"h": 33,
+"visible": [
+31,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F16",
+"hue": 0,
+"serial": "0x409224BB",
+"type": "amethysts"
+},
+{
+"amount": 3,
+"art": {
+"h": 18,
+"visible": [
+11,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F10",
+"hue": 0,
+"serial": "0x409224BF",
+"type": "emeralds"
+},
+{
+"amount": 2,
+"art": {
+"h": 28,
+"visible": [
+24,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F26",
+"hue": 0,
+"serial": "0x40923EED",
+"type": "diamonds"
+},
+{
+"amount": 1,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x40923EF4",
+"type": "tourmaline"
+},
+{
+"amount": 6,
+"art": {
+"h": 30,
+"visible": [
+8,
+1,
+26,
+12
+],
+"w": 44
+},
+"graphic": "0x0F7B",
+"hue": 0,
+"serial": "0x4091EC4C",
+"type": "Blood Moss"
+},
+{
+"amount": 3,
+"art": {
+"h": 44,
+"visible": [
+13,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F19",
+"hue": 0,
+"serial": "0x40925656",
+"type": "sapphires"
+},
+{
+"amount": 3,
+"art": {
+"h": 29,
+"visible": [
+12,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F13",
+"hue": 0,
+"serial": "0x40924A24",
+"type": "rubies"
+},
+{
+"amount": 2,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x40924D2D",
+"type": "star sapphires"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4B",
+"hue": 0,
+"serial": "0x4092798C",
+"type": "ManaDrain Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 33,
+"visible": [
+11,
+1,
+25,
+11
+],
+"w": 44
+},
+"graphic": "0x0F8C",
+"hue": 0,
+"serial": "0x4091D9BB",
+"type": "Sulfurous Ash"
+},
+{
+"amount": 3,
+"art": {
+"h": 26,
+"visible": [
+18,
+1,
+13,
+11
+],
+"w": 44
+},
+"graphic": "0x0F85",
+"hue": 0,
+"serial": "0x409233D7",
+"type": "Ginseng"
+},
+{
+"amount": 3,
+"art": {
+"h": 24,
+"visible": [
+14,
+1,
+14,
+13
+],
+"w": 44
+},
+"graphic": "0x0F86",
+"hue": 0,
+"serial": "0x409177F3",
+"type": "Mandrake Roots"
+},
+{
+"amount": 3,
+"art": {
+"h": 20,
+"visible": [
+20,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F7A",
+"hue": 0,
+"serial": "0x40922FA3",
+"type": "Black Pearls"
+}
+],
+"serial": "0x4098E061",
+"stones": 207,
+"type": "backpack"
+},
+{
+"batch": 35,
+"items": [
+{
+"amount": 1,
+"art": {
+"h": 35,
+"visible": [
+9,
+1,
+19,
+19
+],
+"w": 44
+},
+"graphic": "0x0DF4",
+"hue": 0,
+"name": "a magic wand",
+"serial": "0x40913710",
+"true_name": "a wand of harming (7 charges)",
+"type": "wand"
+},
+{
+"amount": 8614,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x409079A5",
+"type": "gold coin"
+},
+{
+"amount": 4,
+"art": {
+"h": 44,
+"visible": [
+13,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F19",
+"hue": 0,
+"serial": "0x40913713",
+"type": "sapphires"
+},
+{
+"amount": 3,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x40915C25",
+"type": "pieces of amber"
+},
+{
+"amount": 3,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x40915C28",
+"type": "tourmalines"
+},
+{
+"amount": 4,
+"art": {
+"h": 38,
+"visible": [
+34,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F15",
+"hue": 0,
+"serial": "0x40915C39",
+"type": "citrines"
+},
+{
+"amount": 6,
+"art": {
+"h": 20,
+"visible": [
+20,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F7A",
+"hue": 0,
+"serial": "0x4090D5F0",
+"type": "Black Pearls"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F61",
+"hue": 0,
+"serial": "0x40917486",
+"type": "Mana Vampire Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F56",
+"hue": 0,
+"serial": "0x40917489",
+"type": "Energy Bolt Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F45",
+"hue": 0,
+"serial": "0x40912BAA",
+"type": "Archcure Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5A",
+"hue": 0,
+"serial": "0x40912BAB",
+"type": "Mass Curse Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 24,
+"visible": [
+14,
+1,
+14,
+13
+],
+"w": 44
+},
+"graphic": "0x0F86",
+"hue": 0,
+"serial": "0x405D4DC3",
+"type": "Mandrake Roots"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F64",
+"hue": 0,
+"serial": "0x409172F6",
+"type": "Polymorph Scroll"
+},
+{
+"amount": 6,
+"art": {
+"h": 30,
+"visible": [
+8,
+1,
+26,
+12
+],
+"w": 44
+},
+"graphic": "0x0F7B",
+"hue": 0,
+"serial": "0x40905461",
+"type": "Blood Moss"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F60",
+"hue": 0,
+"serial": "0x40912C45",
+"type": "Gate Travel Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5E",
+"hue": 0,
+"serial": "0x40912C4E",
+"type": "Energy Fied Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x4091663C",
+"type": "star sapphires"
+},
+{
+"amount": 4,
+"art": {
+"h": 29,
+"visible": [
+12,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F13",
+"hue": 0,
+"serial": "0x4091663D",
+"type": "rubies"
+},
+{
+"amount": 3,
+"art": {
+"h": 34,
+"visible": [
+10,
+1,
+22,
+20
+],
+"w": 44
+},
+"graphic": "0x0F88",
+"hue": 0,
+"serial": "0x40902098",
+"type": "Nightshade"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F52",
+"hue": 0,
+"serial": "0x40914D69",
+"type": "Paralyze Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F55",
+"hue": 0,
+"serial": "0x40914D6C",
+"type": "Dispel Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 33,
+"visible": [
+31,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F16",
+"hue": 0,
+"serial": "0x4091A58A",
+"type": "amethysts"
+},
+{
+"amount": 6,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+14,
+12
+],
+"w": 44
+},
+"graphic": "0x0F8D",
+"hue": 0,
+"serial": "0x40915C58",
+"type": "Spider's Silk"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F59",
+"hue": 0,
+"serial": "0x4091AE1B",
+"type": "Mark Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4E",
+"hue": 0,
+"serial": "0x4091AE1D",
+"type": "Dispel Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 28,
+"visible": [
+24,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F26",
+"hue": 0,
+"serial": "0x4091C13D",
+"type": "diamond"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5D",
+"hue": 0,
+"serial": "0x4091C13E",
+"type": "Chain Lightning Sc"
+},
+{
+"amount": 3,
+"art": {
+"h": 33,
+"visible": [
+11,
+1,
+25,
+11
+],
+"w": 44
+},
+"graphic": "0x0F8C",
+"hue": 0,
+"serial": "0x4091A36D",
+"type": "Sulfurous Ash"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5C",
+"hue": 0,
+"serial": "0x4091CB3E",
+"type": "Reveal Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5B",
+"hue": 0,
+"serial": "0x4091CB44",
+"type": "Paralyze Field Scr"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F57",
+"hue": 0,
+"serial": "0x4091D8BC",
+"type": "Explosion Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4D",
+"hue": 0,
+"serial": "0x4091DBEA",
+"type": "Blade Spirits Scro"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F47",
+"hue": 0,
+"serial": "0x4091DBEB",
+"type": "Curse Scroll"
+}
+],
+"serial": "0x4098E057",
+"stones": 207,
+"type": "backpack"
+},
+{
+"batch": 36,
+"items": [
+{
+"amount": 10,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+17,
+15
+],
+"w": 44
+},
+"graphic": "0x09F1",
+"hue": 0,
+"name": "10 cut of raw ribs",
+"serial": "0x4093365B",
+"type": "cuts of raw ribs"
+},
+{
+"amount": 20,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+37,
+34
+],
+"w": 44
+},
+"graphic": "0x1081",
+"hue": 0,
+"serial": "0x40933B80",
+"type": "cut up leather"
+},
+{
+"amount": 7174,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x40927F7C",
+"type": "gold coin"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F52",
+"hue": 0,
+"serial": "0x409330C6",
+"type": "Paralyze Scroll"
+},
+{
+"amount": 9,
+"art": {
+"h": 30,
+"visible": [
+8,
+1,
+26,
+12
+],
+"w": 44
+},
+"graphic": "0x0F7B",
+"hue": 0,
+"serial": "0x40927F7D",
+"type": "Blood Moss"
+},
+{
+"amount": 1,
+"art": {
+"h": 33,
+"visible": [
+31,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F16",
+"hue": 0,
+"serial": "0x409330C3",
+"type": "amethyst"
+},
+{
+"amount": 3,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F63",
+"hue": 0,
+"serial": "0x409330C7",
+"type": "Meteor Storm Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 50,
+"visible": [
+19,
+0,
+30,
+31
+],
+"w": 50
+},
+"graphic": "0x1403",
+"hue": 0,
+"name": "a magic short spear",
+"serial": "0x40933D4B",
+"true_name": "a short spear of clumsiness (38 charges)",
+"type": "short spear"
+},
+{
+"amount": 2,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x40933D4C",
+"type": "pieces of amber"
+},
+{
+"amount": 1,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x40933D4D",
+"type": "star sapphire"
+},
+{
+"amount": 3,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F59",
+"hue": 0,
+"serial": "0x40933D4E",
+"type": "Mark Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 18,
+"visible": [
+11,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F10",
+"hue": 0,
+"serial": "0x40934CF0",
+"type": "emerald"
+},
+{
+"amount": 4,
+"art": {
+"h": 38,
+"visible": [
+34,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F15",
+"hue": 0,
+"serial": "0x40934CF5",
+"type": "citrines"
+},
+{
+"amount": 2,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x40934CFE",
+"type": "tourmalines"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F61",
+"hue": 0,
+"serial": "0x40934D01",
+"type": "Mana Vampire Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 68,
+"visible": [
+35,
+0,
+50,
+50
+],
+"w": 86
+},
+"graphic": "0x0E89",
+"hue": 0,
+"name": "a magic quarter staff",
+"serial": "0x40934E3C",
+"true_name": "an accurate quarter staff",
+"type": "quarter staff"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F50",
+"hue": 0,
+"serial": "0x40934E3D",
+"type": "Magic Reflection S"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F45",
+"hue": 0,
+"serial": "0x40935E6C",
+"type": "Archcure Scroll"
+},
+{
+"amount": 6,
+"art": {
+"h": 34,
+"visible": [
+10,
+1,
+22,
+20
+],
+"w": 44
+},
+"graphic": "0x0F88",
+"hue": 0,
+"serial": "0x4090F212",
+"type": "Nightshade"
+},
+{
+"amount": 3,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F47",
+"hue": 0,
+"serial": "0x409367D7",
+"type": "Curse Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5F",
+"hue": 0,
+"serial": "0x409367DA",
+"type": "Flamestrike Scroll"
+},
+{
+"amount": 9,
+"art": {
+"h": 24,
+"visible": [
+14,
+1,
+14,
+13
+],
+"w": 44
+},
+"graphic": "0x0F86",
+"hue": 0,
+"serial": "0x4091FD1C",
+"type": "Mandrake Roots"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F60",
+"hue": 0,
+"serial": "0x40933726",
+"type": "Gate Travel Scroll"
+},
+{
+"amount": 9,
+"art": {
+"h": 29,
+"visible": [
+7,
+1,
+20,
+7
+],
+"w": 44
+},
+"graphic": "0x0F84",
+"hue": 0,
+"serial": "0x4092E8FC",
+"type": "Garlic"
+},
+{
+"amount": 1,
+"art": {
+"h": 68,
+"visible": [
+34,
+1,
+50,
+50
+],
+"w": 86
+},
+"graphic": "0x13F8",
+"hue": 0,
+"name": "a magic gnarled staff",
+"serial": "0x4093333A",
+"true_name": "an accurate gnarled staff of evil and ruin (25 charges)",
+"type": "gnarled staff"
+},
+{
+"amount": 3,
+"art": {
+"h": 26,
+"visible": [
+18,
+1,
+13,
+11
+],
+"w": 44
+},
+"graphic": "0x0F85",
+"hue": 0,
+"serial": "0x4092788C",
+"type": "Ginseng"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F51",
+"hue": 0,
+"serial": "0x4093333C",
+"type": "Mind Blast Scroll"
+},
+{
+"amount": 6,
+"art": {
+"h": 20,
+"visible": [
+20,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F7A",
+"hue": 0,
+"serial": "0x40934B24",
+"type": "Black Pearls"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4F",
+"hue": 0,
+"serial": "0x40936B50",
+"type": "Incognito Scroll"
+},
+{
+"amount": 4,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4B",
+"hue": 0,
+"serial": "0x40936B51",
+"type": "ManaDrain Scroll"
+},
+{
+"amount": 9,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+14,
+12
+],
+"w": 44
+},
+"graphic": "0x0F8D",
+"hue": 0,
+"serial": "0x4092C66A",
+"type": "Spider's Silk"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F58",
+"hue": 0,
+"serial": "0x4093817B",
+"type": "Invisibility Scrol"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F57",
+"hue": 0,
+"serial": "0x4093817E",
+"type": "Explosion Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F49",
+"hue": 0,
+"serial": "0x40939455",
+"type": "Greater Heal Scrol"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4D",
+"hue": 0,
+"serial": "0x40939465",
+"type": "Blade Spirits Scro"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5B",
+"hue": 0,
+"serial": "0x40935FE8",
+"type": "Paralyze Field Scr"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5A",
+"hue": 0,
+"serial": "0x40935FEA",
+"type": "Mass Curse Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F46",
+"hue": 0,
+"serial": "0x4093899C",
+"type": "Arch Protection Sc"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4A",
+"hue": 0,
+"serial": "0x4093A162",
+"type": "Lightning Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F64",
+"hue": 0,
+"serial": "0x40937C18",
+"type": "Polymorph Scroll"
+}
+],
+"serial": "0x4091CFD8",
+"stones": 235,
+"type": "backpack"
+},
+{
+"batch": 38,
+"items": [
+{
+"amount": 1,
+"art": {
+"h": 27,
+"visible": [
+14,
+1,
+8,
+16
+],
+"w": 44
+},
+"graphic": "0x0F0E",
+"hue": 0,
+"serial": "0x407FEAD4",
+"type": "empty bottle"
+},
+{
+"amount": 7475,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x405CC383",
+"type": "gold coin"
+},
+{
+"amount": 4,
+"art": {
+"h": 44,
+"visible": [
+13,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F19",
+"hue": 0,
+"serial": "0x408F4C36",
+"type": "sapphires"
+},
+{
+"amount": 3,
+"art": {
+"h": 29,
+"visible": [
+12,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F13",
+"hue": 0,
+"serial": "0x408F4C37",
+"type": "rubies"
+},
+{
+"amount": 5,
+"art": {
+"h": 18,
+"visible": [
+11,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F10",
+"hue": 0,
+"serial": "0x408F4C3A",
+"type": "emeralds"
+},
+{
+"amount": 3,
+"art": {
+"h": 33,
+"visible": [
+31,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F16",
+"hue": 0,
+"serial": "0x408F4C3B",
+"type": "amethysts"
+},
+{
+"amount": 3,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x408F426A",
+"type": "star sapphires"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F56",
+"hue": 0,
+"serial": "0x408F426C",
+"type": "Energy Bolt Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 38,
+"visible": [
+9,
+1,
+16,
+12
+],
+"w": 44
+},
+"graphic": "0x1714",
+"hue": 0,
+"name": "a magic wide-brim hat",
+"serial": "0x408F5E9D",
+"true_name": "wide-brim hat of clumsiness (3 charges)",
+"type": "wide-brim hat"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F65",
+"hue": 0,
+"serial": "0x408F5E9B",
+"type": "Earthquake Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 30,
+"visible": [
+8,
+1,
+26,
+12
+],
+"w": 44
+},
+"graphic": "0x0F7B",
+"hue": 0,
+"serial": "0x408BEEF5",
+"type": "Blood Moss"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5A",
+"hue": 0,
+"serial": "0x408F6520",
+"type": "Mass Curse Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F54",
+"hue": 0,
+"serial": "0x408F6521",
+"type": "Summon Creature Sc"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5B",
+"hue": 0,
+"serial": "0x408F6FA1",
+"type": "Paralyze Field Scr"
+},
+{
+"amount": 3,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F57",
+"hue": 0,
+"serial": "0x408F6FA2",
+"type": "Explosion Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 38,
+"visible": [
+34,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F15",
+"hue": 0,
+"serial": "0x408F5D50",
+"type": "citrines"
+},
+{
+"amount": 1,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x408F5D61",
+"type": "piece of amber"
+},
+{
+"amount": 2,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x408F8076",
+"type": "tourmalines"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F53",
+"hue": 0,
+"serial": "0x408F7F91",
+"type": "Poison Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F45",
+"hue": 0,
+"serial": "0x408F7DA6",
+"type": "Archcure Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 24,
+"visible": [
+14,
+1,
+14,
+13
+],
+"w": 44
+},
+"graphic": "0x0F86",
+"hue": 0,
+"serial": "0x4071DCC5",
+"type": "Mandrake Root"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F63",
+"hue": 0,
+"serial": "0x408F7983",
+"type": "Meteor Storm Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F51",
+"hue": 0,
+"serial": "0x408F7985",
+"type": "Mind Blast Scroll"
+},
+{
+"amount": 48,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+17,
+15
+],
+"w": 44
+},
+"graphic": "0x09F1",
+"hue": 0,
+"name": "48 cut of raw ribs",
+"serial": "0x408F9958",
+"type": "cuts of raw ribs"
+},
+{
+"amount": 1,
+"art": {
+"h": 68,
+"visible": [
+35,
+0,
+50,
+50
+],
+"w": 86
+},
+"graphic": "0x0E89",
+"hue": 0,
+"name": "a magic quarter staff",
+"serial": "0x408FA3CB",
+"true_name": "a quarter staff of might",
+"type": "quarter staff"
+},
+{
+"amount": 1,
+"art": {
+"h": 26,
+"visible": [
+18,
+1,
+13,
+11
+],
+"w": 44
+},
+"graphic": "0x0F85",
+"hue": 0,
+"serial": "0x405DE869",
+"type": "Ginseng"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F50",
+"hue": 0,
+"serial": "0x408FA3DC",
+"type": "Magic Reflection S"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+14,
+12
+],
+"w": 44
+},
+"graphic": "0x0F8D",
+"hue": 0,
+"serial": "0x404120B6",
+"type": "Spider's Silk"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5D",
+"hue": 0,
+"serial": "0x408F9BB7",
+"type": "Chain Lightning Sc"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F60",
+"hue": 0,
+"serial": "0x408F9BB8",
+"type": "Gate Travel Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 28,
+"visible": [
+24,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F26",
+"hue": 0,
+"serial": "0x408FAE74",
+"type": "diamond"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F61",
+"hue": 0,
+"serial": "0x408FAE7B",
+"type": "Mana Vampire Scrol"
+}
+],
+"serial": "0x407FE335",
+"stones": null,
+"type": "backpack"
+},
+{
+"batch": 39,
+"items": [
+{
+"amount": 60,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+37,
+34
+],
+"w": 44
+},
+"graphic": "0x1081",
+"hue": 0,
+"serial": "0x408F9C05",
+"type": "cut up leather"
+}
+],
+"serial": "0x409167C6",
+"stones": 60,
+"type": "backpack"
+},
+{
+"batch": 40,
+"items": [
+{
+"amount": 20,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+37,
+34
+],
+"w": 44
+},
+"graphic": "0x1081",
+"hue": 0,
+"serial": "0x408FF423",
+"type": "cut up leather"
+},
+{
+"amount": 7463,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x408F860F",
+"type": "gold coin"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4F",
+"hue": 0,
+"serial": "0x408FC884",
+"type": "Incognito Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F50",
+"hue": 0,
+"serial": "0x408FC881",
+"type": "Magic Reflection S"
+},
+{
+"amount": 6,
+"art": {
+"h": 34,
+"visible": [
+10,
+1,
+22,
+20
+],
+"w": 44
+},
+"graphic": "0x0F88",
+"hue": 0,
+"serial": "0x408F8610",
+"type": "Nightshade"
+},
+{
+"amount": 1,
+"art": {
+"h": 38,
+"visible": [
+34,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F15",
+"hue": 0,
+"serial": "0x408FBD3A",
+"type": "citrine"
+},
+{
+"amount": 3,
+"art": {
+"h": 18,
+"visible": [
+11,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F10",
+"hue": 0,
+"serial": "0x408FBD36",
+"type": "emeralds"
+},
+{
+"amount": 1,
+"art": {
+"h": 29,
+"visible": [
+12,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F13",
+"hue": 0,
+"serial": "0x408FD003",
+"type": "ruby"
+},
+{
+"amount": 3,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x408FC3D9",
+"type": "tourmalines"
+},
+{
+"amount": 2,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x408FC3DA",
+"type": "pieces of amber"
+},
+{
+"amount": 3,
+"art": {
+"h": 24,
+"visible": [
+14,
+1,
+14,
+13
+],
+"w": 44
+},
+"graphic": "0x0F86",
+"hue": 0,
+"serial": "0x408F6ABA",
+"type": "Mandrake Roots"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F58",
+"hue": 0,
+"serial": "0x409002C9",
+"type": "Invisibility Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5B",
+"hue": 0,
+"serial": "0x409002CC",
+"type": "Paralyze Field Scr"
+},
+{
+"amount": 1,
+"art": {
+"h": 37,
+"visible": [
+19,
+1,
+19,
+22
+],
+"w": 44
+},
+"graphic": "0x1401",
+"hue": 0,
+"name": "a magic kryss",
+"serial": "0x408F9172",
+"true_name": "an accurate kryss of ruin",
+"type": "kryss"
+},
+{
+"amount": 6,
+"art": {
+"h": 26,
+"visible": [
+18,
+1,
+13,
+11
+],
+"w": 44
+},
+"graphic": "0x0F85",
+"hue": 0,
+"serial": "0x405CAA4C",
+"type": "Ginseng"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F56",
+"hue": 0,
+"serial": "0x408F9173",
+"type": "Energy Bolt Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F45",
+"hue": 0,
+"serial": "0x408F9176",
+"type": "Archcure Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 33,
+"visible": [
+11,
+1,
+25,
+11
+],
+"w": 44
+},
+"graphic": "0x0F8C",
+"hue": 0,
+"serial": "0x408FC286",
+"type": "Sulfurous Ash"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F51",
+"hue": 0,
+"serial": "0x4090194F",
+"type": "Mind Blast Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F48",
+"hue": 0,
+"serial": "0x40901951",
+"type": "Fire Field Scrol"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4A",
+"hue": 0,
+"serial": "0x4090275B",
+"type": "Lightning Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 55,
+"visible": [
+13,
+0,
+53,
+44
+],
+"w": 114
+},
+"graphic": "0x143E",
+"hue": 0,
+"name": "a magic halberd",
+"serial": "0x40905BC7",
+"true_name": "a halberd of ruin",
+"type": "halberd"
+},
+{
+"amount": 3,
+"art": {
+"h": 29,
+"visible": [
+7,
+1,
+20,
+7
+],
+"w": 44
+},
+"graphic": "0x0F84",
+"hue": 0,
+"serial": "0x408FFA1B",
+"type": "Garlic"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4C",
+"hue": 0,
+"serial": "0x40905BCA",
+"type": "Recall"
+},
+{
+"amount": 1,
+"art": {
+"h": 40,
+"visible": [
+9,
+1,
+23,
+21
+],
+"w": 44
+},
+"graphic": "0x13CD",
+"hue": 0,
+"name": "a magic leather sleeves",
+"serial": "0x40903F45",
+"true_name": "leather sleeves of hardening",
+"type": "leather sleeves"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F53",
+"hue": 0,
+"serial": "0x40903F46",
+"type": "Poison Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F64",
+"hue": 0,
+"serial": "0x40903F47",
+"type": "Polymorph Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 44,
+"visible": [
+13,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F19",
+"hue": 0,
+"serial": "0x409067CF",
+"type": "sapphires"
+},
+{
+"amount": 3,
+"art": {
+"h": 28,
+"visible": [
+24,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F26",
+"hue": 0,
+"serial": "0x409067D3",
+"type": "diamonds"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4B",
+"hue": 0,
+"serial": "0x40907B4C",
+"type": "ManaDrain Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F59",
+"hue": 0,
+"serial": "0x409070BF",
+"type": "Mark Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x40906A14",
+"type": "star sapphire"
+}
+],
+"serial": "0x407FE34C",
+"stones": null,
+"type": "backpack"
+},
+{
+"batch": 41,
+"items": [
+{
+"amount": 58,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+17,
+15
+],
+"w": 44
+},
+"graphic": "0x09F1",
+"hue": 0,
+"name": "58 cut of raw ribs",
+"serial": "0x408FEFC4",
+"type": "cuts of raw ribs"
+}
+],
+"serial": "0x40836C01",
+"stones": 58,
+"type": "backpack"
+},
+{
+"batch": 42,
+"items": [
+{
+"amount": 19,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+17,
+15
+],
+"w": 44
+},
+"graphic": "0x09F1",
+"hue": 0,
+"name": "19 cut of raw ribs",
+"serial": "0x4090ADB6",
+"type": "cuts of raw ribs"
+},
+{
+"amount": 6714,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x408FA098",
+"type": "gold coin"
+},
+{
+"amount": 4,
+"art": {
+"h": 33,
+"visible": [
+31,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F16",
+"hue": 0,
+"serial": "0x4090A964",
+"type": "amethysts"
+},
+{
+"amount": 3,
+"art": {
+"h": 38,
+"visible": [
+34,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F15",
+"hue": 0,
+"serial": "0x409061D5",
+"type": "citrines"
+},
+{
+"amount": 1,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x4090A96F",
+"type": "star sapphire"
+},
+{
+"amount": 20,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+37,
+34
+],
+"w": 44
+},
+"graphic": "0x1081",
+"hue": 0,
+"serial": "0x4090B168",
+"type": "cut up leather"
+},
+{
+"amount": 1,
+"art": {
+"h": 30,
+"visible": [
+20,
+1,
+14,
+8
+],
+"w": 49
+},
+"graphic": "0x1540",
+"hue": 0,
+"name": "a magic bandana",
+"serial": "0x4090A965",
+"true_name": "bandana of night eyes (17 charges)",
+"type": "bandana"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+4,
+1,
+32,
+32
+],
+"w": 48
+},
+"graphic": "0x13BE",
+"hue": 0,
+"name": "a magic chainmail leggings",
+"serial": "0x409058A6",
+"true_name": "chainmail leggings of defense",
+"type": "chainmail leggings"
+},
+{
+"amount": 12,
+"art": {
+"h": 34,
+"visible": [
+10,
+1,
+22,
+20
+],
+"w": 44
+},
+"graphic": "0x0F88",
+"hue": 0,
+"serial": "0x408FCA5C",
+"type": "Nightshade"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F60",
+"hue": 0,
+"serial": "0x409058A9",
+"type": "Gate Travel Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5A",
+"hue": 0,
+"serial": "0x409058AF",
+"type": "Mass Curse Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5F",
+"hue": 0,
+"serial": "0x4090A971",
+"type": "Flamestrike Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F48",
+"hue": 0,
+"serial": "0x4090A972",
+"type": "Fire Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 34,
+"visible": [
+11,
+1,
+24,
+19
+],
+"w": 44
+},
+"graphic": "0x1B7B",
+"hue": 0,
+"name": "a magic metal shield",
+"serial": "0x40906F9C",
+"true_name": "a durable metal shield of defense",
+"type": "metal shield"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F46",
+"hue": 0,
+"serial": "0x40906F9D",
+"type": "Arch Protection Sc"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F50",
+"hue": 0,
+"serial": "0x40906F9F",
+"type": "Magic Reflection S"
+},
+{
+"amount": 60,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+37,
+34
+],
+"w": 44
+},
+"graphic": "0x1081",
+"hue": 0,
+"serial": "0x4090208B",
+"type": "cut up leather"
+},
+{
+"amount": 1,
+"art": {
+"h": 33,
+"visible": [
+9,
+1,
+19,
+18
+],
+"w": 44
+},
+"graphic": "0x0F50",
+"hue": 0,
+"name": "a magic crossbow",
+"serial": "0x4090CF9B",
+"true_name": "a surpassingly accurate crossbow of force",
+"type": "crossbow"
+},
+{
+"amount": 1,
+"art": {
+"h": 28,
+"visible": [
+24,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F26",
+"hue": 0,
+"serial": "0x4090CF9D",
+"type": "diamond"
+},
+{
+"amount": 2,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x4090CFA2",
+"type": "tourmalines"
+},
+{
+"amount": 1,
+"art": {
+"h": 18,
+"visible": [
+11,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F10",
+"hue": 0,
+"serial": "0x40909283",
+"type": "emerald"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4A",
+"hue": 0,
+"serial": "0x40909288",
+"type": "Lightning Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 22,
+"visible": [
+16,
+1,
+9,
+9
+],
+"w": 44
+},
+"graphic": "0x1F07",
+"hue": 0,
+"name": "a magic earrings",
+"serial": "0x4090E46E",
+"true_name": "earrings of strength (11 charges)",
+"type": "earrings"
+},
+{
+"amount": 6,
+"art": {
+"h": 33,
+"visible": [
+11,
+1,
+25,
+11
+],
+"w": 44
+},
+"graphic": "0x0F8C",
+"hue": 0,
+"serial": "0x408FD023",
+"type": "Sulfurous Ash"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4D",
+"hue": 0,
+"serial": "0x4090E46F",
+"type": "Blade Spirits Scro"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F45",
+"hue": 0,
+"serial": "0x4090E477",
+"type": "Archcure Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 30,
+"visible": [
+8,
+1,
+26,
+12
+],
+"w": 44
+},
+"graphic": "0x0F7B",
+"hue": 0,
+"serial": "0x4090736F",
+"type": "Blood Moss"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F54",
+"hue": 0,
+"serial": "0x4090B81C",
+"type": "Summon Creature Sc"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5D",
+"hue": 0,
+"serial": "0x4090B81E",
+"type": "Chain Lightning Sc"
+},
+{
+"amount": 3,
+"art": {
+"h": 44,
+"visible": [
+13,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F19",
+"hue": 0,
+"serial": "0x4090D8D6",
+"type": "sapphires"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F64",
+"hue": 0,
+"serial": "0x4090D8D7",
+"type": "Polymorph Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4F",
+"hue": 0,
+"serial": "0x4090D8DA",
+"type": "Incognito Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 33,
+"visible": [
+13,
+1,
+17,
+17
+],
+"w": 44
+},
+"graphic": "0x0F3F",
+"hue": 0,
+"serial": "0x40910FCF",
+"type": "arrow"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F67",
+"hue": 0,
+"serial": "0x4091303F",
+"type": "Resurrection Scrol"
+},
+{
+"amount": 2,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x4091184E",
+"type": "pieces of amber"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F62",
+"hue": 0,
+"serial": "0x4091185F",
+"type": "Mass Dispel Scrol"
+}
+],
+"serial": "0x4098E063",
+"stones": 288,
+"type": "backpack"
+},
+{
+"batch": 43,
+"items": [
+{
+"amount": 19,
+"art": {
+"h": 32,
+"visible": [
+11,
+1,
+17,
+15
+],
+"w": 44
+},
+"graphic": "0x09F1",
+"hue": 0,
+"name": "19 cut of raw ribs",
+"serial": "0x40954627",
+"type": "cuts of raw ribs"
+},
+{
+"amount": 2,
+"art": {
+"h": 28,
+"visible": [
+24,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F26",
+"hue": 0,
+"serial": "0x409532B2",
+"type": "diamonds"
+},
+{
+"amount": 6,
+"art": {
+"h": 43,
+"visible": [
+25,
+1,
+7,
+6
+],
+"w": 44
+},
+"graphic": "0x0F21",
+"hue": 0,
+"serial": "0x409532B0",
+"type": "star sapphires"
+},
+{
+"amount": 7,
+"art": {
+"h": 38,
+"visible": [
+6,
+1,
+6,
+6
+],
+"w": 44
+},
+"graphic": "0x0F2D",
+"hue": 0,
+"serial": "0x409532AA",
+"type": "tourmalines"
+},
+{
+"amount": 10508,
+"art": {
+"h": 32,
+"visible": [
+7,
+1,
+31,
+23
+],
+"w": 44
+},
+"graphic": "0x0EED",
+"hue": 0,
+"serial": "0x40930CCF",
+"type": "gold coin"
+},
+{
+"amount": 9,
+"art": {
+"h": 24,
+"visible": [
+14,
+1,
+14,
+13
+],
+"w": 44
+},
+"graphic": "0x0F86",
+"hue": 0,
+"serial": "0x40942039",
+"type": "Mandrake Roots"
+},
+{
+"amount": 4,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F60",
+"hue": 0,
+"serial": "0x409549FB",
+"type": "Gate Travel Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F56",
+"hue": 0,
+"serial": "0x40954A00",
+"type": "Energy Bolt Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F45",
+"hue": 0,
+"serial": "0x40953D0B",
+"type": "Archcure Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 33,
+"visible": [
+31,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F16",
+"hue": 0,
+"serial": "0x40953D0C",
+"type": "amethysts"
+},
+{
+"amount": 3,
+"art": {
+"h": 38,
+"visible": [
+34,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F15",
+"hue": 0,
+"serial": "0x40953D0E",
+"type": "citrines"
+},
+{
+"amount": 6,
+"art": {
+"h": 30,
+"visible": [
+8,
+1,
+26,
+12
+],
+"w": 44
+},
+"graphic": "0x0F7B",
+"hue": 0,
+"serial": "0x409386C8",
+"type": "Blood Moss"
+},
+{
+"amount": 3,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F59",
+"hue": 0,
+"serial": "0x40952C92",
+"type": "Mark Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 39,
+"visible": [
+6,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F49",
+"hue": 0,
+"serial": "0x40952FB5",
+"type": "Greater Heal Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 46,
+"visible": [
+38,
+0,
+29,
+29
+],
+"w": 82
+},
+"graphic": "0x0F61",
+"hue": 0,
+"name": "a magic longsword",
+"serial": "0x40955A27",
+"true_name": "an accurate longsword of might",
+"type": "longsword"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5E",
+"hue": 0,
+"serial": "0x40955A28",
+"type": "Energy Fied Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F54",
+"hue": 0,
+"serial": "0x40955A29",
+"type": "Summon Creature Sc"
+},
+{
+"amount": 9,
+"art": {
+"h": 26,
+"visible": [
+18,
+1,
+13,
+11
+],
+"w": 44
+},
+"graphic": "0x0F85",
+"hue": 0,
+"serial": "0x4093DC4C",
+"type": "Ginseng"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5A",
+"hue": 0,
+"serial": "0x40955B75",
+"type": "Mass Curse Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 44,
+"visible": [
+13,
+1,
+3,
+3
+],
+"w": 44
+},
+"graphic": "0x0F19",
+"hue": 0,
+"serial": "0x40955778",
+"type": "sapphire"
+},
+{
+"amount": 2,
+"art": {
+"h": 37,
+"visible": [
+29,
+1,
+8,
+6
+],
+"w": 44
+},
+"graphic": "0x0F25",
+"hue": 0,
+"serial": "0x40957FB5",
+"type": "pieces of amber"
+},
+{
+"amount": 3,
+"art": {
+"h": 20,
+"visible": [
+20,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F7A",
+"hue": 0,
+"serial": "0x40938AC5",
+"type": "Black Pearls"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5B",
+"hue": 0,
+"serial": "0x40954EA4",
+"type": "Paralyze Field Scr"
+},
+{
+"amount": 6,
+"art": {
+"h": 29,
+"visible": [
+7,
+1,
+20,
+7
+],
+"w": 44
+},
+"graphic": "0x0F84",
+"hue": 0,
+"serial": "0x409405C1",
+"type": "Garlic"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4E",
+"hue": 0,
+"serial": "0x40956CF5",
+"type": "Dispel Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 34,
+"visible": [
+20,
+1,
+16,
+16
+],
+"w": 44
+},
+"graphic": "0x1F0B",
+"hue": 0,
+"name": "a magic orc helm",
+"serial": "0x4095A30C",
+"true_name": "an orc helm of guarding",
+"type": "orc helm"
+},
+{
+"amount": 2,
+"art": {
+"h": 29,
+"visible": [
+12,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F13",
+"hue": 0,
+"serial": "0x4095A311",
+"type": "rubies"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F53",
+"hue": 0,
+"serial": "0x4095B3EE",
+"type": "Poison Field Scrol"
+},
+{
+"amount": 1,
+"art": {
+"h": 34,
+"visible": [
+11,
+1,
+24,
+19
+],
+"w": 44
+},
+"graphic": "0x1B7B",
+"hue": 0,
+"name": "a magic metal shield",
+"serial": "0x40957070",
+"true_name": "a durable metal shield of guarding",
+"type": "metal shield"
+},
+{
+"amount": 3,
+"art": {
+"h": 33,
+"visible": [
+11,
+1,
+25,
+11
+],
+"w": 44
+},
+"graphic": "0x0F8C",
+"hue": 0,
+"serial": "0x4093D014",
+"type": "Sulfurous Ash"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+12,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F57",
+"hue": 0,
+"serial": "0x40957AE6",
+"type": "Explosion Scroll"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+17,
+1,
+24,
+23
+],
+"w": 44
+},
+"graphic": "0x13B9",
+"hue": 0,
+"name": "a magic viking sword",
+"serial": "0x40959306",
+"true_name": "a viking sword of vanquishing",
+"type": "viking sword"
+},
+{
+"amount": 1,
+"art": {
+"h": 18,
+"visible": [
+11,
+1,
+4,
+4
+],
+"w": 44
+},
+"graphic": "0x0F10",
+"hue": 0,
+"serial": "0x40959308",
+"type": "emerald"
+},
+{
+"amount": 1,
+"art": {
+"h": 39,
+"visible": [
+16,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F52",
+"hue": 0,
+"serial": "0x40958F7C",
+"type": "Paralyze Scroll"
+},
+{
+"amount": 2,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F5C",
+"hue": 0,
+"serial": "0x4095DA37",
+"type": "Reveal Scroll"
+},
+{
+"amount": 3,
+"art": {
+"h": 34,
+"visible": [
+10,
+1,
+22,
+20
+],
+"w": 44
+},
+"graphic": "0x0F88",
+"hue": 0,
+"serial": "0x409595E2",
+"type": "Nightshade"
+},
+{
+"amount": 1,
+"art": {
+"h": 32,
+"visible": [
+10,
+1,
+21,
+18
+],
+"w": 44
+},
+"graphic": "0x1F4C",
+"hue": 0,
+"serial": "0x4095A81E",
+"type": "Recall"
+},
+{
+"amount": 1,
+"art": {
+"h": 56,
+"visible": [
+7,
+0,
+45,
+46
+],
+"w": 56
+},
+"graphic": "0x1F03",
+"hue": 2301,
+"name": "robe",
+"serial": "0x40962C11",
+"type": "robe"
+}
+],
+"serial": "0x407FE30E",
+"stones": 292,
+"type": "backpack"
+}
+]

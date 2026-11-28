@@ -1,0 +1,92 @@
+"""Walking in the test castle: in past the table, along the line, out again (DESIGN.md, "Walking")."""
+import unittest
+
+from sorter import site as S
+from sorter.bridge import Bridge, Stop, UserHas
+from sorter.tests import world
+from sorter.walker import Walker
+
+
+def setup(**kw):
+    castle = world.build(**kw)
+    bridge = Bridge(castle.call, labels=castle.labels, say=lambda t: None)
+    return castle, bridge, Walker(bridge, castle.site, say=lambda t: None)
+
+
+class TestWalking(unittest.TestCase):
+    def test_in_and_out_past_the_table(self):
+        castle, bridge, w = setup(loot=False)
+        w.enter()
+        self.assertTrue(w.is_behind())
+        self.assertEqual(castle.items[S.TABLE]['x'], S.TABLE_ASIDE[0])
+        w.go(S.DEPOT)
+        self.assertEqual(castle.here(), S.DEPOT)
+        w.leave()
+        self.assertEqual(castle.here(), S.PARK)
+        t = castle.items[S.TABLE]
+        self.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
+        self.assertTrue(castle.items[S.TABLE_OTHER]['locked'])
+        self.assertEqual(castle.events('PATHFINDER'), [], 'every hop should be a straight line he can walk')
+
+    def test_the_table_is_locked_from_in_front_as_he_passes(self):
+        # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE. Don't go to the great hall and then back"
+        castle, bridge, w = setup(loot=False)
+        w.enter()
+        w.go(S.DEPOT)
+        w.leave()
+        steps = [e[2][:2] for e in castle.log if e[1] in ('step', 'house')]
+        house = [k for k, e in enumerate(castle.log) if e[1] == 'house' and e[2] == 'i wish to lock this down'][0]
+        where = [e[2][:2] for e in castle.log[:house] if e[1] == 'step'][-1]
+        self.assertEqual(where, S.TABLE_FRONT)
+        hall = [k for k, e in enumerate(castle.log) if e[1] == 'step' and e[2][:2] == S.PARK]
+        self.assertTrue(all(k > house for k in hall))
+
+    def test_the_gems_chest_to_the_east_wall_goes_straight_there(self):
+        # 2026-11-27: every walk from the gems chest to the east wall went round by the barrel at 949,2323
+        castle, bridge, w = setup(loot=False)
+        w.enter()
+        w.go(S.DEPOT)
+        n = len(castle.log)
+        w.go((948, 2337))
+        steps = [e[2] for e in castle.log[n:] if e[1] == 'step']
+        self.assertTrue(all(s[1] >= 2337 for s in steps), steps)
+        self.assertLessEqual(len(steps), 18)
+        self.assertEqual(castle.events('PATHFINDER'), [])
+
+    def test_someone_on_the_last_tile(self):
+        castle, bridge, w = setup(loot=False)
+        w.enter()
+        w.go(S.DEPOT)
+        castle.people.add((948, 2337))
+        w.go((948, 2337))
+        self.assertEqual(S.cheb(castle.here(), (948, 2337)), 1)
+
+    def test_a_takeover_stops_at_once(self):
+        castle, bridge, w = setup(loot=False)
+        castle.faults.append((castle.actions + 3, 'takeover', 'a step at 12:00:00'))
+        with self.assertRaises(UserHas):
+            w.enter()
+        steps = len(castle.events('step'))
+        with self.assertRaises(UserHas):
+            w.go((935, 2338))
+        self.assertEqual(len(castle.events('step')), steps)  # not a step more
+        self.assertEqual(castle.taken_over, 'a step at 12:00:00')  # never resumed over the user
+
+    def test_a_quiet_server_stops_it(self):
+        castle, bridge, w = setup(loot=False)
+        castle.faults.append((castle.actions + 2, 'quiet', 'no answer when opening'))
+        with self.assertRaises(Stop) as e:
+            w.enter()
+        self.assertIn('no answer', str(e.exception))
+        self.assertTrue(castle.halted)
+
+    def test_a_world_save_is_waited_out(self):
+        castle, bridge, w = setup(loot=False)
+        bridge.sleep = lambda s: castle.say('World save complete.')
+        castle.faults.append((castle.actions + 2, 'save', None))
+        w.enter()
+        self.assertTrue(w.is_behind())
+
+
+if __name__ == '__main__':
+    unittest.main()

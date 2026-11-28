@@ -1,0 +1,154 @@
+"""Clem's walks in the castle, leg by leg, and the user's table (DESIGN.md, "Walking").
+
+Every walk is the site's route cut into straight legs; each leg is one /travel with a waypoint every 2 tiles (the
+stairs: one /walk a tile), and after each one his position is read back (/status sends nothing to the server). He
+must be on the leg's end on the right floor; one tile short (someone in the way) is put right with one step, and
+anything else stops the trip and says where he is.
+
+The table (943,2323) shuts off everything the sorter works on. It's opened once on the way in and closed once on
+the way out, from in front, right as he passes it (the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU
+LEAVE"), and both tables are checked to say "locked down".
+"""
+from sorter import site as S
+from sorter.bridge import Stop
+
+
+class Walker:
+    def __init__(self, bridge, site, say=print):
+        self.bridge, self.site, self.say = bridge, site, say
+        self.legs = []           # every leg walked, for the tests and the log
+        self.table_aside = None  # where the table stands when he moved it
+        home = dict(site.blocking)
+        self.behind = self.region(S.DEPOT, home)
+
+    def region(self, start, blocked):
+        seen, todo = {(start[0], start[1], 'g')}, [(start[0], start[1], 'g')]
+        while todo:
+            n = todo.pop()
+            for m in self.site.neighbours(n, blocked):
+                if m not in seen:
+                    seen.add(m)
+                    todo.append(m)
+        return seen
+
+    # ---- where he is ----
+    def here(self):
+        st = self.bridge.status()
+        x, y, z = st['x'], st['y'], st['z']
+        for s in S.STAIRS:
+            if (x, y) in s['tiles'][1:-1] and 6 < z < 26:
+                return (x, y, 's')
+        return (x, y, S.floor_of(z))
+
+    def is_behind(self, node=None):
+        return (node or self.here()) in self.behind
+
+    def blocked(self):
+        """The furniture as recorded, with the table where it stands now."""
+        b = dict(self.site.blocking)
+        t = self.bridge.item(S.TABLE)
+        if t and not t.get('insideOf'):
+            at = (t['item']['x'], t['item']['y'])
+            if at != S.TABLE_HOME:
+                b.pop((S.TABLE_HOME[0], S.TABLE_HOME[1], 'g'), None)
+                b[(at[0], at[1], 'g')] = S.TABLE
+        return b
+
+    # ---- walking ----
+    def go(self, goal, what=''):
+        goal = (goal[0], goal[1], goal[2] if len(goal) > 2 else 'g')
+        here = self.here()
+        if here == goal:
+            return
+        legs = self.site.way(here, goal, self.blocked())
+        if legs is None:
+            raise Stop(f"no way {what or 'to %d,%d' % goal[:2]} from {here[0]},{here[1]}")
+        for k, leg in enumerate(legs):
+            self.leg(leg, what, last=k == len(legs) - 1)
+
+    def leg(self, leg, what, last=False):
+        self.legs.append(leg)
+        if leg.kind == 'stairs':
+            for _ in range(2):
+                self.bridge.walk(leg.end[0], leg.end[1], 0)
+                if self.here()[:2] == leg.end:
+                    return
+            raise Stop(f"stuck on the stairs going {what} at {self.here()[:2]} (next {leg.end})")
+        r = self.bridge.travel(leg.waypoints())
+        here = self.here()
+        if here[:2] == leg.end and here[2] == leg.floor:
+            return
+        if here[2] == leg.floor and S.cheb(here, leg.end) <= 2:
+            self.bridge.walk(leg.end[0], leg.end[1], 0)  # the last tile or two: one plain step
+            here = self.here()
+            if here[:2] == leg.end:
+                return
+            if last and S.cheb(here, leg.end) <= 1:
+                self.say(f'{leg.end[0]},{leg.end[1]} is taken; next to it at {here[0]},{here[1]}')
+                return
+        raise Stop(f"the way {what} stopped at {here[0]},{here[1]} ({r.get('stopped') or 'not there'}); "
+                   f"the leg was {leg.start} to {leg.end}")
+
+    # ---- the table ----
+    def table_at(self):
+        t = self.bridge.item(S.TABLE)
+        if t is None:
+            return None
+        if t.get('insideOf'):
+            raise Stop('the table is not on the ground (in a pack?)')
+        return (t['item']['x'], t['item']['y'])
+
+    def locked(self, serial):
+        lines = ' '.join(self.bridge.name([serial]).get(serial, [])).lower()
+        return 'locked down' in lines
+
+    def house(self, words, want):
+        a = self.bridge.say_words(words)
+        t = self.bridge.target(S.TABLE)
+        said = (self.bridge.texts(t) + ' ' + self.bridge.texts(a)).lower()
+        if want not in said:
+            raise Stop(f'"{words}" on the table: {said.strip() or "no answer"}')
+
+    def enter(self):
+        """Behind the tables: to the stand in front, the table aside, through. Nothing to do if he's behind already
+        (or the table is aside: then straight through)."""
+        if self.is_behind():
+            return
+        self.go(S.TABLE_FRONT, "to the user's table")
+        at = self.table_at()
+        if at == S.TABLE_HOME:
+            if self.locked(S.TABLE):
+                self.house('i wish to release this', 'no longer locked down')
+            r = self.bridge.put_down(S.TABLE, *S.TABLE_ASIDE)
+            if self.table_at() != S.TABLE_ASIDE:
+                raise Stop(f"the table did not go aside to {S.TABLE_ASIDE}: {self.bridge.texts(r)}")
+            self.say('the table is aside: the way behind it is open')
+        self.table_aside = self.table_at()
+        self.go(S.TABLE_BEHIND, 'past the table')
+
+    def leave(self, park=S.PARK):
+        """Out past the tables, the table back and locked down from in front as he passes it, then to park."""
+        if self.is_behind():
+            self.go(S.TABLE_BEHIND, "to the user's table")
+            self.go(S.TABLE_FRONT, 'out past the table')
+        self.close_table()
+        self.go(park, 'to the middle of the great hall')
+
+    def close_table(self):
+        at = self.table_at()
+        here = self.here()[:2]
+        if here not in (S.TABLE_FRONT, S.TABLE_BEHIND):
+            self.go(S.TABLE_FRONT, "to the user's table")
+        if at != S.TABLE_HOME:
+            if self.locked(S.TABLE):  # the user may have locked it down where it stood aside
+                self.house('i wish to release this', 'no longer locked down')
+            self.bridge.put_down(S.TABLE, *S.TABLE_HOME)
+            if self.table_at() != S.TABLE_HOME:
+                raise Stop(f'the table did not go back to {S.TABLE_HOME}')
+        if not self.locked(S.TABLE):
+            self.house('i wish to lock this down', 'locked down')
+        for t in (S.TABLE, S.TABLE_OTHER):
+            if not self.locked(t):
+                raise Stop(f'the table {t} does not say "locked down"')
+        self.table_aside = None
+        self.say('both tables are in their places and locked down')
