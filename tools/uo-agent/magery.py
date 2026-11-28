@@ -250,11 +250,9 @@ def healer(machete, bananas, heal_at, state):
                 after = max(after, m['id'])
                 if any(w in m['text'].lower() for w in BANDAGE_ENDED):
                     end = m['text']
-        if not end:
-            # never a second bandage on top of one that hasn't ended (the user, 2026-11-28: "make sure he doesn't try
-            # to bandage again until the previous bandage attempt is complete")
-            stop_all(f'{HEALER}: no end message {BANDAGE_TIMEOUT} s after "{BANDAGE_BEGUN}": not bandaging again')
-            return
+        # never a second bandage on top of one that hasn't ended (the user, 2026-11-28: "make sure he doesn't try to
+        # bandage again until the previous bandage attempt is complete"); a bandage is long over 20 s on, so with no
+        # end message he just carries on (the user: "I want this to keep going so I don't have to intervene")
         now = bananas.status()['hits']
         state['bandages'] = state.get('bandages', 0) + 1
         say(f'{HEALER}: bandage {state["bandages"]} on {TARGET} at {before} hits: {end or "no end message"} '
