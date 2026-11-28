@@ -92,6 +92,8 @@ The clients run every character at once, so this stops every loop. In order:
   `vault/` and `routes/` change while tools run, without anyone editing them. After every tool run, loop stop or
   finished step, and before ending any turn in which a UO tool ran, run `python3 -I tools/uo-agent/commit_data.py`:
   it commits only those files and pushes to `fork`. A long loop (mining runs for days) gets it at each report too.
+  A Stop hook in `~/.claude/settings.json` also runs it at the end of every turn of any session under `~/claude`
+  (the user, 2026-11-28), as a backstop; still run it yourself after each run.
 - **Before ending a turn**, check `git status --short`: nothing you did, or a tool you ran wrote, is left over.
 - **Uncommitted work from another session** (found by `git status`):
   - If that session is alive, message it to commit its work.

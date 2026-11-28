@@ -101,6 +101,8 @@ is in `castle/tools-room.json`, the vault page in `vault/`), and no session saw 
 uncommitted for days. After every tool run, loop stop or finished step, and before ending any turn in which a UO
 tool ran, run `python3 -I commit_data.py` (commits just those data files and pushes to `fork`; nothing to do when
 they're unchanged). Code and doc changes are committed and pushed by the session that made them, as they settle.
+A Stop hook in `~/.claude/settings.json` also runs it at the end of every turn of any session under `~/claude`
+(the user, 2026-11-28), as a backstop; still run it yourself after each run.
 
 **`/uo <task>` (the user, 2026-11-17)** is the way into everything else: the skill `skills/uo/SKILL.md` (linked
 from `~/.claude/skills/uo/SKILL.md` the same way) gets a new session oriented (docs, other sessions, running loops),
