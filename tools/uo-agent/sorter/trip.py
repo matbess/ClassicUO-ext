@@ -41,17 +41,26 @@ WAND_LOW = 30                  # fewer charges than this in his hand: a spare co
 UNIDENTIFIED = re.compile(r'^(an? )?magic ', re.I)
 DEPOT = (S.DEPOT[0], S.DEPOT[1], 'g')
 BAG_WEIGHT = 3                 # an empty backpack
+TOPUP = 250                    # the entrance reagent chest is kept at 250 of each (the user, 2026-11-22)
+ENTRANCE = '0x406F2466'        # the user's secure entrance reagent chest, 938 2nd, by the window
+BACKUP = '0x4059020A'          # the user's own backup reagents chest by the forge, 2327 2nd: the first source
+BAGS_IN_BACKUP = {'0x0E75', '0x0E76'}  # looked in: backpacks and bags, never pouches (trapped) or boxes
 
 
 class Trip:
-    def __init__(self, bridge, site=None, say=print, save_label=None, names=None, estimates=None):
+    def __init__(self, bridge, site=None, say=print, save_label=None, names=None, estimates=None, state=None,
+                 save_state=None):
         self.b, self.site, self.say = bridge, site or S.Site(), say
         self.w = Walker(bridge, self.site, say)
         self.save_label = save_label or (lambda serial, text: None)
         self.names_cache = names or (lambda: {})
         self.estimates = estimates or {}  # chest -> items it held at the last count
+        # the loot he has in his pack, kept across a stop so a run after it knows those are loot, not his own
+        self.state = state if state is not None else {}
+        self.save_state = save_state or (lambda state: None)
         self.opened = set()       # containers opened on this trip (his client knows them while they're near)
         self.seen = {}            # container -> its items as last seen
+        self.parent_of = {}       # item -> the container he last saw it in
         self.names = {}           # serial -> what a single click said (first line)
         self.full = set()         # chests the server said are full
         self.report = collections.defaultdict(list)
@@ -65,6 +74,10 @@ class Trip:
         self.carrying = set()     # what this load carries
         self.carried_bags = []    # loot bags in his pack, to go to the spare backpacks chest once emptied
         self.stowed = set()       # loot bags put away
+        self.tools = []           # shovels and axes for the tools room
+        self.dests = {}           # serial -> where it goes, for everything still to put away
+        self.items_returned = {}  # (reagent, chest) -> amounts put back after a top-up
+        self.top = None
         st = self.b.status()
         self.pack = st['backpack']['serial']
         self.spine = self.site.route(DEPOT, (S.TABLE_BEHIND[0], S.TABLE_BEHIND[1], 'g'), self.open_blocked())
@@ -90,6 +103,8 @@ class Trip:
         elif c is None:
             c = self.b.contents(serial)
         self.seen[serial] = c['items']
+        for i in c['items']:
+            self.parent_of[i['serial']] = serial
         return c['items']
 
     def holders(self, serial):
@@ -108,6 +123,10 @@ class Trip:
             return
         for c in self.holders(serial):
             if c == self.pack:
+                continue
+            if self.carried(c):  # a bag in his pack whose contents his client forgot: open it again
+                self.opened.discard(c)
+                self.look(c)
                 continue
             if not self.b.item(c) or not self.b.contents(c) or not self.b.contents(c)['items']:
                 self.opened.discard(c)
@@ -131,6 +150,13 @@ class Trip:
         chain = self.where(container)
         if chain:
             return chain[0]
+        up = container  # out of his client's sight now: where he last saw it
+        for _ in range(4):
+            up = self.parent_of.get(up)
+            if up is None or up == self.pack:
+                break
+            if up in PLAN:
+                return up
         # out of his client's sight: a bag's label says which chest it's in ("bag: KIND (WHAT, PLACE chest)")
         m = re.search(r'\(([^()]*), ([^()]*) chest\)$', self.labels().get(container, ''))
         if m:
@@ -198,18 +224,119 @@ class Trip:
     # the trip
     def run(self, sort=True, topup=False):
         self.w.enter()
-        try:
+        if topup:
+            self.topup_take()  # he comes in at the forge end, where the backup chest is
+        if sort:
             self.wand_on_the_way()
-            self.go(DEPOT, 'to the dump chests')
-            if sort:
-                self.sort()
-        finally:
-            pass
+        self.go(DEPOT, 'to the dump chests')
+        if topup:
+            self.topup_put()
+        if sort:
+            self.sort()
+        if self.dests:  # what's still to go (the top-up's surplus, back where it came from) on the way out
+            load = [s for s in self.dests if self.carried(s)]
+            self.walk_out(load)
+        if topup:
+            self.topup_report()
         self.leave()
         return self.report
 
     def leave(self):
         self.w.leave()
+
+    # ---- the entrance reagent chest (the user, 2026-11-22; CASTLE.md "Topping up the entrance reagent chest") ----
+    def reagent_piles(self, chest, depth=0):
+        """Every reagent pile in a chest and in the backpacks and bags in it (never pouches or boxes)."""
+        out = []
+        for i in self.look(chest):
+            if i['graphic'] in I.REAGENTS:
+                out.append(dict(i, bag=chest))
+            elif i['graphic'] in BAGS_IN_BACKUP and depth < 2 and i['serial'] not in self.b.rules().get('offLimits', []):
+                out += self.reagent_piles(i['serial'], depth + 1)
+        return out
+
+    def topup_take(self):
+        """At the forge end, where he comes in: up to 250 of each reagent from the user's backup chest, and from
+        the main reagents chest on the way south what the backup hasn't got. How much the entrance chest needs is
+        only known at the depot, so he takes enough for an empty one; what's over goes back where it came from on
+        his next pass north (this trip's way out, or its first load)."""
+        self.top = {'taken': {'backup': {}, 'main': {}}, 'held': {}}
+        want = {g: TOPUP for g in I.REAGENTS}
+        for chest, name in ((BACKUP, 'backup'), (castle_site.targets('reagents', SIDE)[0], 'main')):
+            if not any(want.values()):
+                break
+            self.reach(chest)
+            piles = self.reagent_piles(chest)
+            self.top['held'][name] = {g: sum(p.get('amount', 1) for p in piles if p['graphic'] == g) for g in I.REAGENTS}
+            for g in I.REAGENTS:
+                for p in [p for p in piles if p['graphic'] == g]:
+                    if want[g] <= 0:
+                        break
+                    n = min(want[g], p.get('amount', 1))
+                    self.known(p['serial']) if p['serial'] in self.items else None
+                    self.move(p['serial'], self.pack, amount=n if n < p.get('amount', 1) else None)
+                    self.items[p['serial']] = dict(p, amount=n, bag=self.pack)
+                    self.top.setdefault('piles', []).append((p['serial'], g, name, p['bag']))
+                    self.top['taken'][name][g] = self.top['taken'][name].get(g, 0) + n
+                    want[g] -= n
+
+    def topup_put(self):
+        """At the depot: the entrance chest topped up to 250 of each, onto its piles; what's over stays in his pack
+        to go back."""
+        self.top['before'] = {g: 0 for g in I.REAGENTS}
+        there = {}
+        for i in self.look(ENTRANCE):
+            if i['graphic'] in I.REAGENTS:
+                self.top['before'][i['graphic']] += i.get('amount', 1)
+                there.setdefault(i['graphic'], i['serial'])
+        need = {g: max(0, TOPUP - n) for g, n in self.top['before'].items()}
+        for serial, g, name, home in list(self.top.get('piles', [])):
+            if need[g] <= 0:
+                continue
+            have = self.items[serial]['amount']
+            n = min(need[g], have)
+            to = there.get(g)
+            if to:
+                r = self.move(serial, to, amount=n if n < have else None)
+            else:
+                x, y = Layout(self.seen[ENTRANCE], AREA).spot({'w': 30, 'h': 30, 'visible': [0, 0, 30, 30]})
+                r = self.move(serial, ENTRANCE, x, y, amount=n if n < have else None)
+                there[g] = serial
+            if r is None:  # a secure: "That container cannot hold more weight."
+                self.tell('the entrance reagent chest is full (a secure holds 395 stones): the rest stays short')
+                break
+            need[g] -= n
+            put = self.top.setdefault('put', {}).setdefault(name, {})
+            put[g] = put.get(g, 0) + n
+            if n < have:  # the part left in his pack is a new pile: find it
+                left = [i for i in self.look(self.pack) if i['graphic'] == g and i['serial'] not in
+                        {p[0] for p in self.top['piles']}]
+                if left:
+                    self.items[left[0]['serial']] = dict(left[0], bag=self.pack)
+                    self.top['piles'].append((left[0]['serial'], g, name, home))
+            self.items.pop(serial, None) if n == have else None
+        self.top['after'] = {g: 0 for g in I.REAGENTS}
+        for i in self.look(ENTRANCE):
+            if i['graphic'] in I.REAGENTS:
+                self.top['after'][i['graphic']] += i.get('amount', 1)
+        # the surplus: back to the chest it came from, onto its pile there
+        for serial, g, name, home in self.top['piles']:
+            if serial in self.items and self.carried(serial):
+                self.dests[serial] = ('return', home)
+
+    def topup_report(self):
+        """Both tables, every reagent (memory reagent-topup-report): the entrance chest, and the backup chest left."""
+        rows = []
+        put = self.top.get('put', {})
+        for g, n in sorted(I.REAGENTS.items(), key=lambda kv: kv[1]):
+            rows.append({'reagent': n, 'before': self.top['before'][g],
+                         'from backup': put.get('backup', {}).get(g, 0), 'from main': put.get('main', {}).get(g, 0),
+                         'now': self.top['after'][g], 'short': max(0, TOPUP - self.top['after'][g]),
+                         'backup left': self.top['held'].get('backup', {}).get(g, 0) - put.get('backup', {}).get(g, 0)})
+        self.report['reagent top-up'] = rows
+        short = [r['reagent'] for r in rows if r['short']]
+        if short:
+            self.tell('still short in the entrance chest: ' + ', '.join(short))
 
     # ---- ID wands ----
     def wand(self):
@@ -258,7 +385,7 @@ class Trip:
 
     def tell(self, text):
         if text not in self.report['tell the user']:
-            self.tell(text)
+            self.report['tell the user'].append(text)
 
     # ---- moves ----
     def move(self, serial, to, x=None, y=None, amount=None):
@@ -283,8 +410,9 @@ class Trip:
         bags, items = [], {}
         self.bag_holder = {}
         intake = castle_site.intake(SIDE)
+        mine = set(self.state.get('carried', [])) | {USER_LOOT_BAG}
         roots = [(c, i) for c in intake for i in self.look(c)] + \
-                [(self.pack, i) for i in self.look(self.pack) if i['serial'] == USER_LOOT_BAG]
+                [(self.pack, i) for i in self.look(self.pack) if i['serial'] in mine]
         queue = []
         for holder, i in roots:
             if I.kind(i) == 'container':
@@ -360,12 +488,19 @@ class Trip:
             if I.kind(i) == 'container':
                 continue
             dests[s] = R.destination(i, self.name_of(s))
+            if dests[s][0] == 'tools room':  # the tools room is tools_room.py's: into his pack for it
+                del dests[s]
+                self.tools.append(s)
+                continue
             self.report[dests[s][0]].append(self.name_of(s) or i['type'])
         for s in self.trash_later:
             dests[s] = ('trash',)
-        self.dests = dests
+        self.dests.update(dests)
         self.at_the_depot(bags)
         self.loads(bags)
+        self.state['carried'] = [s for s in self.state.get('carried', []) if s in self.dests or
+                                 s in self.carried_bags]
+        self.save_state(self.state)
 
     # ---- at the depot ----
     def depot_reaches(self, dest):
@@ -383,6 +518,10 @@ class Trip:
             if self.depot_reaches(d):
                 if self.deliver(s, d):
                     del self.dests[s]
+        for s in self.tools:  # for the tools room: into his pack, and tools_room.py puts them away
+            self.known(s)
+            if self.move(s, self.pack):
+                self.report['in his pack for the tools room (tools_room.py put)'].append(self.name_of(s) or s)
 
     # ---- deliveries ----
     def resolve(self, serial, dest):
@@ -396,6 +535,9 @@ class Trip:
             dest = ('pile', 'smelting')
         if kind == 'spares':
             return (SPARES, None, None)
+        if kind == 'return':  # the top-up's surplus: onto its pile in the chest (or bag) it came from
+            pile = self.pile_in(dest[1], item) if dest[1] in self.seen else None
+            return (dest[1], pile, None)
         if kind == 'cut':  # where the scissors are: the tools chest by the forge
             return (castle_site.targets('tools', SIDE)[0], None, None)
         if kind == 'limit':
@@ -435,7 +577,7 @@ class Trip:
         if not item or container not in self.seen:
             return None
         for i in self.seen[container]:
-            if i['graphic'] == item['graphic'] and i.get('hue', 0) == item.get('hue', 0) and \
+            if i.get('graphic') == item.get('graphic') and i.get('hue', 0) == item.get('hue', 0) and \
                     i['serial'] != item['serial'] and (i.get('amount', 1) > 1 or item.get('amount', 1) > 1) and \
                     I.kind(i) != 'gear':
                 return i['serial']
@@ -443,6 +585,7 @@ class Trip:
 
     def deliver(self, serial, dest):
         """Put one item where it goes, from wherever he stands (he must be in reach). True when it went."""
+        self.known(serial)
         if dest[0] == 'cut':
             return self.cut(serial)
         for _ in range(3):
@@ -465,6 +608,8 @@ class Trip:
                 pile = self.pile_in(container, self.items.get(serial))
             elif container == SPARES:
                 self.look(container)
+            if not new_bag and container not in (S.BARREL, SPARES):
+                pile = self.pile_in(container, self.items.get(serial))  # from what he sees now, not before
             # placed where it fits (a pile: onto it)
             to, x, y = (pile, None, None) if pile else (container, None, None)
             if not pile and container != S.BARREL:
@@ -587,7 +732,9 @@ class Trip:
         room -= BAG_WEIGHT * 1.2 * max(0, len(new) - len(self.empties))
 
         def est(serials):
-            return sum(I.weight(self.items[x]) * 1.15 for x in serials if x in self.items)
+            # no margin: a bag that fits goes whole (the user, 2026-11-27: "each of those loot bags I had in clems
+            # inventory just fine"); his real weight is read after every pick, and too much goes straight back
+            return sum(I.weight(self.items[x]) for x in serials if x in self.items)
 
         # whole bags, the ones going farthest first; then single pieces from what's left
         whole, pieces = [], []
@@ -595,7 +742,7 @@ class Trip:
         for bag in sorted(outer, key=lambda b: max(far(x) for x in self.inside(b)), reverse=True):
             inner = self.inside(bag)
             more = {x for x in map(new_bag, inner) if x} - new
-            w = est(inner) + BAG_WEIGHT * (1 + 1.2 * len(more))
+            w = est(inner) + BAG_WEIGHT * (1 + 1.2 * len(more)) + 1  # a stone for the server's rounding
             if w <= room:
                 whole.append(bag)
                 new |= more
@@ -603,7 +750,7 @@ class Trip:
         loose = [x for x in self.dests if not self.carried(x) and not any(h in whole for h in self.holders(x))]
         for x in sorted(loose, key=far, reverse=True):
             more = {new_bag(x)} - {None} - new
-            w = est([x]) + BAG_WEIGHT * 1.2 * len(more)
+            w = est([x]) + BAG_WEIGHT * 1.2 * len(more) + 1
             if w <= room:
                 pieces.append(x)
                 new |= more
@@ -620,10 +767,13 @@ class Trip:
                 break
             st = self.b.status()
             if st['weight'] > st['weightMax']:  # heavier than it looked: back it goes, for the next load
-                self.move(bag, self.bag_holder.get(bag) or self.items[bag]['bag'])
+                home = [h for h in self.holders(bag) if h != self.pack and not self.carried(h)]
+                self.move(bag, home[-1] if home else castle_site.intake(SIDE)[0])
                 break
             if bag in whole:
                 self.carried_bags.append(bag)
+            self.state.setdefault('carried', []).append(bag)
+            self.save_state(self.state)
         return [x for x in self.dests if self.carried(x)]
 
     def empty_backpack(self):

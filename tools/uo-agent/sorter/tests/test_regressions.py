@@ -1,0 +1,116 @@
+"""One test for each thing that went wrong in the game, set up the way it happened (DESIGN.md, "The tests")."""
+import unittest
+
+import castle_plan
+from sorter import site as S
+from sorter.bridge import Bridge, UserHas
+from sorter.tests import world
+from sorter.trip import Trip
+
+PLAN = castle_plan.plan()
+INTAKE = sorted(s for s, e in PLAN.items() if e['what'] == 'intake (east)')
+MAIN_REAGENTS = next(s for s, e in PLAN.items() if e['what'] == 'reagents' and e['side'] == 'east')
+
+
+def trip_for(castle, state=None):
+    names = lambda: {s: i['name'] for s, i in castle.items.items() if i.get('name')}  # noqa: E731
+    bridge = Bridge(castle.call, labels=lambda: castle.labels, say=lambda t: None)
+    return Trip(bridge, site=castle.site, say=lambda t: None, names=names, state=state,
+                save_label=lambda s, t: castle.labels.__setitem__(s, t))
+
+
+def assert_done(test, castle, report):
+    for ch in INTAKE:
+        test.assertEqual(castle.children(ch), [], ch)
+    test.assertEqual(castle.events('OVERWEIGHT'), [])
+    test.assertEqual(castle.events('PATHFINDER'), [])
+    test.assertEqual(castle.here(), S.PARK)
+    t = castle.items[S.TABLE]
+    test.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
+    for k in ('NO ROOM', 'could not put away', 'left where it was', 'bags still holding things'):
+        test.assertEqual(report.get(k, []), [], k)
+
+
+class TestWeight(unittest.TestCase):
+    def test_a_bag_that_fits_is_carried_whole(self):
+        # 2026-11-27: a 30-stone margin left the user's 277-295 stone bags behind ("each of those loot bags I had in
+        # clems inventory just fine"): with 327 stones free, a 293-stone bag goes in one move
+        c = world.build(loot=False)
+        bag = c.add({'graphic': '0x0E75', 'type': 'backpack', 'weight': 3}, parent=INTAKE[0])
+        for _ in range(29):
+            c.add({'graphic': '0x1415', 'type': 'platemail', 'weight': 10, 'name': 'platemail'}, parent=bag)
+        self.assertGreaterEqual(c.me['weightMax'] - c.weight(), 293 + 1)
+        report = trip_for(c).run(sort=True)
+        into_pack = [e for e in c.events('move') if e[3] == c.me['pack']]
+        self.assertIn(bag, [e[2] for e in into_pack])
+        self.assertEqual([e for e in into_pack if c.items.get(e[2], {}).get('type') == 'platemail'], [])
+        assert_done(self, c, report)
+
+    def test_loose_reagents_never_take_him_over(self):
+        # 2026-11-26: 1,030 loose reagents from the dump chests took him to 415/390 and nothing could be picked up
+        c = world.build(loot=False)
+        for gr, n in (('0x0F88', 1620), ('0x0F86', 1000), ('0x0F84', 900), ('0x0F85', 800)):
+            c.add({'graphic': gr, 'type': 'reagent', 'amount': n, 'weight': 0.1, 'stackable': True}, parent=INTAKE[1])
+        before = {i['graphic']: i['amount'] for i in c.children(MAIN_REAGENTS)}
+        report = trip_for(c).run(sort=True)
+        after = {i['graphic']: i['amount'] for i in c.children(MAIN_REAGENTS)}
+        self.assertEqual(after['0x0F88'] - before['0x0F88'], 1620)
+        self.assertEqual(after['0x0F85'] - before['0x0F85'], 800)
+        assert_done(self, c, report)
+
+
+class TestWhatHisClientKnows(unittest.TestCase):
+    def test_a_bag_in_his_pack_forgotten_is_opened_again(self):
+        # 2026-11-27 01:08: after a round of the east wall his client had forgotten what a loot bag in his pack held
+        # (a 404 on the hat to cut)
+        dry = world.build()
+        trip_for(dry).run(sort=True)
+        k = next(e for e in dry.log if e[1] == 'request' and e[3] == '/move' and e[4].get('to') == dry.me['pack']
+                 and dry.items.get(e[4]['serial'], {}).get('graphic') == '0x0E75')
+        bag = k[4]['serial']
+        n = sum(1 for e in dry.log[:dry.log.index(k)] if e[1] == 'request' and e[2] == 'POST') + 3
+        c = world.build()
+        c.faults.append((n, 'forget', bag))
+        report = trip_for(c).run(sort=True)
+        self.assertIn(('forgot', bag), [e[1:3] for e in c.log])
+        assert_done(self, c, report)
+
+
+class TestStopping(unittest.TestCase):
+    def test_after_a_takeover_running_it_again_finishes_the_job(self):
+        c = world.build()
+        state = {}
+        c.faults.append((150, 'takeover', 'a step at 01:10:39'))
+        with self.assertRaises(UserHas):
+            trip_for(c, state).run(sort=True)
+        steps = len(c.events('step'))
+        self.assertEqual(c.taken_over, 'a step at 01:10:39')  # never resumed over the user
+        c.taken_over = None  # the user hands him back
+        report = trip_for(c, state).run(sort=True)
+        self.assertGreater(len(c.events('step')), steps)
+        assert_done(self, c, report)
+
+    def test_the_barrel_emptying_itself_is_carried_on_from(self):
+        c = world.build()
+        c.barrel_count = 47
+        report = trip_for(c).run(sort=True)
+        self.assertGreaterEqual(c.barrel_count, 50)
+        assert_done(self, c, report)
+
+
+class TestTheUsersLootBag(unittest.TestCase):
+    def test_sorted_in_his_pack_and_left_there(self):
+        # the user, 2026-11-24: "that's my loot bag, leave it alone ... once I fill it up with loot ill have you
+        # sort the loot"
+        c = world.build(loot=False, loot_bag_contents=[
+            {'graphic': '0x0EED', 'type': 'gold coin', 'amount': 3000},
+            {'graphic': '0x0F26', 'type': 'diamonds', 'amount': 4},
+            {'graphic': '0x1F4A', 'type': 'Lightning Scroll', 'amount': 3}])
+        report = trip_for(c).run(sort=True)
+        self.assertEqual(c.where(world.LOOT_BAG), c.me['pack'])
+        self.assertEqual(c.children(world.LOOT_BAG), [])
+        assert_done(self, c, report)
+
+
+if __name__ == '__main__':
+    unittest.main()

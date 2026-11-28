@@ -116,6 +116,7 @@ class FakeCastle:
               'stackable': item.get('stackable', item.get('amount', 1) > 1), 'kind': item.get('kind'),
               'blocks': item.get('blocks', False), 'cuts_into': item.get('cuts_into')}
         self.items[s] = it
+        self._kids_key = None
         return s
 
     def new_serial(self):
@@ -493,6 +494,7 @@ class FakeCastle:
             if S.cheb(self.here(), (tx, ty)) > S.REACH:
                 raise err(409, f'{tx},{ty} is too far away to put something down (reach is 2)')
             it.update(parent=None, x=tx, y=ty, z=6)
+            self._kids_key = None
             self.note('drop on ground', serial, (tx, ty))
             return {'moved': True, 'weight': self.weight(), 'item': self.item_json(it), 'messages': []}
         target = self.items.get(to)
@@ -546,6 +548,7 @@ class FakeCastle:
             self.note('merge', serial, to)
             return {'moved': True, 'mergedIntoStack': True, 'messages': messages}
         it['parent'] = to
+        self._kids_key = None
         it['x'], it['y'] = (int(x) if x is not None else 44, int(y) if y is not None else 65)
         if it['container'] and into_pack:
             self.known.add(serial)  # Razor's AutoSearch opens every bag that lands in his pack
@@ -569,6 +572,7 @@ class FakeCastle:
             self.delete(c['serial'])
         self.items.pop(serial, None)
         self.known.discard(serial)
+        self._kids_key = None
 
     def post_equip(self, serial):
         it = self.require(serial)
@@ -576,6 +580,7 @@ class FakeCastle:
         if self.me['hands']:
             self.items[self.me['hands']]['parent'] = self.me['pack']
         it['parent'] = self.me['serial']
+        self._kids_key = None
         self.me['hands'] = serial
         self.note('equip', serial)
         return {'equipped': True, 'messages': []}
