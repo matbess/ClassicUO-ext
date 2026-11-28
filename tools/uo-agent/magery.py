@@ -401,6 +401,7 @@ def caster(icepick, bananas, args, state):
     target = bananas.status()['serial']
     last_magery = icepick.skill(MAGERY)
     busy = 0
+    need_full = False
     while not STOPPING.is_set():
         if os.path.exists(STOP_FILE):
             os.remove(STOP_FILE)
@@ -428,11 +429,14 @@ def caster(icepick, bananas, args, state):
                 stop_all(f'{TARGET} died')
                 return
             back_up = b['hitsMax'] if args.resume_at == 'full' else int(args.resume_at)
-            if b['hits'] <= args.stop_at:
+            # held also when the last cast took him to the line, even if Machete has already lifted him over it
+            # (2026-11-28: 41, bandaged to 70, and Icepick cast at 70)
+            if b['hits'] <= args.stop_at or need_full:
                 holding = True
                 HOLDING.set()
             if not holding or b['hits'] >= back_up:
                 HOLDING.clear()
+                need_full = False
                 break
             if icepick.status()['mana'] < icepick.status()['manaMax']:
                 meditate(icepick, icepick.status()['manaMax'])
@@ -481,6 +485,9 @@ def caster(icepick, bananas, args, state):
                 fizzled = fizzled or FIZZLE in m['text'].lower()
             time.sleep(0.15)
         damage = before_hits - low
+        if low <= args.stop_at:
+            need_full = True
+            HOLDING.set()
         sk = icepick.skill(MAGERY)
         casts = state.setdefault('casts', {}).setdefault(kind, {'n': 0, 'fizzles': 0, 'hits': 0, 'damage': 0, 'max': 0,
                                                               'gains': 0})
