@@ -4,7 +4,7 @@ raises Resisting Spells from being hit, Eval Int on Machete and (until his Dex i
 and Machete bandages Bananas. Needs bridge 16 (build cuo-agent35): spells and skills aimed at the user's own
 characters ("aimAt"), and stats with their locks.
 
-  python3 -I magery.py run [--to 100] [--scrolls useful|ordered] [--heal-at 60] [--stop-at 45] [--meditate-to 55]
+  python3 -I magery.py run [--to 100] [--scrolls tested|ordered|useful] [--heal-at 60] [--stop-at 45] [--meditate-to 55]
   python3 -I magery.py stop      everyone stops after the action they are on; the command waits
   python3 -I magery.py report    casts, results, damage per spell, gains
   python3 -I magery.py rules     put the three rules files into the client
@@ -66,7 +66,11 @@ SPELL_BY_LEVEL = ((62.7, 'Lightning'), (82.9, 'Energy Bolt'), (999, 'Flamestrike
 # (7th) as 5th
 SCROLL_RANGE = {'Lightning': (-5.7, 34.3), 'Energy Bolt': (22.9, 62.9), 'Flamestrike': (37.1, 77.1)}
 SCROLL_ORDER = {'useful': ('Energy Bolt', 'Flamestrike', 'Lightning'),
-                'ordered': ('Lightning', 'Energy Bolt', 'Flamestrike')}
+                'ordered': ('Lightning', 'Energy Bolt', 'Flamestrike'),
+                'tested': ('Lightning', 'Energy Bolt', 'Flamestrike')}
+# the user, 2026-11-28: "test out 20 lightning scrolls first so we learn if there's any gains. If there are gains then
+# just use them all, if not then skip to energy bolt" (--scrolls tested, the default; then every pile in order)
+LIGHTNING_TEST = 20
 
 FIZZLE = 'fizzles'
 NOT_NOW = ('already casting', 'must wait', 'not yet recovered')
@@ -269,14 +273,22 @@ def trainee(bananas, machete, state):
 
 # ---------------------------------------------------------------- Icepick: the casting
 
-def choose(magery, piles, plan):
+def lightning_scrolls_teach(state):
+    """--scrolls tested: True while the test is under way or it found a gain, False once 20 gave none."""
+    c = state.get('casts', {}).get('Lightning scroll', {})
+    return c.get('n', 0) < LIGHTNING_TEST or c.get('gains', 0) > 0
+
+
+def choose(magery, piles, plan, state):
     """(spell name, scroll serial or None) for this Magery value."""
     for name in SCROLL_ORDER[plan]:
         serial = piles.get(name)
         if not serial:
             continue
+        if plan == 'tested' and name == 'Lightning' and not lightning_scrolls_teach(state):
+            continue
         lo, hi = SCROLL_RANGE[name]
-        if plan == 'ordered' or lo < magery < hi:
+        if plan in ('ordered', 'tested') or lo < magery < hi:
             return name, serial
     for top, name in SPELL_BY_LEVEL:
         if magery < top:
@@ -349,7 +361,7 @@ def caster(icepick, bananas, args, state):
         if sk['base'] >= args.to:
             stop_all(f'DONE: Magery {sk["base"]} (shown {sk["value"]})')
             return
-        name, scroll = choose(sk['value'], scroll_piles(icepick), args.scrolls)
+        name, scroll = choose(sk['value'], scroll_piles(icepick), args.scrolls, state)
         spell, mana, reagents, graphic = SPELLS[name]
         if not scroll:
             load_reagents(icepick, reagents)
@@ -409,7 +421,8 @@ def caster(icepick, bananas, args, state):
             time.sleep(0.15)
         damage = before_hits - low
         sk = icepick.skill(MAGERY)
-        casts = state.setdefault('casts', {}).setdefault(kind, {'n': 0, 'fizzles': 0, 'hits': 0, 'damage': 0, 'max': 0})
+        casts = state.setdefault('casts', {}).setdefault(kind, {'n': 0, 'fizzles': 0, 'hits': 0, 'damage': 0, 'max': 0,
+                                                              'gains': 0})
         casts['n'] += 1
         casts['fizzles'] += fizzled
         if damage > 0:
@@ -419,6 +432,10 @@ def caster(icepick, bananas, args, state):
         gained = round(sk['base'] - last_magery['base'], 1)
         if gained:
             state.setdefault('gains', []).append([time.strftime('%Y-%m-%d %H:%M:%S'), kind, sk['base']])
+            casts['gains'] = casts.get('gains', 0) + (gained > 0)
+        if kind == 'Lightning scroll' and casts['n'] == LIGHTNING_TEST:
+            say(f'LIGHTNING TEST: {LIGHTNING_TEST} scrolls, {casts["fizzles"]} fizzled, {casts.get("gains", 0)} gains: ' +
+                ('using them all' if casts.get('gains', 0) else 'no gains, on to the Energy Bolt scrolls'))
         last_magery = sk
         state['magery'] = sk['base']
         save_state(state)
@@ -553,7 +570,7 @@ def main():
     sub = p.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('run')
     r.add_argument('--to', type=float, default=100.0)
-    r.add_argument('--scrolls', choices=sorted(SCROLL_ORDER), default='useful')
+    r.add_argument('--scrolls', choices=sorted(SCROLL_ORDER), default='tested')
     r.add_argument('--heal-at', type=int, default=60)  # the user, 2026-11-28: "Yes you can start bandaging at 60"
     r.add_argument('--stop-at', type=int, default=45)
     r.add_argument('--meditate-to', default='55', help='the mana to meditate up to before casting, or "full" '

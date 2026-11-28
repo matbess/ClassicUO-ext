@@ -24,7 +24,10 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
   about 34 Magery, and Icepick was at 38.8 (an inference: SKILLGAIN.md's "too easy means no gains" and the macro's
   62.7 matching Lightning's top; not measured for Magery, and his base is 28.1 under the shown 38.8). Offered: test
   15-20 Lightning scrolls on the first run and count fizzles and gains. `--scrolls useful` (Energy Bolt scrolls below 62.9, Flamestrike scrolls
-  from 37.1 to 77.1) and `--scrolls ordered` (the user's order) are both there. **Waiting on the user's choice.**
+  from 37.1 to 77.1) and `--scrolls ordered` (the user's order) are both there. **The user decided** (2026-11-28):
+  "test out 20 lightning scrolls first so we learn if there's any gains. If there are gains then just use them all,
+  if not then skip to energy bolt." That's `--scrolls tested`, the default: 20 Lightning scrolls (the log says
+  `LIGHTNING TEST:` with the fizzles and gains), then every pile in order to the end (Energy Bolt, Flamestrike).
 - **Bananas** "should just be standing there doing Evaluating Intelligence on Machete". He alternates that with
   **Snooping** on Machete's pack "until his Dex reaches 35, then he should stop doing that, we need to lock his dex
   at 35". The bridge locks it (`/statlock`). If the server doesn't confirm the lock, the loop says so and the user
@@ -52,7 +55,7 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
 ## Running it
 
 ```
-python3 -I magery.py run [--scrolls useful|ordered] [--heal-at 60] [--stop-at 45] [--meditate-to 55|full]
+python3 -I magery.py run [--scrolls tested|ordered|useful] [--heal-at 60] [--stop-at 45] [--meditate-to 55|full]
 python3 -I magery.py stop        # after the actions under way
 python3 -I magery.py report
 ```
