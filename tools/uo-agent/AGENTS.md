@@ -63,6 +63,12 @@ the tools room): read `SHOVELS.md` first; the tool is `shovels.py`.
 of 50 shovels from the tools room and Burgers' four reagents traded to him at the Ocllo bank, 2 bags into his bank and
 the 3rd in his pack, the empty backpacks home): read `BURGERS.md` first; the tool is `burgers.py`.
 
+**Magery** (Icepick, Bananas and Machete, from 2026-11-28: Icepick casts at Bananas at the castle for Magery, Bananas
+raises Resisting Spells and does Eval Int and Snooping on Machete, and Machete bandages Bananas): read `MAGERY.md`
+first; the loop is `magery.py`, one thread per character. Bridge 16 (build cuo-agent35) adds `"aimAt"` (spells,
+skills and cursors aimed at the user's own characters the rules name), str/dex/int and their locks in /status, and
+`/statlock`.
+
 **The user taking over (every character, every tool; the user, 2026-11-14: "that should be shared across all the
 skills/agents").** Every character's rules have `"handOver": true`: any command the user gives a character themselves
 (a step, a spell, a skill, a double-click, a target, war mode, an attack; not Razor's lifts and drops or single

@@ -1,0 +1,592 @@
+#!/usr/bin/env python3
+"""Three characters train together at the castle (MAGERY.md): Icepick raises Magery by casting at Bananas, Bananas
+raises Resisting Spells from being hit, Eval Int on Machete and (until his Dex is 35) Snooping on Machete's pack,
+and Machete bandages Bananas. Needs bridge 16 (build cuo-agent35): spells and skills aimed at the user's own
+characters ("aimAt"), and stats with their locks.
+
+  python3 -I magery.py run [--to 100] [--scrolls useful|ordered] [--heal-at 45] [--stop-at 45] [--meditate-to full]
+  python3 -I magery.py stop      everyone stops after the action they are on; the command waits
+  python3 -I magery.py report    casts, results, damage per spell, gains
+  python3 -I magery.py rules     put the three rules files into the client
+
+The user's plan (2026-11-28; their Razor macro magery-leveling.macro): below 62.7 Magery Lightning (mandrake root,
+sulfurous ash), below 82.9 Energy Bolt (black pearl, nightshade), then Flamestrike (sulfurous ash, spider's silk), one
+of each reagent loaded from the crate on the floor (936,2335) before each cast, like Razor's restock agents; the scroll
+piles on the floor next to him first. Icepick never casts while Bananas has `--stop-at` hits or fewer; Machete starts
+a bandage on Bananas at `--heal-at` hits or fewer. Bananas alternates Eval Int on Machete and snooping Machete's pack
+until his Dex is 35, then his Dex is locked and the snooping stops.
+
+Scrolls (the user: a scroll counts two circles lower, so it succeeds more and teaches less): `useful` uses a pile
+only while Icepick's Magery is inside the range where that scroll can still fail (Energy Bolt below 62.9,
+Flamestrike from 37.1 to 77.1; Lightning only below 34.3), Energy Bolt first; `ordered` uses Lightning, Energy Bolt,
+then Flamestrike piles to the end, as the user first said. Then the spells.
+
+Everyone stops when: Magery reaches --to; any of the three is taken over by the user (nothing more is sent to
+anyone); Bananas dies or goes out of reach; Machete's loop stops (Icepick never casts without a healer); the
+reagents for the spell run out. A world save is waited out; the nightly reboot (about 04:15) is waited out and the
+loop carries on when all three are back. Logs to ~/claude/uo-agent-work/magery/magery.log, state in state.json.
+"""
+import argparse
+import json
+import os
+import shutil
+import sys
+import threading
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+import uo  # noqa: E402
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+WORK = os.path.expanduser('~/claude/uo-agent-work/magery')
+LOG = os.path.join(WORK, 'magery.log')
+STATE = os.path.join(WORK, 'state.json')
+PID = os.path.join(WORK, 'magery.pid')
+STOP_FILE = os.path.join(WORK, 'stop')
+
+CASTER, TARGET, HEALER = 'Icepick', 'Bananas', 'Machete'
+CRATE = '0x40830DE3'        # the reagent crate on the floor at 936,2335, a tile north of Icepick
+BRIDGE = 16
+
+MAGERY, RESIST, EVAL, SNOOP, MEDITATION, HEALING = 25, 26, 16, 28, 46, 17
+DEX_TO = 35                 # the user, 2026-11-28: snooping until Dex 35, then lock Dex there
+
+REAGENTS = {'mandrake root': 0x0F86, 'sulfurous ash': 0x0F8C, 'black pearl': 0x0F7A, 'nightshade': 0x0F88,
+            "spider's silk": 0x0F8D}
+# name: (spell number, mana, reagents, scroll graphic, scroll circle as a scroll (two lower), the macro's top)
+SPELLS = {
+    'Lightning': (30, 11, ('mandrake root', 'sulfurous ash'), 0x1F4A),
+    'Energy Bolt': (42, 20, ('black pearl', 'nightshade'), 0x1F56),
+    'Flamestrike': (51, 40, ('sulfurous ash', "spider's silk"), 0x1F5F),
+}
+# the macro's levels: Lightning below 62.7, Energy Bolt below 82.9, then Flamestrike
+SPELL_BY_LEVEL = ((62.7, 'Lightning'), (82.9, 'Energy Bolt'), (999, 'Flamestrike'))
+# where a scroll can still fail, so it can teach (the standard T2A difficulty: circle c, 0-based, as c-2 for a
+# scroll; chance from 100/7*c - 20 to 100/7*c + 20): Lightning (4th) as 2nd, Energy Bolt (6th) as 4th, Flamestrike
+# (7th) as 5th
+SCROLL_RANGE = {'Lightning': (-5.7, 34.3), 'Energy Bolt': (22.9, 62.9), 'Flamestrike': (37.1, 77.1)}
+SCROLL_ORDER = {'useful': ('Energy Bolt', 'Flamestrike', 'Lightning'),
+                'ordered': ('Lightning', 'Energy Bolt', 'Flamestrike')}
+
+FIZZLE = 'fizzles'
+NOT_NOW = ('already casting', 'must wait', 'not yet recovered')
+MUST_BE_IN_PACK = ('must be in your pack', 'must be in your backpack')
+NO_MANA = 'insufficient mana'
+NO_REAGENTS = 'more reagents'
+BANDAGE_BEGUN = 'you begin applying the bandages'
+BANDAGE_ENDED = ('you finish applying the bandages', 'barely help', 'that being is not damaged',
+                 'did not stay close enough', 'you heal what little damage', 'too far away', 'cannot be seen',
+                 'bandages can not be used', 'bandages cannot be used', 'you cannot heal', 'you cannot use',
+                 'you have cured', 'failed to cure', 'you apply the bandages', 'healed')
+BANDAGE_TIMEOUT = 20
+SNOOP_FAILED = 'failed to peek'
+
+LOCK = threading.Lock()
+STOPPING = threading.Event()
+WHY = []                    # the first reason anyone stopped
+
+
+class Stop(Exception):
+    pass
+
+
+class Lost(Exception):
+    """A bridge stopped answering (the nightly reboot logs everyone out for about four minutes)."""
+
+
+def say(text):
+    line = time.strftime('%Y-%m-%d %H:%M:%S ') + text
+    with LOCK:
+        print(line, flush=True)
+        with open(LOG, 'a', encoding='utf-8') as fh:
+            fh.write(line + '\n')
+
+
+def stop_all(why, lost=False):
+    with LOCK:
+        if not WHY:
+            WHY.append((why, lost))
+    STOPPING.set()
+
+
+def load_state():
+    try:
+        with open(STATE, encoding='utf-8') as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(state):
+    with LOCK:
+        with open(STATE + '.tmp', 'w', encoding='utf-8') as fh:
+            json.dump(state, fh, indent=1)
+        os.replace(STATE + '.tmp', STATE)
+
+
+def install_rules():
+    for char in (CASTER, TARGET, HEALER):
+        shutil.copyfile(os.path.join(HERE, 'rules', f'rules-{char}-magery.json'),
+                        os.path.join(uo.AGENT_DIR, f'rules-{char}.json'))
+
+
+def restore_rules():
+    """Each character's usual rules back, where he has some (Icepick: mining's; mine.py writes them anyway)."""
+    for char in (CASTER, TARGET, HEALER):
+        usual = os.path.join(HERE, 'rules', f'rules-{char}.json')
+        if os.path.exists(usual):
+            shutil.copyfile(usual, os.path.join(uo.AGENT_DIR, f'rules-{char}.json'))
+
+
+class Char:
+    """One character's bridge, with the stops every tool makes: the user taking over, a lost bridge, a world save."""
+
+    def __init__(self, name):
+        self.name = name
+        self.info = uo.find_bridge(name)
+
+    def call(self, method, endpoint, **params):
+        for _ in range(3):
+            if method == 'POST' and STOPPING.is_set():
+                raise Stop('stopping')
+            try:
+                return uo.call(self.info, method, endpoint, **params)
+            except uo.TakenOver as e:
+                stop_all(f'the user took {self.name} over ({e.message}); only they hand him back')
+                raise Stop(e.message)
+            except uo.BridgeError as e:
+                if e.code == 0:
+                    stop_all(f'lost {self.name}\'s bridge ({e.message})', lost=True)
+                    raise Lost(e.message)
+                if e.code == 423 and uo.wait_out_world_save(self.info, e):
+                    say(f'{self.name}: waited out a world save')
+                    continue
+                raise
+        raise Stop(f'{self.name}: {endpoint} refused three times')
+
+    def status(self):
+        return self.call('GET', '/status')
+
+    def skill(self, sid):
+        for s in self.call('GET', '/skills')['skills']:
+            if s.get('id') == sid:
+                return s
+        raise Stop(f'{self.name} has no skill {sid}')
+
+    def messages_after(self, after):
+        return self.call('GET', '/messages', after=after)['messages']
+
+
+def texts(answer):
+    return ' | '.join(m['text'] for m in answer.get('messages', []))
+
+
+# ---------------------------------------------------------------- Machete: bandages on Bananas
+
+def healer(machete, bananas, heal_at, state):
+    target = bananas.status()['serial']
+    while not STOPPING.is_set():
+        hits = bananas.status()
+        if hits['dead']:
+            stop_all(f'{TARGET} died')
+            return
+        if hits['hits'] > heal_at:
+            time.sleep(0.2)
+            continue
+        bandages = find_bandages(machete)
+        if not bandages:
+            stop_all(f'{HEALER} has no bandages left (pack or within reach)')
+            return
+        try:
+            r = machete.call('POST', '/use', serial=bandages, target=target)
+        except uo.BridgeError as e:
+            stop_all(f'{HEALER} could not bandage: {e}')
+            return
+        said = texts(r)
+        if BANDAGE_BEGUN not in said.lower():
+            if any(w in said.lower() for w in NOT_NOW):
+                time.sleep(0.5)
+                continue
+            stop_all(f'{HEALER}: the bandage did not start ({said or "no answer"})')
+            return
+        start, before = time.time(), hits['hits']
+        after = max([m['id'] for m in r.get('messages', [])] or [0])
+        end = ''
+        while not end and time.time() - start < BANDAGE_TIMEOUT:
+            time.sleep(0.25)
+            for m in machete.messages_after(after):
+                after = max(after, m['id'])
+                if any(w in m['text'].lower() for w in BANDAGE_ENDED):
+                    end = m['text']
+        now = bananas.status()['hits']
+        state['bandages'] = state.get('bandages', 0) + 1
+        say(f'{HEALER}: bandage {state["bandages"]} on {TARGET} at {before} hits: {end or "no end message"} '
+            f'after {time.time() - start:.1f} s; {TARGET} now {now}')
+
+
+def find_bandages(machete):
+    st = machete.status()
+    for it in machete.call('GET', '/contents', serial=st['backpack']['serial'], depth=1).get('items', []):
+        if it['graphic'].lower() == '0x0e21':
+            return it['serial']
+    for it in machete.call('GET', '/nearby', range=2).get('items', []):
+        if it.get('graphic', '').lower() == '0x0e21' and it.get('distance', 9) <= 2:
+            return it['serial']
+    return None
+
+
+# ---------------------------------------------------------------- Bananas: Eval Int and snooping on Machete
+
+def trainee(bananas, machete, state):
+    target = machete.status()['serial']
+    pack = machete.status()['backpack']['serial']
+    snoop_next = False
+    while not STOPPING.is_set():
+        st = bananas.status()
+        snooping = st['dex'] < DEX_TO
+        if not snooping and st.get('dexLock') != 'locked' and 'dexLocked' not in state:
+            r = bananas.call('POST', '/statlock', stat='dex', lock='locked')
+            state['dexLocked'] = r.get('set')
+            say(f'{TARGET}: Dex {st["dex"]}: snooping stopped; Dex lock ' +
+                ('set to locked' if r.get('set') else f'NOT confirmed by the server (shows {r.get("lock")}): '
+                 'the user should lock it'))
+        try:
+            if snooping and snoop_next:
+                r = bananas.call('POST', '/open', serial=pack)
+                key = 'failed' if SNOOP_FAILED in texts(r).lower() else 'peeked'
+                state.setdefault('snoops', {})[key] = state.setdefault('snoops', {}).get(key, 0) + 1
+            else:
+                r = bananas.call('POST', '/skill', id=EVAL, target=target)
+                state['evals'] = state.get('evals', 0) + 1
+        except uo.BridgeError as e:
+            if e.code == 409:
+                time.sleep(0.5)
+                continue
+            stop_all(f'{TARGET}: {e}')
+            return
+        snoop_next = not snoop_next
+
+
+# ---------------------------------------------------------------- Icepick: the casting
+
+def choose(magery, piles, plan):
+    """(spell name, scroll serial or None) for this Magery value."""
+    for name in SCROLL_ORDER[plan]:
+        serial = piles.get(name)
+        if not serial:
+            continue
+        lo, hi = SCROLL_RANGE[name]
+        if plan == 'ordered' or lo < magery < hi:
+            return name, serial
+    for top, name in SPELL_BY_LEVEL:
+        if magery < top:
+            return name, None
+
+
+def scroll_piles(icepick):
+    """The scroll piles lying within reach, by spell (a pile gets a new serial when one is taken off it)."""
+    piles = {}
+    for it in icepick.call('GET', '/nearby', range=2).get('items', []):
+        for name, (_, _, _, graphic) in SPELLS.items():
+            if int(it.get('graphic', '0x0'), 16) == graphic and it.get('distance', 9) <= 2:
+                piles[name] = it['serial']
+    return piles
+
+
+def pack_items(icepick):
+    st = icepick.status()
+    return st['backpack']['serial'], icepick.call('GET', '/contents', serial=st['backpack']['serial'], depth=1).get('items', [])
+
+
+def load_reagents(icepick, names):
+    """One of each reagent in his pack, from the crate (Razor's restock agent with amount 1)."""
+    pack, items = pack_items(icepick)
+    have = {int(it['graphic'], 16) for it in items}
+    for name in names:
+        graphic = REAGENTS[name]
+        if graphic in have:
+            continue
+        crate = icepick.call('GET', '/contents', serial=CRATE, depth=1).get('items', [])
+        if not crate:
+            # the client only knows what's inside once it has been opened since logging in
+            icepick.call('POST', '/open', serial=CRATE)
+            crate = icepick.call('GET', '/contents', serial=CRATE, depth=1).get('items', [])
+        pile = next((it for it in crate if int(it['graphic'], 16) == graphic), None)
+        if pile is None:
+            raise Stop(f'the crate has no {name} left')
+        r = icepick.call('POST', '/move', serial=pile['serial'], to=pack, amount=1)
+        if not r.get('moved'):
+            raise Stop(f'{name} would not move from the crate: {texts(r)}')
+
+
+def meditate(icepick, want):
+    """Meditation until mana is at least `want` (Meditation 100: it rarely fails)."""
+    last_try = 0
+    while not STOPPING.is_set():
+        st = icepick.status()
+        if st['mana'] >= min(want, st['manaMax']):
+            return
+        if time.time() - last_try > 6:
+            last_try = time.time()
+            try:
+                icepick.call('POST', '/skill', id=MEDITATION)
+            except uo.BridgeError as e:
+                if e.code != 409:
+                    raise Stop(f'meditation: {e}')
+        time.sleep(0.5)
+
+
+def caster(icepick, bananas, args, state):
+    target = bananas.status()['serial']
+    pack_mode = state.get('scrollsFromPack', False)
+    last_magery = icepick.skill(MAGERY)
+    while not STOPPING.is_set():
+        if os.path.exists(STOP_FILE):
+            os.remove(STOP_FILE)
+            stop_all('asked to stop')
+            return
+        sk = icepick.skill(MAGERY)
+        if sk['base'] >= args.to:
+            stop_all(f'DONE: Magery {sk["base"]} (shown {sk["value"]})')
+            return
+        name, scroll = choose(sk['value'], scroll_piles(icepick), args.scrolls)
+        spell, mana, reagents, graphic = SPELLS[name]
+        if not scroll:
+            load_reagents(icepick, reagents)
+        want = icepick.status()['manaMax'] if args.meditate_to == 'full' else int(args.meditate_to)
+        if icepick.status()['mana'] < mana:
+            meditate(icepick, max(want, mana))
+        # never while Bananas is low: wait for Machete's bandage (meditating meanwhile)
+        while not STOPPING.is_set():
+            b = bananas.status()
+            if b['dead']:
+                stop_all(f'{TARGET} died')
+                return
+            if b['hits'] > args.stop_at:
+                break
+            if icepick.status()['mana'] < icepick.status()['manaMax']:
+                meditate(icepick, icepick.status()['manaMax'])
+            time.sleep(0.2)
+        if STOPPING.is_set():
+            return
+        before_hits = bananas.status()['hits']
+        kind = f'{name} scroll' if scroll else name
+        try:
+            if scroll and pack_mode:
+                pack, _ = pack_items(icepick)
+                icepick.call('POST', '/move', serial=scroll, to=pack, amount=1)
+                one = next(it['serial'] for it in pack_items(icepick)[1] if int(it['graphic'], 16) == graphic)
+                r = icepick.call('POST', '/use', serial=one, target=target)
+            elif scroll:
+                r = icepick.call('POST', '/use', serial=scroll, target=target)
+            else:
+                r = icepick.call('POST', '/cast', spell=spell, target=target)
+        except uo.BridgeError as e:
+            if e.code == 409:
+                time.sleep(0.5)
+                continue
+            raise Stop(f'{kind}: {e}')
+        said = texts(r).lower()
+        if scroll and not pack_mode and any(w in said for w in MUST_BE_IN_PACK):
+            pack_mode = state['scrollsFromPack'] = True
+            say('scrolls must be in his pack here: each one is taken into it first')
+            continue
+        if NO_REAGENTS in said:
+            raise Stop(f'{kind}: no reagents ({texts(r)})')
+        if any(w in said for w in NOT_NOW) or NO_MANA in said:
+            time.sleep(0.3)
+            continue
+        # the outcome: a fizzle, or Bananas' hits drop (the lowest in the next 2.5 s)
+        low, end = before_hits, time.time() + 2.5
+        fizzled = FIZZLE in said
+        after = max([m['id'] for m in r.get('messages', [])] or [0])
+        while time.time() < end and not fizzled:
+            low = min(low, bananas.status()['hits'])
+            for m in icepick.messages_after(after):
+                after = max(after, m['id'])
+                fizzled = fizzled or FIZZLE in m['text'].lower()
+            time.sleep(0.15)
+        damage = before_hits - low
+        sk = icepick.skill(MAGERY)
+        casts = state.setdefault('casts', {}).setdefault(kind, {'n': 0, 'fizzles': 0, 'hits': 0, 'damage': 0, 'max': 0})
+        casts['n'] += 1
+        casts['fizzles'] += fizzled
+        if damage > 0:
+            casts['hits'] += 1
+            casts['damage'] += damage
+            casts['max'] = max(casts['max'], damage)
+        gained = round(sk['base'] - last_magery['base'], 1)
+        if gained:
+            state.setdefault('gains', []).append([time.strftime('%Y-%m-%d %H:%M:%S'), kind, sk['base']])
+        last_magery = sk
+        state['magery'] = sk['base']
+        save_state(state)
+        say(f'{kind}: ' + ('fizzled' if fizzled else f'{TARGET} {before_hits} -> {low} ({damage})') +
+            f'; Magery {sk["base"]}' + (f' (+{gained})' if gained > 0 else '') + f' shown {sk["value"]}')
+
+
+# ---------------------------------------------------------------- the three together
+
+def check_ready(chars):
+    icepick, bananas, machete = chars
+    for c in chars:
+        st = c.status()
+        if st.get('bridge', 0) < BRIDGE:
+            raise Stop(f"{c.name}'s client has bridge {st.get('bridge')}: this needs bridge {BRIDGE} (cuo-agent35)")
+        if st.get('takenOver'):
+            if not uo.login_routine(c.info, st['takenOver']):
+                raise Stop(f'the user has {c.name} ({st["takenOver"]}); only they hand him back')
+            c.call('POST', '/resume')
+        if st.get('halted'):
+            raise Stop(f'{c.name}\'s bridge is stopped ({st["halted"]})')
+    near = {m['name']: m for m in icepick.call('GET', '/nearby', range=12).get('mobiles', [])}
+    if TARGET not in near:
+        raise Stop(f'{TARGET} is not in sight of {CASTER}')
+    hn = {m['name']: m for m in machete.call('GET', '/nearby', range=3).get('mobiles', [])}
+    if TARGET not in hn or hn[TARGET]['distance'] > 1:
+        raise Stop(f'{HEALER} must stand next to {TARGET} (a bandage reaches 1 tile)')
+    bn = {m['name']: m for m in bananas.call('GET', '/nearby', range=12).get('mobiles', [])}
+    if HEALER not in bn or bn[HEALER]['distance'] > 1:
+        raise Stop(f'{TARGET} must stand next to {HEALER} to snoop his pack')
+
+
+def wait_for_all(why):
+    say(f'{why}; waiting for all three to log back in (the nightly reboot is about 04:15)')
+    end = time.time() + 30 * 60
+    while time.time() < end:
+        time.sleep(10)
+        try:
+            chars = [Char(n) for n in (CASTER, TARGET, HEALER)]
+            STOPPING.clear()
+            check_ready(chars)
+            install_rules()
+            say('all three are back: carrying on')
+            return chars
+        except (SystemExit, uo.BridgeError, Lost, Stop):
+            continue
+    raise Stop('they did not all come back within 30 minutes')
+
+
+def run(args):
+    install_rules()
+    chars = [Char(n) for n in (CASTER, TARGET, HEALER)]
+    check_ready(chars)
+    state = load_state()
+    if state.get('done'):
+        state = {}
+    state.setdefault('started', time.strftime('%Y-%m-%d %H:%M:%S'))
+    icepick, bananas, machete = chars
+    state.setdefault('start', {'magery': icepick.skill(MAGERY)['base'], 'resist': bananas.skill(RESIST)['base'],
+                               'eval': bananas.skill(EVAL)['base'], 'snoop': bananas.skill(SNOOP)['base'],
+                               'dex': bananas.status()['dex'], 'healing': machete.skill(HEALING)['base']})
+    save_state(state)
+    say(f'start: Magery {state["start"]["magery"]}, {TARGET} {bananas.status()["hits"]}/{bananas.status()["hitsMax"]} '
+        f'hits, Dex {bananas.status()["dex"]}; scrolls {args.scrolls}, heal at {args.heal_at}, stop at {args.stop_at}')
+    while True:
+        jobs = [threading.Thread(target=guarded, args=(f, a), daemon=True) for f, a in (
+            (healer, (machete, bananas, args.heal_at, state)),
+            (trainee, (bananas, machete, state)),
+            (caster, (icepick, bananas, args, state)))]
+        for j in jobs:
+            j.start()
+        while not STOPPING.wait(1):
+            if not all(j.is_alive() for j in jobs):
+                stop_all('one of the three loops ended')
+        for j in jobs:
+            j.join(60)
+        save_state(state)
+        why, lost = WHY[0]
+        if not lost:
+            if why.startswith('DONE'):
+                state['done'] = time.strftime('%Y-%m-%d %H:%M:%S')
+                save_state(state)
+                say(why)
+                return
+            raise Stop(why)
+        WHY.clear()
+        chars = wait_for_all(why)
+        icepick, bananas, machete = chars
+
+
+def guarded(func, args):
+    try:
+        func(*args)
+    except Stop as e:
+        stop_all(str(e))
+    except Lost:
+        pass
+    except Exception as e:  # noqa: BLE001 - anything unexpected stops all three
+        stop_all(f'{func.__name__}: {type(e).__name__}: {e}')
+
+
+def report():
+    s = load_state()
+    if not s:
+        print('nothing yet')
+        return
+    print(json.dumps({k: v for k, v in s.items() if k != 'gains'}, indent=1))
+    print(f'{len(s.get("gains", []))} Magery gains; last: {s.get("gains", [])[-5:]}')
+
+
+def stop():
+    with open(STOP_FILE, 'w') as fh:
+        fh.write('stop')
+    try:
+        with open(PID) as fh:
+            pid = int(fh.read().strip())
+    except (OSError, ValueError):
+        print('no loop running')
+        return
+    for _ in range(60):
+        try:
+            os.kill(pid, 0)
+        except OSError:
+            print('stopped')
+            return
+        time.sleep(1)
+    print('still running after 60 s')
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest='cmd', required=True)
+    r = sub.add_parser('run')
+    r.add_argument('--to', type=float, default=100.0)
+    r.add_argument('--scrolls', choices=sorted(SCROLL_ORDER), default='useful')
+    r.add_argument('--heal-at', type=int, default=45)
+    r.add_argument('--stop-at', type=int, default=45)
+    r.add_argument('--meditate-to', default='full', help='"full", or the mana to meditate up to (the macro: 55)')
+    sub.add_parser('stop')
+    sub.add_parser('report')
+    sub.add_parser('rules')
+    args = p.parse_args()
+    os.makedirs(WORK, exist_ok=True)
+    if args.cmd == 'stop':
+        return stop()
+    if args.cmd == 'report':
+        return report()
+    if args.cmd == 'rules':
+        return install_rules()
+    if os.path.exists(PID):
+        try:
+            with open(PID) as fh:
+                os.kill(int(fh.read().strip()), 0)
+            sys.exit('a loop is already running')
+        except (OSError, ValueError):
+            pass
+    if os.path.exists(STOP_FILE):
+        os.remove(STOP_FILE)
+    with open(PID, 'w') as fh:
+        fh.write(str(os.getpid()))
+    try:
+        run(args)
+    except Stop as e:
+        say(f'STOPPED: {e}')
+        sys.exit(1)
+    finally:
+        os.remove(PID)
+        restore_rules()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,63 @@
+# Magery: Icepick casts at Bananas, Machete heals (from 2026-11-28)
+
+Three of the user's characters train together at the castle, at 936,2336 (map 0). The loop is `magery.py`. It needs
+**bridge 16** (build cuo-agent35): spells, skills and target cursors aimed at the user's own characters named in
+the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/statlock`.
+
+## The user's plan (2026-11-28)
+
+- **Icepick** raises Magery by casting at **Bananas**. The spell for each level comes from the user's Razor macro
+  `~/Games/Razor/Macros/magery-leveling.macro` and its restock agents (Razor profile `icepick.xml`):
+
+  | Magery (shown value) | Spell | Reagents (1 of each from the crate, loaded before each cast) |
+  |---|---|---|
+  | below 62.7 | Lightning (30) | mandrake root, sulfurous ash |
+  | below 82.9 | Energy Bolt (42) | black pearl, nightshade |
+  | from 82.9 | Flamestrike (51) | sulfurous ash, spider's silk |
+
+  The macro casts at 55 mana or more and meditates otherwise. The crate is `0x40830DE3` at 936,2335.
+- **The scrolls first**: the piles on the floor next to him (Lightning 936,2337, Energy Bolt 935,2337,
+  Flamestrike 935,2336; 75, 72 and 75 on 2026-11-28). The user: "scrolls are considered 2 spell levels below the
+  spell ... it will succeed more often and you get less experience gains from it ... use all the scrolls first ...
+  Use them in order, so lighting, then energy bolt, then flamestrike. When the scrolls are out we move on to spells."
+  Claude pointed out that, on the standard T2A difficulty, a Lightning scroll can't fail (so can't teach) above
+  about 34 Magery, and Icepick was at 38.8. `--scrolls useful` (Energy Bolt scrolls below 62.9, Flamestrike scrolls
+  from 37.1 to 77.1) and `--scrolls ordered` (the user's order) are both there. **Waiting on the user's choice.**
+- **Bananas** "should just be standing there doing Evaluating Intelligence on Machete". He alternates that with
+  **Snooping** on Machete's pack "until his Dex reaches 35, then he should stop doing that, we need to lock his dex
+  at 35". The bridge locks it (`/statlock`). If the server doesn't confirm the lock, the loop says so and the user
+  locks it.
+- **Machete** is the healer: "doing bandages on Bananas whenever his HP gets <= 45. So he needs to be checking
+  bananas HP a lot." The loop reads Bananas' exact hits from Bananas' own bridge several times a second. Reads send
+  nothing to the server and aren't paced.
+- **Icepick stops casting** "whenever Bananas HP <= 35 so he doesn't kill him". Bananas has 81 hits. Raised to
+  **45** for now (the user: "We could raise it to 45 to be safer for now until we have more data"). The loop logs
+  every hit (exact) per spell; decide the line from those numbers.
+- Offered, not yet answered: Machete heals at 60 so Icepick rarely waits (`--heal-at 60`); meditating to full
+  instead of casting at 55 (`--meditate-to full`, the default; `--meditate-to 55` is the macro's way).
+
+## Safety
+
+- **Bananas' rules have no guard.** A guard's "callGuards" would yell for the guards at every hit he takes.
+- Icepick checks Bananas' hits right before every cast. If Machete's loop stops for any reason, all three stop:
+  Icepick never casts without a healer.
+- The user taking over any of the three stops all three, and nothing more is sent to anyone.
+- The pouches on the tables beside Icepick are in his `offLimits`.
+
+## Running it
+
+```
+python3 -I magery.py run [--scrolls useful|ordered] [--heal-at 45] [--stop-at 45] [--meditate-to full|55]
+python3 -I magery.py stop        # after the actions under way
+python3 -I magery.py report
+```
+
+Run it in the background and watch `~/claude/uo-agent-work/magery/magery.log` with Monitor. It puts the three rules
+files in (`rules/rules-{Icepick,Bananas,Machete}-magery.json`) and Icepick's mining rules back at the end. Icepick
+is mining's character: tell the mining session when this starts and when it ends.
+
+## Not tested yet
+
+Everything up to the bridge install. The first run should be small (a few casts, watched). Check that: a scroll can
+be used where it lies (if this server says it must be in the pack, the loop switches to taking one into the pack
+each time); Eval Int's answer on Machete; a snoop's answer; Machete's bandage end messages; the Dex lock.

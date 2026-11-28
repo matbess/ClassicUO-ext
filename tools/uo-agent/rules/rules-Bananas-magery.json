@@ -1,0 +1,17 @@
+{
+  // Bananas' rules while Icepick casts at him at the castle (MAGERY.md): he raises Resisting Spells from the hits,
+  // Eval Int on Machete and Snooping on Machete's pack until his Dex is 35, then his Dex is locked.
+  "map": 0,
+  "handOver": true,
+  "areas": [
+    { "name": "castle magery corner", "box": [933, 2332, 940, 2340], "z": [0, 20] }
+  ],
+  // NO guard: it would yell "Guards!" at every hit Icepick lands on him
+  "pauseForPeople": false,
+  // Evaluating Intelligence, aimed only at Machete (bridge 16)
+  "skills": [16],
+  "aimAt": ["Machete"],
+  // his own Dex lock, at 35 (bridge 16, the user, 2026-11-28)
+  "statLocks": true,
+  "pacing": { "gap": [1100, 1100], "burst": 1000, "break": [1100, 1100], "aim": [0, 0] }
+}

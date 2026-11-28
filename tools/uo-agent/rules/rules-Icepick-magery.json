@@ -1,0 +1,26 @@
+{
+  // Icepick's rules while he trains Magery at the castle by casting at Bananas (MAGERY.md). magery.py copies this
+  // file into the client's Agent/rules-Icepick.json and puts the mining one (rules-Icepick.json) back when it ends.
+  // He stands at 936,2336: the reagent crate (0x40830DE3, 936,2335) and the Lightning, Energy Bolt and Flamestrike
+  // scroll piles (936,2337, 935,2337, 935,2336) are a tile away, so he never walks.
+  "map": 0,
+  "handOver": true,
+  "areas": [
+    { "name": "castle magery corner", "box": [933, 2332, 940, 2340], "z": [0, 20] }
+  ],
+  "pauseForPeople": false,
+  // the pouches on the tables beside him aren't his (the user's pouches can be trapped)
+  "offLimits": ["0x405736BE", "0x4039CB72"],
+  // Lightning, Energy Bolt, Flamestrike
+  "spells": [30, 42, 51],
+  // Meditation
+  "skills": [46],
+  // spells are aimed only at Bananas (bridge 16), and the scrolls' cursors too ("patients": /use of an item)
+  "aimAt": ["Bananas"],
+  "patients": ["Bananas"],
+  // the scrolls, used where they lie or from his pack
+  "useOnGround": ["0x1F4A", "0x1F56", "0x1F5F"],
+  "useFromBackpack": ["0x1F4A", "0x1F56", "0x1F5F"],
+  // full speed (the user, 2026-11-05)
+  "pacing": { "gap": [1100, 1100], "burst": 1000, "break": [1100, 1100], "aim": [0, 0] }
+}

@@ -1,0 +1,16 @@
+{
+  // Machete's rules while he keeps Bananas healed at the castle (MAGERY.md): a bandage on Bananas whenever his hits
+  // are at magery.py's --heal-at or below. He stands next to Bananas (a bandage reaches 1 tile).
+  "map": 0,
+  "handOver": true,
+  "areas": [
+    { "name": "castle magery corner", "box": [933, 2332, 940, 2340], "z": [0, 30] }
+  ],
+  "pauseForPeople": false,
+  // clean bandages, from his pack or where they lie
+  "useFromBackpack": ["0x0E21"],
+  "useOnGround": ["0x0E21"],
+  // the only character a bandage is aimed at
+  "patients": ["Bananas"],
+  "pacing": { "gap": [1100, 1100], "burst": 1000, "break": [1100, 1100], "aim": [0, 0] }
+}
