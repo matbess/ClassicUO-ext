@@ -82,6 +82,7 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
   and say so in the same reply, and that they can just take over.
 - **Clem outside the tower:** never unwatched, never standing among creatures, always parked back inside in the safe
   zone with the front door locked and closed (COMBAT.md). Never kill a running `fight.py`.
+- **Watching a loop: end the turn, never Yield** (the user, 2026-11-28, the third time it came up: "make the claude code CLI look like you're waiting and not actively using tokens ... There's a way for you to watch and wake up and also NOT keep the UI spinning"). Start the loop with `run_in_background` and a `Monitor` on its log filtered to stops and milestones, then **end the turn** with a short message. The Monitor's events and the loop's exit wake the session by themselves, and between them the CLI shows idle. `Yield`, a foreground `until`/`sleep` wait, or a long-running foreground command keeps the turn open: the CLI spins and looks busy. After relaying an event, end the turn again. Re-arm an expired Monitor (30 min max) in a turn of its own and end it at once.
 - **Messages:** the user reads on their phone. Put any **Question:** or **Offer:** first, marked, and keep the rest
   short. No push notifications; no feedback drafts. Items taken from the vault chests are normal: don't report them.
 - Commit to the repo as features settle and push to `fork` when the user has said yes (they have for tool and doc
@@ -121,7 +122,8 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
    how to run and watch it, what to tell the user. Add a paragraph to `tools/uo-agent/AGENTS.md` and a row to the
    table in section 1 of this skill.
 6. **Try it small, then run it** in the background (`run_in_background`), and watch it with `Monitor` on its log
-   for the events the user cares about. Relay those as short messages. When it's done (or the user says stop),
+   for the events the user cares about, then end the turn (section 2: never `Yield`). Relay events as short
+   messages. When it's done (or the user says stop),
    stop: no loops or checks left running.
 7. Commit and push (doc and tool together, a message saying what and why). If the tool writes data files in the
    repo, add them to `DATA` in `commit_data.py`.

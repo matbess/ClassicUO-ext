@@ -101,6 +101,8 @@ bridge or common code, building or installing a client, or asking for the client
 `skills/uo-team/SKILL.md` (linked from `~/.claude/skills/uo-team/SKILL.md`): find the other sessions and message them
 first, and get any uncommitted work committed in its own commit.
 
+**Waiting on a loop: end the turn (the user, 2026-11-28).** Run the loop with `run_in_background`, watch it with a `Monitor` filtered to stops and milestones, and end the turn. Events wake the session; in between the CLI shows idle. Never `Yield` or wait in a foreground command for a loop: that keeps the CLI spinning as if Claude were busy. The `/uo` skill, section 2.
+
 **Commit everything, always (the user, 2026-11-28).** The tools write files in this folder as they run (uo.py adds
 names to `names.json`, sorting and the top-ups relabel bags in `labels.json` and `layout.json`, the tools room count
 is in `castle/tools-room.json`, the vault page in `vault/`), and no session saw those as its own, so they sat
