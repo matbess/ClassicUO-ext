@@ -74,6 +74,9 @@ LIGHTNING_TEST = 20
 
 FIZZLE = 'fizzles'
 NOT_NOW = ('already casting', 'must wait', 'not yet recovered')
+TOO_FAR = ('too far', 'walk closer', 'cannot be seen', 'out of sight')
+CAST_RANGE = 10  # Bananas within this of Icepick (the bridge's /target and /cast allow 12)
+EVAL_DELAY = 10.0  # s between Eval Int uses (measured 2026-11-28)
 MUST_BE_IN_PACK = ('must be in your pack', 'must be in your backpack')
 NO_MANA = 'insufficient mana'
 NO_REAGENTS = 'more reagents'
@@ -181,6 +184,29 @@ class Char:
         return self.call('GET', '/messages', after=after)['messages']
 
 
+def aim_with_cursor(char, start, target, **params):
+    """Bring the cursor up (a scroll double-clicked, a skill used), then aim it at `target` with /target.
+
+    A /use or /skill with target= checks a character as a bandage patient, 2 tiles; /target checks the rules'
+    "aimAt" at spell range (12) and never halts the bridge when the answer is only the target's own words (Eval
+    Int: Machete says "You cannot quite judge his mental abilities", which halted Bananas' bridge twice on
+    2026-11-28). Returns one answer with the messages of both steps; no cursor means the server said why."""
+    r = char.call('POST', start, **params)
+    if not r.get('targeting'):
+        # a scroll answers with the spell's words first and its cursor about 1.2 s later (2026-11-28: the next
+        # double-click cancelled it): wait for the cursor (reads, unpaced) while the words say it's coming
+        if not any(m.get('type') == 'Spell' for m in r.get('messages', [])):
+            return r
+        end = time.time() + 4
+        while time.time() < end and not char.status().get('targeting'):
+            time.sleep(0.1)
+        if not char.status().get('targeting'):
+            raise Stop(f'{char.name}: the spell words came but no target cursor within 4 s')
+    r2 = char.call('POST', '/target', serial=target)
+    r2['messages'] = r.get('messages', []) + r2.get('messages', [])
+    return r2
+
+
 def texts(answer):
     return ' | '.join(m['text'] for m in answer.get('messages', []))
 
@@ -241,34 +267,45 @@ def find_bandages(machete):
 
 # ---------------------------------------------------------------- Bananas: Eval Int and snooping on Machete
 
-def trainee(bananas, machete, state):
+def trainee(bananas, machete, state, snoop=True):
+    """Eval Int on Machete whenever the server's skill delay allows it; Snooping his pack in between (Dex < 35).
+
+    Eval Int can only be used about every 10 s (2026-11-28: "You must wait a few moments to use another skill" for
+    the tries 2.5, 5 and 7.5 s after one, a cursor again at 10 s). Retrying it sooner is wasted, and once the server
+    didn't answer a too-early try at all, which halted Bananas' bridge ("the server went quiet"). So the next Eval Int
+    waits for the delay, and the snoops (opening a container is no skill use) fill the gap."""
     target = machete.status()['serial']
     pack = machete.status()['backpack']['serial']
-    snoop_next = False
+    eval_at = 0.0
     while not STOPPING.is_set():
         st = bananas.status()
-        snooping = st['dex'] < DEX_TO
-        if not snooping and st.get('dexLock') != 'locked' and 'dexLocked' not in state:
+        snooping = snoop and st['dex'] < DEX_TO
+        if st['dex'] >= DEX_TO and st.get('dexLock') != 'locked' and 'dexLocked' not in state:
             r = bananas.call('POST', '/statlock', stat='dex', lock='locked')
             state['dexLocked'] = r.get('set')
             say(f'{TARGET}: Dex {st["dex"]}: snooping stopped; Dex lock ' +
                 ('set to locked' if r.get('set') else f'NOT confirmed by the server (shows {r.get("lock")}): '
                  'the user should lock it'))
         try:
-            if snooping and snoop_next:
+            if time.time() >= eval_at:
+                r = aim_with_cursor(bananas, '/skill', target, id=EVAL, cursor=1)
+                if 'must wait' in texts(r).lower():
+                    eval_at = time.time() + 2
+                else:
+                    eval_at = time.time() + EVAL_DELAY
+                    state['evals'] = state.get('evals', 0) + 1
+            elif snooping:
                 r = bananas.call('POST', '/open', serial=pack)
                 key = 'failed' if SNOOP_FAILED in texts(r).lower() else 'peeked'
                 state.setdefault('snoops', {})[key] = state.setdefault('snoops', {}).get(key, 0) + 1
             else:
-                r = bananas.call('POST', '/skill', id=EVAL, target=target)
-                state['evals'] = state.get('evals', 0) + 1
+                STOPPING.wait(max(0.0, eval_at - time.time()))
         except uo.BridgeError as e:
-            if e.code == 409:
+            if e.code == 409 and not any(w in str(e).lower() for w in TOO_FAR):
                 time.sleep(0.5)
                 continue
             stop_all(f'{TARGET}: {e}')
             return
-        snoop_next = not snoop_next
 
 
 # ---------------------------------------------------------------- Icepick: the casting
@@ -296,12 +333,19 @@ def choose(magery, piles, plan, state):
 
 
 def scroll_piles(icepick):
-    """The scroll piles lying within reach, by spell (a pile gets a new serial when one is taken off it)."""
+    """The scrolls by spell: (serial, in_pack). Those in his pack first, else a pile lying within reach.
+
+    A scroll is used from his pack (the user, 2026-11-28: "I picked up all 75 lightning scrolls because I guess they
+    have to be in my backpack to use scrolls"); a pile still on the floor is moved into it when its turn comes."""
     piles = {}
+    for it in pack_items(icepick)[1]:
+        for name, (_, _, _, graphic) in SPELLS.items():
+            if int(it.get('graphic', '0x0'), 16) == graphic:
+                piles[name] = (it['serial'], True)
     for it in icepick.call('GET', '/nearby', range=2).get('items', []):
         for name, (_, _, _, graphic) in SPELLS.items():
-            if int(it.get('graphic', '0x0'), 16) == graphic and it.get('distance', 9) <= 2:
-                piles[name] = it['serial']
+            if int(it.get('graphic', '0x0'), 16) == graphic and it.get('distance', 9) <= 2 and name not in piles:
+                piles[name] = (it['serial'], False)
     return piles
 
 
@@ -350,8 +394,8 @@ def meditate(icepick, want):
 
 def caster(icepick, bananas, args, state):
     target = bananas.status()['serial']
-    pack_mode = state.get('scrollsFromPack', False)
     last_magery = icepick.skill(MAGERY)
+    busy = 0
     while not STOPPING.is_set():
         if os.path.exists(STOP_FILE):
             os.remove(STOP_FILE)
@@ -385,25 +429,29 @@ def caster(icepick, bananas, args, state):
         before_hits = bananas.status()['hits']
         kind = f'{name} scroll' if scroll else name
         try:
-            if scroll and pack_mode:
-                pack, _ = pack_items(icepick)
-                icepick.call('POST', '/move', serial=scroll, to=pack, amount=1)
-                one = next(it['serial'] for it in pack_items(icepick)[1] if int(it['graphic'], 16) == graphic)
-                r = icepick.call('POST', '/use', serial=one, target=target)
-            elif scroll:
-                r = icepick.call('POST', '/use', serial=scroll, target=target)
+            if scroll and not scroll[1]:
+                # a pile still on the floor goes into his pack whole when its turn comes
+                icepick.call('POST', '/move', serial=scroll[0], to=pack_items(icepick)[0])
+                say(f'moved the {name} scrolls into his pack')
+                continue
+            if scroll:
+                r = aim_with_cursor(icepick, '/use', target, serial=scroll[0])
             else:
                 r = icepick.call('POST', '/cast', spell=spell, target=target)
         except uo.BridgeError as e:
-            if e.code == 409:
+            # a refusal that won't go away by itself stops all three (2026-11-28: a scroll /use'd with target= was
+            # checked as a bandage, 2 tiles, Bananas stood 4 off, and the first run retried that silently for 2 min)
+            if e.code == 409 and not any(w in str(e).lower() for w in TOO_FAR):
+                busy += 1
+                if busy >= 20:
+                    raise Stop(f'{kind}: refused 20 times in a row: {e}')
                 time.sleep(0.5)
                 continue
             raise Stop(f'{kind}: {e}')
+        busy = 0
         said = texts(r).lower()
-        if scroll and not pack_mode and any(w in said for w in MUST_BE_IN_PACK):
-            pack_mode = state['scrollsFromPack'] = True
-            say('scrolls must be in his pack here: each one is taken into it first')
-            continue
+        if scroll and not r.get('targeting', True) and not said:
+            raise Stop(f'{kind}: no cursor and no word from the server')
         if NO_REAGENTS in said:
             raise Stop(f'{kind}: no reagents ({texts(r)})')
         if any(w in said for w in NOT_NOW) or NO_MANA in said:
@@ -458,8 +506,8 @@ def check_ready(chars):
         if st.get('halted'):
             raise Stop(f'{c.name}\'s bridge is stopped ({st["halted"]})')
     near = {m['name']: m for m in icepick.call('GET', '/nearby', range=12).get('mobiles', [])}
-    if TARGET not in near:
-        raise Stop(f'{TARGET} is not in sight of {CASTER}')
+    if TARGET not in near or near[TARGET]['distance'] > CAST_RANGE:
+        raise Stop(f'{TARGET} is not within {CAST_RANGE} tiles of {CASTER}')
     hn = {m['name']: m for m in machete.call('GET', '/nearby', range=3).get('mobiles', [])}
     if TARGET not in hn or hn[TARGET]['distance'] > 1:
         raise Stop(f'{HEALER} must stand next to {TARGET} (a bandage reaches 1 tile)')
@@ -503,7 +551,7 @@ def run(args):
     while True:
         jobs = [threading.Thread(target=guarded, args=(f, a), daemon=True) for f, a in (
             (healer, (machete, bananas, args.heal_at, state)),
-            (trainee, (bananas, machete, state)),
+            (trainee, (bananas, machete, state, not args.no_snoop)),
             (caster, (icepick, bananas, args, state)))]
         for j in jobs:
             j.start()
@@ -573,6 +621,7 @@ def main():
     r.add_argument('--scrolls', choices=sorted(SCROLL_ORDER), default='tested')
     r.add_argument('--heal-at', type=int, default=60)  # the user, 2026-11-28: "Yes you can start bandaging at 60"
     r.add_argument('--stop-at', type=int, default=45)
+    r.add_argument('--no-snoop', action='store_true', help='Eval Int only, no Snooping')
     r.add_argument('--meditate-to', default='55', help='the mana to meditate up to before casting, or "full" '
                    '(the user, 2026-11-28: "Follow the macro for meditation": cast at 55 or more, else meditate)')
     sub.add_parser('stop')

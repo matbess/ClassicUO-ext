@@ -4,7 +4,7 @@
   "map": 0,
   "handOver": true,
   "areas": [
-    { "name": "castle magery corner", "box": [933, 2332, 940, 2340], "z": [0, 30] }
+    { "name": "castle magery corner", "box": [930, 2332, 940, 2340], "z": [0, 30] }
   ],
   "pauseForPeople": false,
   // clean bandages, from his pack or where they lie

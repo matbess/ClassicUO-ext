@@ -6,7 +6,7 @@
   "map": 0,
   "handOver": true,
   "areas": [
-    { "name": "castle magery corner", "box": [933, 2332, 940, 2340], "z": [0, 20] }
+    { "name": "castle magery corner", "box": [930, 2332, 940, 2340], "z": [0, 20] }
   ],
   "pauseForPeople": false,
   // the pouches on the tables beside him aren't his (the user's pouches can be trapped)

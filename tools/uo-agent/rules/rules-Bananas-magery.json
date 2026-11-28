@@ -4,7 +4,7 @@
   "map": 0,
   "handOver": true,
   "areas": [
-    { "name": "castle magery corner", "box": [933, 2332, 940, 2340], "z": [0, 20] }
+    { "name": "castle magery corner", "box": [930, 2332, 940, 2340], "z": [0, 20] }
   ],
   // NO guard: it would yell "Guards!" at every hit Icepick lands on him
   "pauseForPeople": false,
