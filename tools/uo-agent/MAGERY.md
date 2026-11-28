@@ -38,7 +38,7 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
 - **Icepick stops casting** "whenever Bananas HP <= 35 so he doesn't kill him". Bananas has 81 hits. Raised to
   **45** for now (the user: "We could raise it to 45 to be safer for now until we have more data"). The loop logs
   every hit (exact) per spell; decide the line from those numbers.
-- **Machete bandages at 60** so Icepick rarely waits (the user, 2026-11-28: "Yes you can start bandaging at 60";
+- **Machete bandages at 45, then up to full while Icepick holds** (the user, 2026-11-28, after 21 bandages in 10 min at 60: "let's try it at 45 instead and hold the casting at 45 until it comes back up higher"; `--heal-at 45 --stop-at 45`). Before that: **Machete bandaged at 60** so Icepick rarely waits (the user, 2026-11-28: "Yes you can start bandaging at 60";
   `--heal-at 60`, the default).
 - **Meditation as the macro does it** (the user, 2026-11-28: "Follow the macro for meditation"): cast at 55 mana
   or more, otherwise meditate up to 55 (`--meditate-to 55`, the default). While Bananas is too low to cast at, he

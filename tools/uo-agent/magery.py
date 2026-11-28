@@ -90,6 +90,8 @@ SNOOP_FAILED = 'failed to peek'
 
 LOCK = threading.Lock()
 STOPPING = threading.Event()
+# set while Icepick holds his casts for Bananas to be healed back up: Machete bandages until then, not only at --heal-at
+HOLDING = threading.Event()
 WHY = []                    # the first reason anyone stopped
 
 
@@ -220,7 +222,7 @@ def healer(machete, bananas, heal_at, state):
         if hits['dead']:
             stop_all(f'{TARGET} died')
             return
-        if hits['hits'] > heal_at:
+        if hits['hits'] > heal_at and not (HOLDING.is_set() and hits['hits'] < hits['hitsMax']):
             time.sleep(0.2)
             continue
         bandages = find_bandages(machete)
@@ -425,7 +427,9 @@ def caster(icepick, bananas, args, state):
             back_up = b['hitsMax'] if args.resume_at == 'full' else int(args.resume_at)
             if b['hits'] <= args.stop_at:
                 holding = True
+                HOLDING.set()
             if not holding or b['hits'] >= back_up:
+                HOLDING.clear()
                 break
             if icepick.status()['mana'] < icepick.status()['manaMax']:
                 meditate(icepick, icepick.status()['manaMax'])
