@@ -35,10 +35,15 @@ def by_name(name):
 def stuff(castle, entry, parent, rng):
     """One item from the fixtures into a container in the test castle (and what's inside it)."""
     gr = entry.get('graphic') or '0x0E75'
+    if entry.get('amount', 1) > 1 and not I.stackable(gr) and not entry.get('serial'):
+        # the count adds up things that don't pile ("smith's hammer" x32): as many items as it says
+        for _ in range(entry['amount']):
+            stuff(castle, dict(entry, amount=1), parent, rng)
+        return None
     it = {'graphic': gr, 'type': entry.get('type') or entry.get('name', ''), 'amount': entry.get('amount', 1),
           'hue': entry.get('hue', 0), 'art': entry.get('art'),
           'weight': I.unit_weight(gr) * rng.uniform(0.9, 1.15),  # the estimates are never exact
-          'stackable': entry.get('amount', 1) > 1 or I.kind(entry) in ('reagent', 'gem', 'gold', 'scroll'),
+          'stackable': I.stackable(gr),
           'x': entry.get('x', 44), 'y': entry.get('y', 65)}
     for k in ('name', 'true_name'):
         if entry.get(k):
@@ -89,6 +94,10 @@ def build(loot=True, seed=7, loot_bag_contents=None, dump=None):
                 stuff(castle, b['marker'], chest, rng)
         for i in c['loose']:
             stuff(castle, i, chest, rng)
+    # the scissors Clem borrows (sortbatch: "the scissors borrowed from the tools chest")
+    tools = next(x for x, e in PLAN.items() if e['what'] == 'tools')
+    castle.add({'graphic': '0x0F9F', 'type': 'scissors', 'weight': 1, 'x': 90, 'y': 140}, parent=tools,
+               serial=SCISSORS)
     # Clem: his pack as it was (2026-11-28: 25 items, 64 stones), the ID wand in his hand
     pack = castle.me['pack']
     castle.me['gear'] = 18
@@ -100,8 +109,13 @@ def build(loot=True, seed=7, loot_bag_contents=None, dump=None):
     for gr in I.REAGENTS:
         castle.add({'graphic': gr, 'type': I.REAGENTS[gr], 'amount': 40, 'weight': 0.1, 'stackable': True}, parent=hot)
     castle.add({'graphic': '0x0EFA', 'type': 'spellbook', 'weight': 3}, parent=pack)
-    castle.add({'graphic': '0x0E75', 'type': 'backpack', 'weight': 3}, parent=pack, serial=LOOT_BAG)
-    castle.known.update({hot, LOOT_BAG})
+    bags = json.load(open(os.path.join(FIX, 'loot-2026-11-27.json'), encoding='utf-8')) if loot else []
+    if dump is not None:
+        bags = [b for b in bags if b['serial'] in dump]
+    if LOOT_BAG not in {b['serial'] for b in bags}:  # on 2026-11-27 it came in full, through a dump chest
+        castle.add({'graphic': '0x0E75', 'type': 'backpack', 'weight': 3}, parent=pack, serial=LOOT_BAG)
+        castle.known.add(LOOT_BAG)
+    castle.known.add(hot)
     for entry in loot_bag_contents or []:
         stuff(castle, entry, LOOT_BAG, rng)
     wand = castle.add({'graphic': '0x0DF2', 'type': 'wand', 'weight': 1, 'charges': 8,
@@ -111,9 +125,6 @@ def build(loot=True, seed=7, loot_bag_contents=None, dump=None):
     # tonight's loot, across the three east dump chests
     intake = sorted(s for s, e in PLAN.items() if e['what'] == 'intake (east)')
     if loot:
-        bags = json.load(open(os.path.join(FIX, 'loot-2026-11-27.json'), encoding='utf-8'))
-        if dump is not None:
-            bags = [b for b in bags if b['serial'] in dump]
         for k, b in enumerate(bags):
             stuff(castle, dict(b, graphic='0x0E75', type='backpack'), intake[k % len(intake)], rng)
     castle.intake = intake

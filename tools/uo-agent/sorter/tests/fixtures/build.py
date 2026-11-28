@@ -6,6 +6,7 @@
 - sorter/weights.json (the sorter's own, live too): each graphic's weight in stones from tiledata.mul (1 when not listed), with the server's own for piles: reagents and
   gems a tenth of a stone each, gold a fiftieth. Checked against the loot bags' single-click weights of 2026-11-27
   (batches 34-43): within a few stones of every one.
+- sorter/stackable.json: the graphics that pile up (tiledata's flag).
 - castle.json: what every castle chest held at the last count (vault/inventory.json, 2026-11-27), with the bags'
   serials and labels from layout.json and labels.json.
 - loot-2026-11-27.json: the loot of batches 34-43 (2026-11-27 00:51-01:27, ~/claude/uo-agent-work/batchN/inv.json):
@@ -50,6 +51,13 @@ def weights():
         if v != 1:
             w[f'0x{g:04X}'] = v
     return w
+
+
+def stackable():
+    """The graphics tiledata marks as piling up (its 0x800 flag): reagents, food, ingots, scrolls ... not gear, potions
+    or tools."""
+    m = uomap.Map()
+    return sorted(f'0x{g:04X}' for g, f in enumerate(m.static_flags) if f & 0x800 and g < 0x4000)
 
 
 def castle():
@@ -115,7 +123,8 @@ def loot():
 
 def main():
     sorter = os.path.dirname(os.path.dirname(HERE))
-    for path, data in ((os.path.join(sorter, 'weights.json'), weights()), (os.path.join(HERE, 'castle.json'), castle()),
+    for path, data in ((os.path.join(sorter, 'weights.json'), weights()),
+                       (os.path.join(sorter, 'stackable.json'), stackable()), (os.path.join(HERE, 'castle.json'), castle()),
                        (os.path.join(HERE, 'loot-2026-11-27.json'), loot())):
         name = os.path.basename(path)
         with open(path, 'w', encoding='utf-8') as fh:

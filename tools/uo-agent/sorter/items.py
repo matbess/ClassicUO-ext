@@ -9,6 +9,7 @@ import os
 
 HERE = os.path.dirname(os.path.realpath(__file__))
 WEIGHTS = json.load(open(os.path.join(HERE, 'weights.json'), encoding='utf-8'))
+STACKABLE = set(json.load(open(os.path.join(HERE, 'stackable.json'), encoding='utf-8')))
 
 REAGENTS = {'0x0F7A': 'black pearl', '0x0F7B': 'blood moss', '0x0F84': 'garlic', '0x0F85': 'ginseng',
             '0x0F86': 'mandrake root', '0x0F88': 'nightshade', '0x0F8C': 'sulfurous ash', '0x0F8D': "spider's silk"}
@@ -31,6 +32,10 @@ POTION_COLOURS = {'yellow': 'heal', 'orange': 'cure', 'red': 'refresh', 'blue': 
 
 def g(item):
     return item['graphic'].upper().replace('0X', '0x')
+
+
+def stackable(graphic):
+    return graphic.upper().replace('0X', '0x') in STACKABLE
 
 
 def unit_weight(graphic):

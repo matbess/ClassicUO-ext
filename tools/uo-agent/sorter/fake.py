@@ -94,6 +94,7 @@ class FakeCastle:
         self.next_serial = 0x50000000
         self.targeting = None
         self.overloaded_walks = 0
+        self.moves = 0            # bumped whenever anything changes container (the children cache)
         self.me = {'serial': '0x0004344A', 'character': 'Clem', 'x': S.PARK[0], 'y': S.PARK[1], 'z': 6, 'f': 'g',
                    'weightMax': 390, 'gear': 85, 'mana': 100, 'hands': None, 'pack': None}
         pack = self.add({'graphic': '0x0E75', 'type': 'backpack', 'parent': self.me['serial']}, serial='0x4093E516')
@@ -122,7 +123,13 @@ class FakeCastle:
         return f'0x{self.next_serial:08X}'
 
     def children(self, serial):
-        return [i for i in self.items.values() if i['parent'] == serial]
+        key = (len(self.items), self.moves)
+        if getattr(self, '_kids_key', None) != key:
+            kids = {}
+            for i in self.items.values():
+                kids.setdefault(i['parent'], []).append(i)
+            self._kids, self._kids_key = kids, key
+        return list(self._kids.get(serial, []))
 
     def count_in(self, serial):
         """Items in a container, counting everything inside the bags in it."""
@@ -233,6 +240,8 @@ class FakeCastle:
             if self.halted:
                 raise err(423, f'stopped: {self.halted}')
         self.note('request', method, endpoint, dict(params))
+        if method == 'POST':
+            self.moves += 1
         handler = getattr(self, ('get' if method == 'GET' else 'post') + endpoint.replace('/', '_'), None)
         if handler is None:
             raise err(404, f'no endpoint {method} {endpoint}')
@@ -518,6 +527,8 @@ class FakeCastle:
             return {'moved': False, 'item': self.item_json(it), 'messages': messages}
 
         carried_before = self.carried(serial)
+        if serial == self.me['hands']:
+            self.me['hands'] = None
         into_pack = dest is not None and (dest['serial'] == self.me['pack'] or self.carried(dest['serial']))
         if dest is not None and dest['serial'] == S.BARREL:
             return self.into_barrel(it)
@@ -597,6 +608,12 @@ class FakeCastle:
         if not self.carried(scissors['serial']) or not self.carried(tgt['serial']):
             raise err(409, 'both must be in his pack')
         made = tgt.get('cuts_into')
+        t = tgt['type'].lower()
+        if not made and (t.startswith(('leather', 'studded')) or tgt['graphic'] in ('0x1078', '0x1079')):
+            made = {'graphic': '0x1081', 'type': 'cut up leather', 'amount': max(1, tgt['amount'] * 4), 'weight': 1}
+        elif not made and re.search(r'\b(hat|cap|robe|shirt|tunic|doublet|skirt|kilt|pants|cloak|dress|sash|apron|'
+                                    r'surcoat|bandana|bonnet)\b', t):
+            made = {'graphic': '0x1766', 'type': 'cut cloth', 'amount': 8, 'weight': 0.1}
         if not made:
             self.say("Scissors can not be used on that to produce anything.")
             return {'targeted': True, 'messages': [{'text': 'Scissors can not be used on that.'}]}
