@@ -413,13 +413,19 @@ def caster(icepick, bananas, args, state):
         # the macro: cast at 55 mana or more, otherwise meditate (and never below the spell's own cost)
         if icepick.status()['mana'] < max(want, mana):
             meditate(icepick, max(want, mana))
-        # never while Bananas is low: wait for Machete's bandage (meditating meanwhile)
+        # never while Bananas is low: at --stop-at or under, hold every cast until his hits are back up to
+        # --resume-at (full by default), meditating meanwhile (the user, 2026-11-28: "you're supposed to hold your
+        # casts until his HP is back up. Forget about the bandages, watch his HP.")
+        holding = False
         while not STOPPING.is_set():
             b = bananas.status()
             if b['dead']:
                 stop_all(f'{TARGET} died')
                 return
-            if b['hits'] > args.stop_at:
+            back_up = b['hitsMax'] if args.resume_at == 'full' else int(args.resume_at)
+            if b['hits'] <= args.stop_at:
+                holding = True
+            if not holding or b['hits'] >= back_up:
                 break
             if icepick.status()['mana'] < icepick.status()['manaMax']:
                 meditate(icepick, icepick.status()['manaMax'])
@@ -622,6 +628,7 @@ def main():
     r.add_argument('--heal-at', type=int, default=60)  # the user, 2026-11-28: "Yes you can start bandaging at 60"
     r.add_argument('--stop-at', type=int, default=45)
     r.add_argument('--no-snoop', action='store_true', help='Eval Int only, no Snooping')
+    r.add_argument('--resume-at', default='full', help='after --stop-at, the hits Bananas is healed back up to before the next cast (default: full)')
     r.add_argument('--meditate-to', default='55', help='the mana to meditate up to before casting, or "full" '
                    '(the user, 2026-11-28: "Follow the macro for meditation": cast at 55 or more, else meditate)')
     sub.add_parser('stop')

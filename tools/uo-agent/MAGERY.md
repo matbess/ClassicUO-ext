@@ -69,3 +69,22 @@ is mining's character: tell the mining session when this starts and when it ends
 Everything up to the bridge install. The first run should be small (a few casts, watched). Check that: a scroll can
 be used where it lies (if this server says it must be in the pack, the loop switches to taking one into the pack
 each time); Eval Int's answer on Machete; a snoop's answer; Machete's bandage end messages; the Dex lock.
+
+## Learned on the first runs (2026-11-28)
+
+- **Hold until healed.** The user: "you're supposed to hold your casts until his HP is back up. Forget about the
+  bandages, watch his HP." At `--stop-at` (45) or under, Icepick casts nothing until Bananas is back to full
+  (`--resume-at full`, the default).
+- **Scrolls from the pack, aimed through the cursor.** The user picked up the Lightning scrolls: "they have to be
+  in my backpack to use scrolls". The loop double-clicks the scroll in the pack, waits for the cursor (about 1.2 s
+  after the words) and aims it with `/target`, which checks "aimAt" at spell range. (`/use target=` checks a
+  character as a bandage patient, 2 tiles: that refused every scroll on the first run.) A floor pile is moved into
+  the pack whole when its turn comes. Eval Int goes the same way (`/skill cursor=1`, then `/target`), because its
+  only answer is often Machete's own line, which halted Bananas' bridge.
+- **"This may flag you criminal!"** ClassicUO asks before a harmful spell at an innocent (blue) character, with its
+  own popup, which the bridge doesn't answer. Bananas was gray at first (failed snoops), then blue again. Untick
+  **Options > Combat > Query before attack** on Icepick, or the loop waits on the popup.
+- **Lightning test:** 16 real Lightning scrolls at Magery 28.1 (shown 38.8): 0 fizzles, 0 gains, 3-7 damage. Then
+  Energy Bolt scrolls: 43 used, 27 fizzled, 4 gains (28.1 → 28.5), up to 14 damage.
+- **Snooping:** Bananas' Snooping lock is down. Every failed snoop lost him karma, and 37 snoops raised no Dex.
+  Paused (`--no-snoop`) until the user decides.
