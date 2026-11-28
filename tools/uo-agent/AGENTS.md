@@ -95,6 +95,13 @@ bridge or common code, building or installing a client, or asking for the client
 `skills/uo-team/SKILL.md` (linked from `~/.claude/skills/uo-team/SKILL.md`): find the other sessions and message them
 first, and get any uncommitted work committed in its own commit.
 
+**Commit everything, always (the user, 2026-11-28).** The tools write files in this folder as they run (uo.py adds
+names to `names.json`, sorting and the top-ups relabel bags in `labels.json` and `layout.json`, the tools room count
+is in `castle/tools-room.json`, the vault page in `vault/`), and no session saw those as its own, so they sat
+uncommitted for days. After every tool run, loop stop or finished step, and before ending any turn in which a UO
+tool ran, run `python3 -I commit_data.py` (commits just those data files and pushes to `fork`; nothing to do when
+they're unchanged). Code and doc changes are committed and pushed by the session that made them, as they settle.
+
 **`/uo <task>` (the user, 2026-11-17)** is the way into everything else: the skill `skills/uo/SKILL.md` (linked
 from `~/.claude/skills/uo/SKILL.md` the same way) gets a new session oriented (docs, other sessions, running loops),
 lists the user's rules, and says how to automate something new or run an existing loop. Keep its project table up to
@@ -147,6 +154,7 @@ user's ClassicUO (Wine)                       this Mac
 | `heal.py` | | Healing with bandages on a ghost (HEALING.md): Burgers on Isabel |
 | `trips.py`, `drawing.py` | | Clem's trips to the mapmaker in Ocllo (CARTO.md, "Vendor trips"): buy him out, then sell drawn maps and buy them back; home by Recall straight into fight.py's front-of-the-tower mode. Once every drawn map is sold, drawing.py draws world maps on all the blanks, then back to selling |
 | `restock.py`, `door.py`, `fight.py`, `fight_scenes.py`, `fight_sim.py` | | Clem's reagents before he leaves (below 25: restock at the chest), the front door, his fights, and offline checks of the fight decisions (COMBAT.md) |
+| `commit_data.py` | | commit and push the data files the tools write by themselves (names, labels, layout, castle, vault, routes): after every run and before a turn ends |
 | `blackbox.py` | | read-only recorder: copies every client's bridge event log (what was sent after Razor, messages) to `~/claude/uo-agent-work/blackbox/<Character>-<date>.jsonl`, across client restarts; `--show N`. Started 2026-11-06 for Razor's jammed drag queue (a pick-up the server took with no drop after it: Razor holds every later pick-up and double-click for up to 2 minutes; its "Drop What You are Currently Holding" hotkey frees it) |
 
 Batch working files go in `~/claude/uo-agent-work/batchN/`. They're scratch: nothing there is needed later.

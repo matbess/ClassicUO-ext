@@ -26,6 +26,12 @@ This is the user's fork of ClassicUO (github.com/matbess/ClassicUO-ext). All of 
 - Never expose the account password: don't copy their `settings.json`, and don't use `-packetlog` (it logs the password).
 - Check source out under `~/claude`, not a temporary folder.
 - Commit and push to `fork` when the user asks (they have said yes to pushing tool and doc changes as they settle).
+- **Every change gets committed and pushed, always** (the user, 2026-11-28: "add a rule ... so the work always gets
+  committed and pushed to git"). Nothing a session did is left uncommitted when its turn ends: your own code and
+  docs as they settle, and the data files the tools write by themselves (`names.json`, `labels.json`, `layout.json`,
+  `castle/`, `vault/`, `routes/`, `thieves.json`): run `python3 -I tools/uo-agent/commit_data.py` after every
+  tool run, loop stop or finished step, and before ending any turn in which a UO tool ran (it commits only those
+  files and pushes to `fork`). Before ending a turn, `git status --short` should be clean of your work.
   Commit identity is set in the repository: matbess <1884731+matbess@users.noreply.github.com>. Push access is a
   repo-only deploy key (`~/.ssh/github_classicuo`, ssh host alias `github-classicuo`). No `gh` CLI on the Mac.
 - Don't draft feedback reports about the session.

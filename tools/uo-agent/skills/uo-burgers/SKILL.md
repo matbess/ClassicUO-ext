@@ -40,4 +40,8 @@ drives Burgers, who is the mining session's, and Clem, whom the shovel loop and 
 - Clem ends in the tools room with the user's table locked; the skara rune back in the user's chest unless it's the
   shovel loop's kit. Problems: stop, Clem home, tell.
 
+**Commit and push everything, always** (the user, 2026-11-28): after every run, stop or finished step, and before
+ending a turn, run `python3 -I ~/claude/uo-agent/commit_data.py` (the files the tools write by themselves: names,
+labels, layout, `castle/`, `vault/`) and commit and push your own code and doc changes; `git status --short` clean.
+
 This skill lives at `tools/uo-agent/skills/uo-burgers/SKILL.md`, linked from `~/.claude/skills/uo-burgers/SKILL.md`.

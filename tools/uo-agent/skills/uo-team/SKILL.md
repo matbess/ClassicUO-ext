@@ -87,6 +87,12 @@ The clients run every character at once, so this stops every loop. In order:
 ## 4. Commits: never let work get lost
 
 - **Commit and push your own changes as they settle**, so nobody else has to guess whether they're finished.
+- **The tools' data files too** (the user, 2026-11-28: "i don't know why they're getting left uncommited by agents
+  ... so the work always gets committed and pushed to git"). `names.json`, `labels.json`, `layout.json`, `castle/`,
+  `vault/` and `routes/` change while tools run, without anyone editing them. After every tool run, loop stop or
+  finished step, and before ending any turn in which a UO tool ran, run `python3 -I tools/uo-agent/commit_data.py`:
+  it commits only those files and pushes to `fork`. A long loop (mining runs for days) gets it at each report too.
+- **Before ending a turn**, check `git status --short`: nothing you did, or a tool you ran wrote, is left over.
 - **Uncommitted work from another session** (found by `git status`):
   - If that session is alive, message it to commit its work.
   - If it's gone, idle with nothing coming, or the user says so, commit it yourself (the user, 2026-11-18: "commit

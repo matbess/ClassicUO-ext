@@ -24,7 +24,10 @@ the short version: what each job is, the command, and what to tell the user.
    the front (`castle.go_in`: window restock, the courtyard rune, the central door locked behind him).
 4. Changing shared code (uo.py, rules, labels, layout, the bridge): the `uo-team` skill first. Commit and push your
    own changes to `fork` as they settle.
-5. Long jobs run in the background with their output in `~/claude/uo-agent-work/castle/*.out`; read it when it ends.
+5. **Commit and push everything, always** (the user, 2026-11-28): after every run, stop or finished step, and before
+   ending a turn, run `python3 -I ~/claude/uo-agent/commit_data.py` (the files the tools write by themselves: names,
+   labels, layout, `castle/`, `vault/`) and commit and push your own code and doc changes; `git status --short` clean.
+6. Long jobs run in the background with their output in `~/claude/uo-agent-work/castle/*.out`; read it when it ends.
 
 ## Rules that are always on
 

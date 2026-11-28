@@ -85,6 +85,11 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
   short. No push notifications; no feedback drafts. Items taken from the vault chests are normal: don't report them.
 - Commit to the repo as features settle and push to `fork` when the user has said yes (they have for tool and doc
   changes). Commit identity is already set in the repo. Never push to `origin`.
+- **Everything gets committed and pushed, always** (the user, 2026-11-28). The tools write data files as they run
+  (`names.json`, `labels.json`, `layout.json`, `castle/`, `vault/`, `routes/`): after every tool run, loop stop or
+  finished step, and before ending any turn in which a UO tool ran, run `python3 -I ~/claude/uo-agent/commit_data.py`
+  (only those files, pushed to `fork`). Your code and docs: commit and push as they settle. No turn ends with your
+  work or your tools' output uncommitted.
 
 ## 3. Automating something new
 
@@ -117,7 +122,8 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
 6. **Try it small, then run it** in the background (`run_in_background`), and watch it with `Monitor` on its log
    for the events the user cares about. Relay those as short messages. When it's done (or the user says stop),
    stop: no loops or checks left running.
-7. Commit (doc and tool together, a message saying what and why).
+7. Commit and push (doc and tool together, a message saying what and why). If the tool writes data files in the
+   repo, add them to `DATA` in `commit_data.py`.
 
 **Estimating skill or stat training** (the user, 2026-11-17): read `SKILLGAIN.md` first: the curve measured on this
 server across every training run (attempts per 0.1 by band, multipliers for projecting, "too easy means no gains",
