@@ -546,6 +546,11 @@ def wait_for_all(why):
     end = time.time() + 30 * 60
     while time.time() < end:
         time.sleep(10)
+        if os.path.exists(STOP_FILE):
+            # `stop` while waiting: don't start again when they log back in (2026-11-28: the user paused it to fetch
+            # mandrake root and logged Machete out)
+            os.remove(STOP_FILE)
+            raise Stop('asked to stop')
         try:
             chars = [Char(n) for n in (CASTER, TARGET, HEALER)]
             STOPPING.clear()
