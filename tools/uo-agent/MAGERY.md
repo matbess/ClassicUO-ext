@@ -31,7 +31,7 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
 - **Bananas** "should just be standing there doing Evaluating Intelligence on Machete". He alternates that with
   **Snooping** on Machete's pack "until his Dex reaches 35, then he should stop doing that, we need to lock his dex
   at 35". The bridge locks it (`/statlock`). If the server doesn't confirm the lock, the loop says so and the user
-  locks it.
+  locks it. Int too (the user, 2026-11-28, Bananas at Int 82): "When int gets to 90 lock it" (`INT_TO`).
 - **Machete** is the healer: "doing bandages on Bananas whenever his HP gets <= 45. So he needs to be checking
   bananas HP a lot." The loop reads Bananas' exact hits from Bananas' own bridge several times a second. Reads send
   nothing to the server and aren't paced.

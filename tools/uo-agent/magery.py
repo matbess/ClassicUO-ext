@@ -50,6 +50,7 @@ BRIDGE = 16
 
 MAGERY, RESIST, EVAL, SNOOP, MEDITATION, HEALING = 25, 26, 16, 28, 46, 17
 DEX_TO = 35                 # the user, 2026-11-28: snooping until Dex 35, then lock Dex there
+INT_TO = 90                 # the user, 2026-11-28: "When int gets to 90 lock it" (Bananas, from Eval Int)
 
 REAGENTS = {'mandrake root': 0x0F86, 'sulfurous ash': 0x0F8C, 'black pearl': 0x0F7A, 'nightshade': 0x0F88,
             "spider's silk": 0x0F8D}
@@ -291,6 +292,12 @@ def trainee(bananas, machete, state, snoop=True):
             r = bananas.call('POST', '/statlock', stat='dex', lock='locked')
             state['dexLocked'] = r.get('set')
             say(f'{TARGET}: Dex {st["dex"]}: snooping stopped; Dex lock ' +
+                ('set to locked' if r.get('set') else f'NOT confirmed by the server (shows {r.get("lock")}): '
+                 'the user should lock it'))
+        if st['int'] >= INT_TO and st.get('intLock') != 'locked' and 'intLocked' not in state:
+            r = bananas.call('POST', '/statlock', stat='int', lock='locked')
+            state['intLocked'] = r.get('set')
+            say(f'{TARGET}: Int {st["int"]}: Int lock ' +
                 ('set to locked' if r.get('set') else f'NOT confirmed by the server (shows {r.get("lock")}): '
                  'the user should lock it'))
         try:
