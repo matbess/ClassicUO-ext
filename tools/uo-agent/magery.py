@@ -65,7 +65,8 @@ SPELL_BY_LEVEL = ((62.7, 'Lightning'), (82.9, 'Energy Bolt'), (999, 'Flamestrike
 # scroll; chance from 100/7*c - 20 to 100/7*c + 20): Lightning (4th) as 2nd, Energy Bolt (6th) as 4th, Flamestrike
 # (7th) as 5th
 SCROLL_RANGE = {'Lightning': (-5.7, 34.3), 'Energy Bolt': (22.9, 62.9), 'Flamestrike': (37.1, 77.1)}
-SCROLL_ORDER = {'useful': ('Energy Bolt', 'Flamestrike', 'Lightning'),
+# 'none': spells only (the user, 2026-11-28, putting the rest down: "I want to save them for spellbooks")
+SCROLL_ORDER = {'none': (), 'useful': ('Energy Bolt', 'Flamestrike', 'Lightning'),
                 'ordered': ('Lightning', 'Energy Bolt', 'Flamestrike'),
                 'tested': ('Lightning', 'Energy Bolt', 'Flamestrike')}
 # the user, 2026-11-28: "test out 20 lightning scrolls first so we learn if there's any gains. If there are gains then
@@ -462,6 +463,10 @@ def caster(icepick, bananas, args, state):
                 busy += 1
                 if busy >= 20:
                     raise Stop(f'{kind}: refused 20 times in a row: {e}')
+                time.sleep(0.5)
+                continue
+            if e.code == 404:
+                # the scroll or pile is gone (the user took it): look again and carry on
                 time.sleep(0.5)
                 continue
             raise Stop(f'{kind}: {e}')

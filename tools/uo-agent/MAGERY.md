@@ -88,3 +88,6 @@ each time); Eval Int's answer on Machete; a snoop's answer; Machete's bandage en
   Energy Bolt scrolls: 43 used, 27 fizzled, 4 gains (28.1 → 28.5), up to 14 damage.
 - **Snooping:** Bananas' Snooping lock is down. Every failed snoop lost him karma, and 37 snoops raised no Dex.
   Paused (`--no-snoop`) until the user decides.
+- **The rest of the scrolls are saved for spellbooks** (the user, 2026-11-28 16:08, putting the 59 Lightning and
+  4 Flamestrike scrolls back on the floor: "I want to save them for spellbooks"). From then on: `--scrolls none`,
+  spells with 1 of each reagent from the crate. A scroll or pile that disappears (404) is looked for again, no stop.
