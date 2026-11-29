@@ -296,10 +296,12 @@ def trainee(bananas, machete, state, snoop=True):
                  'the user should lock it'))
         if st['int'] >= INT_TO and st.get('intLock') != 'locked' and 'intLocked' not in state:
             r = bananas.call('POST', '/statlock', stat='int', lock='locked')
-            state['intLocked'] = r.get('set')
-            say(f'{TARGET}: Int {st["int"]}: Int lock ' +
-                ('set to locked' if r.get('set') else f'NOT confirmed by the server (shows {r.get("lock")}): '
-                 'the user should lock it'))
+            if not r.get('set'):
+                # the user, 2026-11-28: "if the server doesn't allow it then stop. I want it locked at 90"
+                stop_all(f'{TARGET}: Int {st["int"]}: the server did not confirm the Int lock (shows {r.get("lock")})')
+                return
+            state['intLocked'] = True
+            say(f'{TARGET}: Int {st["int"]}: Int lock set to locked')
         try:
             if time.time() >= eval_at:
                 r = aim_with_cursor(bananas, '/skill', target, id=EVAL, cursor=1)
