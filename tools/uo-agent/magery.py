@@ -50,6 +50,7 @@ BRIDGE = 16
 
 MAGERY, RESIST, EVAL, SNOOP, MEDITATION, HEALING = 25, 26, 16, 28, 46, 17
 DEX_TO = 35                 # the user, 2026-11-28: snooping until Dex 35, then lock Dex there
+SKILL_CAP = 700.0            # the skills total on this server (Icepick at 700.0, 2026-11-29)
 INT_TO = 90                 # the user, 2026-11-28: "When int gets to 90 lock it" (Bananas, from Eval Int)
 
 REAGENTS = {'mandrake root': 0x0F86, 'sulfurous ash': 0x0F8C, 'black pearl': 0x0F7A, 'nightshade': 0x0F88,
@@ -184,6 +185,22 @@ class Char:
             if s.get('id') == sid:
                 return s
         raise Stop(f'{self.name} has no skill {sid}')
+
+    def capped(self, sid):
+        """Why this skill can't gain now, or None: its lock isn't up, or the skills total 700 (this server's cap) and
+        none set to go down has points to give (the user, 2026-11-29: Magery locked at 700 for 58 minutes until they
+        set Hiding down; "make it stop if that ever happens so we don't just waste reagents")."""
+        skills = self.call('GET', '/skills')['skills']
+        me = next((x for x in skills if x.get('id') == sid), None)
+        if me is None:
+            raise Stop(f'{self.name} has no skill {sid}')
+        if me.get('lock') != 'up':
+            return f'{self.name}: {me["name"]} is set to {me.get("lock")}, not up'
+        total = round(sum(x.get('base', 0) for x in skills), 1)
+        if total >= SKILL_CAP and not any(x.get('lock') == 'down' and x.get('base', 0) > 0 for x in skills):
+            return (f'{self.name}: skills total {total} (the cap is {SKILL_CAP}) and none is set to go down, '
+                    f'so {me["name"]} can\'t gain: set a skill down')
+        return None
 
     def messages_after(self, after):
         return self.call('GET', '/messages', after=after)['messages']
@@ -417,6 +434,10 @@ def caster(icepick, bananas, args, state):
         if os.path.exists(STOP_FILE):
             os.remove(STOP_FILE)
             stop_all('asked to stop')
+            return
+        why = icepick.capped(MAGERY)
+        if why:
+            stop_all(why)
             return
         sk = icepick.skill(MAGERY)
         if sk['base'] >= args.to:

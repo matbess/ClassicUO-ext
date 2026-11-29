@@ -33,6 +33,10 @@ the rules' `"aimAt"`, and `/status` with str/dex/int and their locks, plus `/sta
   at 35". The bridge locks it (`/statlock`). If the server doesn't confirm the lock, the loop says so and the user
   locks it. Int too (the user, 2026-11-28, Bananas at Int 82): "When int gets to 90 lock it" (`INT_TO`). If the server doesn't confirm it, the loop stops: "if the server doesn't allow it then stop. I
 want it locked at 90".
+- **The skills cap** (the user, 2026-11-29): Magery went 58 minutes without a gain (14:05-15:02) because Icepick's
+  skills totalled 700, the server's cap, with nothing set to go down; the user set Hiding down. "make it stop if that
+  ever happens so we don't just waste reagents": before every cast the loop stops if Magery's lock isn't up, or if
+  the skills total 700 and no skill with points is set down (`SKILL_CAP`, `Char.capped`).
 - **Machete** is the healer: "doing bandages on Bananas whenever his HP gets <= 45. So he needs to be checking
   bananas HP a lot." The loop reads Bananas' exact hits from Bananas' own bridge several times a second. Reads send
   nothing to the server and aren't paced.
