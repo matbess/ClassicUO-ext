@@ -402,6 +402,13 @@ def load_reagents(icepick, names, quiet=0):
             crate = icepick.call('GET', '/contents', serial=CRATE, depth=1).get('items', [])
         pile = next((it for it in crate if int(it['graphic'], 16) == graphic), None)
         if pile is None:
+            # 2026-11-29 20:24: no black pearl in the list for a moment, then a new pile of 4661 (new serial) was
+            # there: a pile being added to or restacked. Open the crate again and look once more before stopping.
+            time.sleep(3)
+            icepick.call('POST', '/open', serial=CRATE)
+            crate = icepick.call('GET', '/contents', serial=CRATE, depth=1).get('items', [])
+            pile = next((it for it in crate if int(it['graphic'], 16) == graphic), None)
+        if pile is None:
             raise Stop(f'the crate has no {name} left')
         try:
             r = icepick.call('POST', '/move', serial=pile['serial'], to=pack, amount=1)
