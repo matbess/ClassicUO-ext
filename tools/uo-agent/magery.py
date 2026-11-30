@@ -217,7 +217,8 @@ def aim_with_cursor(char, start, target, **params):
     if not r.get('targeting'):
         # a scroll answers with the spell's words first and its cursor about 1.2 s later (2026-11-28: the next
         # double-click cancelled it): wait for the cursor (reads, unpaced) while the words say it's coming
-        if not any(m.get('type') == 'Spell' for m in r.get('messages', [])):
+        # his own spell words only: Bananas' Eval Int answer once held Icepick's "Corp Por" (2026-11-29 20:27)
+        if not any(m.get('type') == 'Spell' and m.get('from') == char.name for m in r.get('messages', [])):
             return r
         end = time.time() + 4
         while time.time() < end and not char.status().get('targeting'):
