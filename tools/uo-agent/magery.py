@@ -405,10 +405,14 @@ def load_reagents(icepick, names, quiet=0):
         if pile is None:
             # 2026-11-29 20:24: no black pearl in the list for a moment, then a new pile of 4661 (new serial) was
             # there: a pile being added to or restacked. Open the crate again and look once more before stopping.
-            time.sleep(3)
+            # 2026-11-30 04:19, just after the nightly reboot: the client listed 4 of the crate's piles; the spider's
+            # silk only showed up a while after the crate was opened again. So open it and look for up to 15 s.
             icepick.call('POST', '/open', serial=CRATE)
-            crate = icepick.call('GET', '/contents', serial=CRATE, depth=1).get('items', [])
-            pile = next((it for it in crate if int(it['graphic'], 16) == graphic), None)
+            end = time.time() + 15
+            while pile is None and time.time() < end:
+                time.sleep(1)
+                crate = icepick.call('GET', '/contents', serial=CRATE, depth=1).get('items', [])
+                pile = next((it for it in crate if int(it['graphic'], 16) == graphic), None)
         if pile is None:
             raise Stop(f'the crate has no {name} left')
         try:
