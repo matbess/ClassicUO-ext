@@ -387,7 +387,7 @@ def pack_items(icepick):
     return st['backpack']['serial'], icepick.call('GET', '/contents', serial=st['backpack']['serial'], depth=1).get('items', [])
 
 
-def load_reagents(icepick, names):
+def load_reagents(icepick, names, quiet=0):
     """One of each reagent in his pack, from the crate (Razor's restock agent with amount 1)."""
     pack, items = pack_items(icepick)
     have = {int(it['graphic'], 16) for it in items}
@@ -403,7 +403,17 @@ def load_reagents(icepick, names):
         pile = next((it for it in crate if int(it['graphic'], 16) == graphic), None)
         if pile is None:
             raise Stop(f'the crate has no {name} left')
-        r = icepick.call('POST', '/move', serial=pile['serial'], to=pack, amount=1)
+        try:
+            r = icepick.call('POST', '/move', serial=pile['serial'], to=pack, amount=1)
+        except uo.BridgeError as e:
+            # 2026-11-29 20:23: the server didn't answer one drop of a Black Pearl into the pack (it got there), and
+            # the bridge stopped on the silence. A small hiccup (the user: keep going): resume and look again.
+            if e.code != 423 or 'went quiet' not in str(e) or quiet >= 3:
+                raise
+            time.sleep(1)
+            icepick.call('POST', '/resume')
+            say(f'{CASTER}: the server went quiet after a reagent drop; resumed')
+            return load_reagents(icepick, names, quiet + 1)
         if not r.get('moved'):
             raise Stop(f'{name} would not move from the crate: {texts(r)}')
 
