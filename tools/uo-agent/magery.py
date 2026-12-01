@@ -172,6 +172,11 @@ class Char:
                 if e.code == 0:
                     stop_all(f'lost {self.name}\'s bridge ({e.message})', lost=True)
                     raise Lost(e.message)
+                if e.code == 503:
+                    # the game didn't answer the bridge for a moment (2026-11-30 19:45: all three fine 5 s later)
+                    say(f'{self.name}: the game did not respond ({e.message}); trying again in 5 s')
+                    time.sleep(5)
+                    continue
                 if e.code == 423 and uo.wait_out_world_save(self.info, e):
                     say(f'{self.name}: waited out a world save')
                     continue
