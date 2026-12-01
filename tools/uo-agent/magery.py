@@ -77,7 +77,8 @@ LIGHTNING_TEST = 20
 
 FIZZLE = 'fizzles'
 NOT_NOW = ('already casting', 'must wait', 'not yet recovered',
-           'not damaged')  # he healed to full between the look and the bandage (2026-11-28)
+           'not damaged',  # he healed to full between the look and the bandage (2026-11-28)
+           'world save')  # a world save began as the bandage went on (2026-11-30 17:29)
 TOO_FAR = ('too far', 'walk closer', 'cannot be seen', 'out of sight')
 CAST_RANGE = 10  # Bananas within this of Icepick (the bridge's /target and /cast allow 12)
 EVAL_DELAY = 10.0  # s between Eval Int uses (measured 2026-11-28)
