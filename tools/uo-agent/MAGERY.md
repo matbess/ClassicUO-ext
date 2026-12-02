@@ -96,3 +96,13 @@ each time); Eval Int's answer on Machete; a snoop's answer; Machete's bandage en
 - **The rest of the scrolls are saved for spellbooks** (the user, 2026-11-28 16:08, putting the 59 Lightning and
   4 Flamestrike scrolls back on the floor: "I want to save them for spellbooks"). From then on: `--scrolls none`,
   spells with 1 of each reagent from the crate. A scroll or pile that disappears (404) is looked for again, no stop.
+
+## Done (2026-12-01 17:12)
+
+Icepick's Magery reached 100 at 17:12 on 2026-12-01 (from 28.1 base on 2026-11-28 14:57). Lightning to shown 62.7
+(2026-11-29 17:26), Energy Bolt to shown 82.9 (2026-11-30 01:31), then Flamestrike. Gains at the top were slow
+and lumpy: 94.7 held for 2.5 hours (2026-12-01 00:44-03:15) with nothing wrong, then came in a run. By the end
+Bananas had Resisting Spells 90.1, Eval Int 100, Snooping 24.8, Dex locked at 35 and Int locked at 90; Machete
+Healing 70, Anatomy 51.5. Stops along the way that the loop now rides through: "That being is not damaged", a
+world save during a bandage, a 503, a quiet reagent drop, the crate listing only some piles after the nightly
+reboot (wait 15 s), and the other characters' spell words in Bananas' answers.
