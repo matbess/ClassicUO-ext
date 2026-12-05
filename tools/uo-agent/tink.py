@@ -135,7 +135,10 @@ def ingots(state):
         have = sum(amount(i) for i in mine)
         if have >= INGOTS_LOW:
             return have
-        call('POST', '/open', serial=INGOT_CHEST)
+        if INGOT_CHEST not in C.OPENED:
+            call('POST', '/open', serial=INGOT_CHEST)
+            C.OPENED.add(INGOT_CHEST)
+            time.sleep(1)
         piles = [i for i in C.contents(INGOT_CHEST) if i.get('graphic') == INGOT and plain(i)]
         if not piles:
             C.wait_for('iron ingots: none left in the ingot chest', lambda: any(
@@ -158,7 +161,12 @@ def ingots(state):
 def spare_tools():
     """The tinker's tools in the chest under the ingot chest, loose or in bags (the user's pouch)."""
     found = []
-    call('POST', '/open', serial=TOOL_CHEST)
+    # opened once a run only: an /open while the chest is open already clears what the client knows of it until the
+    # server sends it again, and the tools looked gone (2026-12-04 23:15)
+    if TOOL_CHEST not in C.OPENED:
+        call('POST', '/open', serial=TOOL_CHEST)
+        C.OPENED.add(TOOL_CHEST)
+        time.sleep(1)
     for i in C.contents(TOOL_CHEST):
         if i.get('graphic') in TOOL_GRAPHICS:
             found.append(i)
@@ -167,6 +175,7 @@ def spare_tools():
             if not inner and i['serial'] not in C.OPENED:
                 call('POST', '/open', serial=i['serial'])
                 C.OPENED.add(i['serial'])
+                time.sleep(1)
                 inner = C.contents(i['serial'])
             found += [t for t in inner if t.get('graphic') in TOOL_GRAPHICS]
     return found
