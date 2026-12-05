@@ -137,6 +137,27 @@ class TestKeepRules(unittest.TestCase):
         assert_done(self, c, report)
 
 
+class TestWhereHeStarts(unittest.TestCase):
+    def test_behind_the_table_with_it_locked_in_its_place(self):
+        # 2026-12-05: another job left Clem at the dump chests, behind the table, and locked the table at home: he
+        # goes out by moving it aside from behind, and locks it back as he passes
+        c = world.build()
+        c.me.update(x=S.DEPOT[0], y=S.DEPOT[1], z=6)
+        report = trip_for(c).run(sort=True)
+        self.assertEqual([e[2] for e in c.events('house')], ['i wish to release this', 'i wish to lock this down'])
+        assert_done(self, c, report)
+
+    def test_the_scissors_in_his_pack_are_used_and_stay_there(self):
+        # 2026-12-05: the scissors were in his pack, none in the tools chest
+        c = world.build()
+        c.items[world.SCISSORS]['parent'] = c.me['pack']
+        c._kids_key = None
+        report = trip_for(c).run(sort=True)
+        self.assertEqual(c.where(world.SCISSORS), c.me['pack'])
+        self.assertNotIn('no scissors in the tools chest: the cloth and leather wait', report.get('tell the user', []))
+        assert_done(self, c, report)
+
+
 class TestTheUsersLootBag(unittest.TestCase):
     def test_sorted_in_his_pack_and_left_there(self):
         # the user, 2026-11-24: "that's my loot bag, leave it alone ... once I fill it up with loot ill have you

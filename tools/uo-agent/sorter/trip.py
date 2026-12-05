@@ -659,8 +659,12 @@ class Trip:
         return False
 
     def cut(self, serial):
-        """Cut with the scissors from the tools chest (Clem has none of his own; borrowed and put back), and what it
+        """Cut with the scissors in his pack, or else the pair from the tools chest (borrowed and put back), and what it
         makes (leather, cloth) goes on to cloth & leather."""
+        if not self.scissors:  # his own first (2026-12-05: a pair in his pack, none in the tools chest)
+            own = next((i for i in self.look(self.pack) if i['graphic'] in I.SCISSORS), None)
+            if own:
+                self.scissors = (own['serial'], None, None, None)
         if not self.scissors:
             tools = castle_site.targets('tools', SIDE)[0]
             pair = next((i for i in self.look(tools) if i['graphic'] in I.SCISSORS), None)
@@ -706,6 +710,8 @@ class Trip:
             self.w.here(), self.spot(castle_site.targets('needs your decision', SIDE)[0])) else False
 
     def scissors_back(self):
+        if self.scissors and self.scissors[1] is None:  # his own pair: it stays in his pack
+            self.scissors = None
         if self.scissors and not any(d[0] == 'cut' for s, d in self.dests.items() if s in self.carrying):
             s, chest, x, y = self.scissors
             self.move(s, chest, x, y)

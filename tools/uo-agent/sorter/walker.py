@@ -127,21 +127,26 @@ class Walker:
         if self.is_behind():
             return
         self.go(S.TABLE_FRONT, "to the user's table")
-        at = self.table_at()
-        if at == S.TABLE_HOME:
+        self.open_table()
+        self.go(S.TABLE_BEHIND, 'past the table')
+
+    def open_table(self):
+        """The table released and put aside (from in front or from behind: both are in reach of it and of the
+        spot aside), unless it stands aside already."""
+        if self.table_at() == S.TABLE_HOME:
             if self.locked(S.TABLE):
                 self.house('i wish to release this', 'no longer locked down')
             r = self.bridge.put_down(S.TABLE, *S.TABLE_ASIDE)
             if self.table_at() != S.TABLE_ASIDE:
                 raise Stop(f"the table did not go aside to {S.TABLE_ASIDE}: {self.bridge.texts(r)}")
-            self.say('the table is aside: the way behind it is open')
+            self.say('the table is aside: the way past it is open')
         self.table_aside = self.table_at()
-        self.go(S.TABLE_BEHIND, 'past the table')
 
     def leave(self, park=S.PARK):
         """Out past the tables, the table back and locked down from in front as he passes it, then to park."""
         if self.is_behind():
             self.go(S.TABLE_BEHIND, "to the user's table")
+            self.open_table()  # he may have started behind it, with the table locked in its place (2026-12-05)
             self.go(S.TABLE_FRONT, 'out past the table')
         self.close_table()
         self.go(park, 'to the middle of the great hall')
