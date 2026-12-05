@@ -12,9 +12,8 @@ The user, 2026-12-04: "icepick ... is going to get GM tinkering now"; the guide,
 0-30 the NPC (done), 30-45 clock parts, 45-90 lockpicks, 90-100 heating stands. "Use only the iron ingots for now,
 not the colored. I don't want you using any shadow or valorite ingots, those are saved for crafting armor." He stands
 where the user put him (946,2324) and never walks. "He has 99.9 meditation available to go down so when he gets to
-99.9 tinkering you'll have to point hiding down and leave it pointed down", then: "you don't have to point hiding
-down at 99.9 because herding is also already pointed down" (so HIDING_DOWN_AT is off; bridge 17's /skilllock is there
-if it's ever needed). What he makes
+99.9 tinkering you'll have to point hiding down and leave it pointed down" (bridge 17's /skilllock). Herding is
+pointed down too but has 0 real skill, so it gives nothing (checked 2026-12-04). What he makes
 goes on the floor next to him, one pile each for clock parts, lockpicks and heating stands (the user, 2026-12-04).
 
 Within his reach: the ingot chest (0x4058C67C, by the forge, top of its column), the chest under it (0x4058B001) with
@@ -55,8 +54,8 @@ INGOTS_LOW = 30
 SKILL = 'Tinkering'
 CAP = 100.0                 # GM: the base value
 HIDING = 21
-HIDING_DOWN_AT = None       # was 99.9; the user, 2026-12-04: "you don't have to point hiding down at 99.9 because
-                            # herding is also already pointed down"
+HIDING_DOWN_AT = 99.9       # the user: at 99.9 Tinkering, Hiding pointed down and left down (Herding, also down, has
+                            # 0 real skill, so it gives nothing: checked 2026-12-04)
 SUPPLIES_EVERY = 100
 WAIT_LOOK = 60
 
