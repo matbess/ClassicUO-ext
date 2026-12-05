@@ -71,6 +71,11 @@ trade, recalls to the north yard and in by the north door, and puts the rune bac
 `~/claude/uo-agent-work/ingots/`; the procedure and everything learned: the skill `skills/uo-ingots/SKILL.md` (linked from
 `~/.claude/skills/uo-ingots/SKILL.md`).
 
+**Tinkering** (Icepick, from 2026-12-04: to GM at the castle forge from plain iron ingots, what he makes on three piles
+on the floor beside him, the user's tinker's tools counted until they wear out): read `TINKERING.md` first; the loop is
+`tink.py`, the rules `rules/rules-Icepick-tink.json`. Bridge 17 (build cuo-agent36) adds `/skilllock` (rules
+`"skillLocks"`). It uses Icepick: not with mining, lumberjacking or anything else on him.
+
 **Magery** (Icepick, Bananas and Machete, from 2026-11-28: Icepick casts at Bananas at the castle for Magery, Bananas
 raises Resisting Spells and does Eval Int and Snooping on Machete, and Machete bandages Bananas): read `MAGERY.md`
 first; the loop is `magery.py`, one thread per character. Bridge 16 (build cuo-agent35) adds `"aimAt"` (spells,
