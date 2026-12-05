@@ -45,6 +45,14 @@ def clem_room():
     return int((st['weightMax'] - MARGIN - st['weight']) / I.INGOT_STONES)
 
 
+def recall_regs():
+    """Recall's reagents anywhere in his pack (loose ones count: 2026-12-04 the user's bought reagents were loose and
+    shovels.recall_reagents, which reads only his reagent bag, said 0)."""
+    items = shovels.call('GET', '/contents', serial=shovels.status()['backpack']['serial'], depth=3)['items']
+    return {name: sum(i.get('amount') or 1 for i in items if int(i['graphic'], 16) == g)
+            for g, name in shovels.RECALL_REAGENTS.items()}
+
+
 def clem_to_bank(kit):
     st = shovels.status()
     if B.cheb((st['x'], st['y']), B.CLEM_LANDS) <= B.BANK_NEAR:
@@ -105,7 +113,7 @@ def run(trips):
         b.call('POST', '/guard', on=0)
         held = I.total(clem_pack_ingots())
         if held:  # a run stopped with ingots in his pack (2026-12-04: out of reagents at the bank): those first
-            regs = shovels.recall_reagents()
+            regs = recall_regs()
             if min(regs.values()) < 1:
                 raise B.Stop(f'Clem holds {held} ingots but has no Recall reagents: {regs}')
             say(f'Clem holds {held} ingots from the last run: straight to the chest')
@@ -121,7 +129,7 @@ def run(trips):
             st = shovels.status()
             if castle.inside((st['x'], st['y'])) or tools_room.in_room((st['x'], st['y'])):
                 shovels.castle_call(shovels.refill_reagents)
-            regs = shovels.recall_reagents()
+            regs = recall_regs()
             if min(regs.values()) < 2:
                 raise B.Stop(f'Clem has too few Recall reagents for the trip there and back: {regs}')
             b.bank()
