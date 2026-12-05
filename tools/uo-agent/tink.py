@@ -43,14 +43,14 @@ STATE = os.path.join(WORK, 'state.json')
 PID = os.path.join(WORK, 'tink.pid')
 STOP_FILE = os.path.join(WORK, 'stop')
 
-STAND = (946, 2324)         # the user's square: the ingot chest and the tools chest are within reach from here
-# heating stands don't stack: into the trash barrel by the forge, which is 3 tiles from STAND, so he makes them one
-# tile east, on the clock parts pile, and steps back to STAND only to restock (the user, 2026-12-04: "heating stands
-# need to go into the trash barrel then, you'll have to stand on a different tile probably ... the tile where the
-# clock parts are")
-BARREL_STAND = (947, 2324)
-BARREL = '0x404E160C'
-TRASHED = ('heating stand',)
+# He works on the square the user put him on, 947,2325 ("stand where I have him right now, it's a safe square"),
+# next to the new trash barrel the user set down for him (948,2324). The ingot chest and the tools chest are 3 tiles
+# from there, so he steps back to 946,2324 (where he started, within reach of both) only to restock.
+WORK_STAND = (947, 2325)
+STAND = (946, 2324)
+BARREL = '0x409003B4'
+# the user, 2026-12-04: "Throw clock parts and heating stands in teh trash and put lockpicks on a pile on the ground"
+TRASHED = ('clock parts', 'heating stand')
 INGOT_CHEST = '0x4058C67C'
 TOOL_CHEST = '0x4058B001'
 TOOL_GRAPHICS = ('0x1EB8', '0x1EB9', '0x1EBA', '0x1EBB', '0x1EBC')
@@ -74,7 +74,7 @@ ITEMS = [
 ]
 # one pile on the floor each, east of him (the user, 2026-12-04: "a pile on the ground, 1 pile for clock parts,
 # lockpicks and heating stands each"; heating stands then went to the barrel instead, see TRASHED)
-PILES = {'clock parts': (947, 2324), 'lockpick': (948, 2324)}
+PILES = {'lockpick': (948, 2326)}
 KINDS = list(PILES) + list(TRASHED)
 UNLOCK_GRACE = 2.0
 
@@ -229,7 +229,7 @@ def supplies_line(state, t):
 # ---- his two squares ----
 
 def stand_for(item):
-    return BARREL_STAND if item in TRASHED else STAND
+    return WORK_STAND
 
 
 def go(spot):
@@ -300,7 +300,7 @@ def pile_items(kind):
 # clock parts and lockpicks stack; heating stands don't. A single item shows no amount, so it can't be told from
 # that (2026-12-04: the first four clock parts went down as four separate items, the user: "are the clock parts not
 # stackable?")
-STACKABLE = ('clock parts', 'lockpick')
+STACKABLE = ('lockpick',)
 
 
 def to_pile(i, kind):
@@ -362,7 +362,7 @@ def run(forced_item):
     st = C.status()
     if st.get('takenOver'):
         raise Stop(f"the user has Icepick ({st['takenOver']}); waiting for them to hand him back")
-    if (st['x'], st['y']) not in (STAND, BARREL_STAND):
+    if (st['x'], st['y']) not in (STAND, WORK_STAND):
         raise Stop(f"Icepick is at {st['x']},{st['y']}, not on his square {STAND[0]},{STAND[1]} where the user put him")
     C.BARREL = BARREL
     C.cancel_open_menus()
@@ -377,6 +377,11 @@ def run(forced_item):
         + (f'; making {forced_item} (--item)' if forced_item else ''))
     if med.get('lock') != 'down':
         say('Meditation is not pointed down: Tinkering stops gaining at the skill cap until it is')
+    # the clock parts made before they went to the trash (a pile of 5 the user moved to 946,2325) go in the barrel
+    for i in call('GET', '/nearby', range=2).get('items', []):
+        if kind_of(i) in TRASHED and i.get('x') is not None and not i.get('container'):
+            C.trash(i['serial'], kind_of(i))
+            say(f"threw the {kind_of(i)} on the floor ({amount(i)}) in the trash barrel")
     for kind in STACKABLE:  # a pile left in pieces (before the fix above) merged into one
         on = pile_items(kind)
         for extra in on[1:]:

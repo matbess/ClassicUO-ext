@@ -19,8 +19,9 @@ things").
 
 ## Where everything is
 
-- Icepick stands where the user put him, by the forge (946,2324), and never walks ("stand on the square I have him on
-  right now").
+- Icepick works on the square the user put him on by the forge, 947,2325 ("stand where I have him right now, it's
+  a safe square"), next to a trash barrel the user set down for him (948,2324). The ingot chest and the tools chest are
+  out of reach from there: he steps back one tile (946,2324, his first square) only to restock.
 - **Iron ingots only**, plain (hue 0), from the ingot chest by the forge (top of its column; `clem_ingots.py` filled
   it, the `uo-ingots` skill): "Use only the iron ingots for now, not the colored. I don't want you using any shadow or
   valorite ingots, those are saved for crafting armor." 300 at a time in his pack.
@@ -28,9 +29,9 @@ things").
   runes and bags chest in their vault room), now in the chest directly under the ingot chest. One at a time into his
   pack; each counted until it wears out. The user: "you need to figure out how long they last and then we have to
   buy a lot more so you have enough" (the Tinkers runebook's 7 tinkers sell them; `shovels.py`'s trips).
-- **What he makes goes on three piles on the floor beside him** (the user: "a pile on the ground, 1 pile for clock
-  parks, lockpics and heating stands each"): clock parts right next to him to the east (947,2324), lockpicks one tile
-  further (948,2324), heating stands just south-east (947,2325). Stackables merge onto their pile.
+- **What he makes** (the user, 2026-12-04, after first saying three piles: "Throw clock parts and heating stands in
+  teh trash and put lockpicks on a pile on the ground"): clock parts and heating stands into the trash barrel next to
+  him; lockpicks onto one pile on the floor (948,2326), stacked (a single one shows no amount, so stacking is by kind).
 - Rules: `rules/rules-Icepick-tink.json` (the forge corner, the other forge chests offLimits, `skillLocks`).
 
 ## How this server does it (2026-12-04)
