@@ -1,0 +1,28 @@
+{
+  // Icepick's rules while he trains Tinkering at the castle forge (TINKERING.md, from 2026-12-04). tink.py copies
+  // this file into the client's Agent/rules-Icepick.json. He stands where the user put him, 946,2324 (the user,
+  // 2026-12-04: "stand on the square I have him on right now"), and never walks: the ingot chest (944,2326 top), the
+  // chest under it with the user's pouch of tinker's tools (944,2326 2nd) and his three piles on the floor east of
+  // him are all within two tiles.
+  "map": 0,
+  "handOver": true,
+  "areas": [
+    { "name": "castle forge corner", "box": [944, 2322, 949, 2327], "z": [0, 30] }
+  ],
+  "pauseForPeople": false,
+  // not his: the friend's chest and the user's personal chest by the forge, the players' repair backpacks, and the
+  // other forge chests (cloth & leather, cooking, the smelting chests, the tools chests)
+  "offLimits": ["0x4058DAD8", "0x4059020A", "0x409397CC", "0x4098F2E3", "0x4058CCBA", "0x40589C3C",
+                "0x40590715", "0x4058D51C", "0x4058E2D7", "0x4058EDBE", "0x4058A89F", "0x4058E8DE"],
+  // tinker's tools (both kinds), used from his pack
+  "useFromBackpack": ["0x1EB8", "0x1EB9", "0x1EBA", "0x1EBB", "0x1EBC"],
+  // what he makes goes on three piles on the floor, one per kind (the user, 2026-12-04): clock parts, lockpicks,
+  // heating stands (every facing the art has)
+  "dropOnGround": ["0x104F", "0x1050", "0x14FB", "0x14FC", "0x14FD", "0x14FE", "0x1849", "0x184A", "0x184B",
+                   "0x184C"],
+  // Hiding pointed down once Tinkering reaches 99.9 (the user, 2026-12-04; bridge 17)
+  "skillLocks": true,
+  "mounts": ["0x00042FCB"],
+  // full speed (the user, 2026-11-05)
+  "pacing": { "gap": [1100, 1100], "burst": 1000, "break": [1100, 1100], "aim": [0, 0] }
+}
