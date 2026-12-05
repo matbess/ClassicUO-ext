@@ -24,6 +24,7 @@ import burgers as B  # noqa: E402
 import castle  # noqa: E402
 import shovels  # noqa: E402
 import tools_room  # noqa: E402
+import restock  # noqa: E402
 import ingots as I  # noqa: E402
 
 LOG = I.LOG
@@ -56,6 +57,27 @@ def recall_regs():
     items = list(flat(shovels.call('GET', '/contents', serial=shovels.status()['backpack']['serial'], depth=3)['items']))
     return {name: sum(i.get('amount') or 1 for i in items if int(i['graphic'], 16) == g)
             for g, name in shovels.RECALL_REAGENTS.items()}
+
+
+CHEST_OUT = set()
+_restock_say = restock.say
+
+
+def _say_and_note(text):
+    """restock's own log line, and the reagents the entrance chest turned out to have none of while topping him up."""
+    if text.startswith('the chest has no '):
+        CHEST_OUT.add(text[len('the chest has no '):])
+    _restock_say(text)
+
+
+restock.say = _say_and_note
+
+
+def entrance_chest_out():
+    """The reagents the user's entrance chest (938 2nd) had none of at his last top-up there."""
+    out = sorted(CHEST_OUT)
+    CHEST_OUT.clear()
+    return out
 
 
 def clem_to_bank(kit):
@@ -145,6 +167,10 @@ def run(trips):
             st = shovels.status()
             if castle.inside((st['x'], st['y'])) or tools_room.in_room((st['x'], st['y'])):
                 shovels.castle_call(shovels.refill_reagents)
+                out = entrance_chest_out()
+                if out:  # the user, 2026-12-04: "you need to look for more bloodmoss if the chest is out"
+                    shovels.castle_call(shovels.topup_entrance_chest, 'no ' + ', '.join(out))
+                    shovels.castle_call(shovels.refill_reagents)
             regs = recall_regs()
             if min(regs.values()) < 2:
                 raise B.Stop(f'Clem has too few Recall reagents for the trip there and back: {regs}')
@@ -196,7 +222,13 @@ def run(trips):
             if B.cheb((st['x'], st['y']), B.CLEM_LANDS) <= B.BANK_NEAR:
                 shovels.castle_call(castle.recall, shovels.SKARA_RUNE, 'skara (the castle north yard)')
                 shovels.go_in_north()
-        shovels.cleanup({})  # the skara rune back in the user's chest, then the tools room
+        try:
+            shovels.cleanup({})  # the skara rune back in the user's chest, then the tools room
+        except castle.Stop as e:
+            if 'table is not on the ground' not in str(e):
+                raise
+            # the user took the lockdown table away for Burgers (2026-12-04): nothing to lock behind him
+            say("the user's table is gone (taken away for Burgers): Clem stays inside, nothing to lock down")
         b.hide()
         say(f'FINAL: {moved} ingots carried by Clem in {trip} trips; the ingot chest holds {chest}; the skara rune is '
             f"back in the user's chest; Clem in the tools room; Burgers hidden at the Ocllo bank, guard off")
