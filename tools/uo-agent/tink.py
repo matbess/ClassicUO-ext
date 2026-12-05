@@ -166,8 +166,37 @@ def ingots(state):
         say(f'iron ingots: {sum(amount(i) for i in pack_ingots())} in his pack; {left} left in the chest')
 
 
+# the backpacks Clem fills with the tinker's tools he buys (tinktools.py; the user, 2026-12-04: "put them in some
+# backpacks on the ground near you by the forge"), on the floor south-west of his work square
+FLOOR_BAGS = (946, 2326)
+
+
+def floor_bags():
+    found = call('GET', '/nearby', range=3, containers=1)
+    items = found.get('items', found) if isinstance(found, dict) else found
+    return [i for i in items if i.get('graphic') == '0x0E75' and not i.get('parent')
+            and (i.get('x'), i.get('y')) == FLOOR_BAGS]
+
+
 def spare_tools():
-    """The tinker's tools in the chest under the ingot chest, loose or in bags (the user's pouch)."""
+    """The tinker's tools in the chest under the ingot chest, loose or in bags (the user's pouch), then those in the
+    backpacks on the floor beside him."""
+    return chest_tools() + bag_tools()
+
+
+def bag_tools():
+    found = []
+    for b in floor_bags():
+        inner = C.contents(b['serial'])
+        if not inner:  # opened again each time: Clem fills them while he works
+            call('POST', '/open', serial=b['serial'])
+            time.sleep(1)
+            inner = C.contents(b['serial'])
+        found += [t for t in inner if t.get('graphic') in TOOL_GRAPHICS]
+    return found
+
+
+def chest_tools():
     found = []
     # opened once a run only: an /open while the chest is open already clears what the client knows of it until the
     # server sends it again, and the tools looked gone (2026-12-04 23:15)
@@ -197,7 +226,8 @@ def tool(state):
         spares = spare_tools()
         if spares:
             break
-        C.wait_for("tinker's tools: none in his pack and none in the chest under the ingot chest",
+        C.wait_for("tinker's tools: none in his pack, none in the chest under the ingot chest, none in the backpacks "
+                   "on the floor",
                    lambda: bool(spare_tools()))
     t = spares[0]
     try:
@@ -207,7 +237,7 @@ def tool(state):
     except uo.BridgeError as e:
         raise Stop(f"taking tinker's tools {t['serial']}: {e}")
     left = len(spares) - 1
-    say(f"took tinker's tools {t['serial']}; {left} left in the chest")
+    say(f"took tinker's tools {t['serial']}; {left} spare left (the chest and the floor backpacks)")
     if left < 5:
         say(f"tools low: {left} spare tinker's tools")
     state.setdefault('tools', {})[t['serial']] = 0
