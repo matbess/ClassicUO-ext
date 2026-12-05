@@ -483,6 +483,11 @@ def run(forced_item):
             text = C.craft_result(C.choose(sub, index))
             interrupted = 0
         except Interrupted as e:
+            if 'world save' in str(e):  # a save holds the server a few seconds: wait it out, not counted
+                # (2026-12-05 13:27: five retries in 12 s during one save stopped the loop)
+                say(f'craft interrupted by a world save; waiting 30 s')
+                time.sleep(30)
+                continue
             interrupted += 1
             if interrupted >= 5:
                 raise Stop(f'interrupted five times in a row ({e}): is someone playing Icepick?')
