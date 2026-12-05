@@ -260,12 +260,18 @@ def pile_items(kind):
             if i.get('x') == x and i.get('y') == y and kind_of(i) == kind]
 
 
+# clock parts and lockpicks stack; heating stands don't. A single item shows no amount, so it can't be told from
+# that (2026-12-04: the first four clock parts went down as four separate items, the user: "are the clock parts not
+# stackable?")
+STACKABLE = ('clock parts', 'lockpick')
+
+
 def to_pile(i, kind):
     x, y = PILES[kind]
     on = pile_items(kind)
-    stack = next((p for p in on if p.get('graphic') == i.get('graphic') and p.get('amount')), None)
+    stack = next((p for p in on if p.get('graphic') == i.get('graphic')), None) if kind in STACKABLE else None
     try:
-        if stack and i.get('amount'):
+        if stack:
             uo.call(info, 'POST', '/move', serial=i['serial'], to=stack['serial'])  # onto the pile: they merge
         else:
             uo.call(info, 'POST', '/move', serial=i['serial'], ground=1, x=x, y=y)
@@ -333,6 +339,11 @@ def run(forced_item):
         + (f'; making {forced_item} (--item)' if forced_item else ''))
     if med.get('lock') != 'down':
         say('Meditation is not pointed down: Tinkering stops gaining at the skill cap until it is')
+    for kind in STACKABLE:  # a pile left in pieces (before the fix above) merged into one
+        on = pile_items(kind)
+        for extra in on[1:]:
+            if extra.get('graphic') == on[0].get('graphic'):
+                to_pile(extra, kind)
     keep = {i['serial'] for i in pack()}
     say(supplies_line(state, t))
     since = 0
