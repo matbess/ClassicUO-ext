@@ -71,6 +71,12 @@ def main():
     start = None
     moved = {g: 0 for g in R.REAGENTS}
     walk = 0
+    # loose reagent piles in his pack (not in his reagent bag) are a load from a run that stopped: those first
+    carried = [(i['serial'], i['graphic'], i.get('amount', 1))
+               for i in uo.call(info, 'GET', '/contents', serial=pack, depth=1)['items'] if i['graphic'] in R.REAGENTS]
+    if carried:
+        say('carrying from the last run: ' + ', '.join(f'{R.REAGENTS[g]} {n}' for _, g, n in carried))
+        deliver(info, mover, carried, moved)
     while True:
         mover.walk_near(info, CRATE)
         crate = R.piles(CRATE)
@@ -96,24 +102,28 @@ def main():
             room -= n
         walk += 1
         say(f'walk {walk}: carrying ' + ', '.join(f'{R.REAGENTS[g]} {n}' for _, g, n in carried))
-        mover.walk_near(info, CHEST)
-        there = {}
-        for p in R.piles(CHEST):
-            if p['graphic'] not in there or p.get('amount', 1) > there[p['graphic']].get('amount', 1):
-                there[p['graphic']] = p
-        for serial, g, n in carried:
-            if g in there:
-                move(info, serial, to=there[g]['serial'])  # onto its pile (in the backpack inside the chest)
-            else:
-                move(info, serial, to=CHEST)
-                there[g] = {'serial': serial}
-                say(f'{R.REAGENTS[g]}: no pile in the chest yet, a new one')
-            if in_pack(info, serial):
-                raise SystemExit(f"STOPPED: the chest didn't take the {R.REAGENTS[g]} ({n}): still in Clem's pack")
-            moved[g] += n
+        deliver(info, mover, carried, moved)
     after = counts(R.piles(CHEST))
     say(f'FINAL: moved from the crate into the forge chest: {show(moved)}')
     say('the forge chest now: ' + ', '.join(f'{R.REAGENTS[g]} {after[g]}' for g in R.REAGENTS))
+
+
+def deliver(info, mover, carried, moved):
+    mover.walk_near(info, CHEST)
+    there = {}
+    for p in R.piles(CHEST):
+        if p['graphic'] not in there or p.get('amount', 1) > there[p['graphic']].get('amount', 1):
+            there[p['graphic']] = p
+    for serial, g, n in carried:
+        if g in there:
+            move(info, serial, to=there[g]['serial'])  # onto its pile (in the backpack inside the chest)
+        else:
+            move(info, serial, to=CHEST)
+            there[g] = {'serial': serial}
+            say(f'{R.REAGENTS[g]}: no pile in the chest yet, a new one')
+        if in_pack(info, serial):
+            raise SystemExit(f"STOPPED: the chest didn't take the {R.REAGENTS[g]} ({n}): still in Clem's pack")
+        moved[g] += n
 
 
 if __name__ == '__main__':
