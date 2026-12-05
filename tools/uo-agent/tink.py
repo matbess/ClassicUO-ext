@@ -43,7 +43,14 @@ STATE = os.path.join(WORK, 'state.json')
 PID = os.path.join(WORK, 'tink.pid')
 STOP_FILE = os.path.join(WORK, 'stop')
 
-STAND = (946, 2324)
+STAND = (946, 2324)         # the user's square: the ingot chest and the tools chest are within reach from here
+# heating stands don't stack: into the trash barrel by the forge, which is 3 tiles from STAND, so he makes them one
+# tile east, on the clock parts pile, and steps back to STAND only to restock (the user, 2026-12-04: "heating stands
+# need to go into the trash barrel then, you'll have to stand on a different tile probably ... the tile where the
+# clock parts are")
+BARREL_STAND = (947, 2324)
+BARREL = '0x404E160C'
+TRASHED = ('heating stand',)
 INGOT_CHEST = '0x4058C67C'
 TOOL_CHEST = '0x4058B001'
 TOOL_GRAPHICS = ('0x1EB8', '0x1EB9', '0x1EBA', '0x1EBB', '0x1EBC')
@@ -66,8 +73,9 @@ ITEMS = [
     (1000.0, 'heating stand'),
 ]
 # one pile on the floor each, east of him (the user, 2026-12-04: "a pile on the ground, 1 pile for clock parts,
-# lockpicks and heating stands each")
-PILES = {'clock parts': (947, 2324), 'lockpick': (948, 2324), 'heating stand': (947, 2325)}
+# lockpicks and heating stands each"; heating stands then went to the barrel instead, see TRASHED)
+PILES = {'clock parts': (947, 2324), 'lockpick': (948, 2324)}
+KINDS = list(PILES) + list(TRASHED)
 UNLOCK_GRACE = 2.0
 
 Stop, Interrupted = C.Stop, C.Interrupted
@@ -218,6 +226,35 @@ def supplies_line(state, t):
             f"out{uses}; {t['crafts']} crafts so far ({t['made']} made, {t['failed']} failed)")
 
 
+# ---- his two squares ----
+
+def stand_for(item):
+    return BARREL_STAND if item in TRASHED else STAND
+
+
+def go(spot):
+    st = C.status()
+    if (st['x'], st['y']) == spot:
+        return
+    call('POST', '/walk', x=spot[0], y=spot[1], distance=0)
+    st = C.status()
+    if (st['x'], st['y']) != spot:
+        raise Stop(f"couldn't step to {spot[0]},{spot[1]}: he's at {st['x']},{st['y']}")
+
+
+def restock(state, item):
+    """Tools and iron from the chests, which are within reach of STAND only: when he works one tile east (heating
+    stands), he steps back for them and returns."""
+    mine = [i for i in pack() if i.get('graphic') in TOOL_GRAPHICS]
+    if mine and sum(amount(i) for i in pack_ingots()) >= INGOTS_LOW:
+        return mine[0]['serial']
+    go(STAND)
+    tl = tool(state)
+    ingots(state)
+    go(stand_for(item))
+    return tl
+
+
 # ---- the tools' first question ----
 
 def top_menu(tool_serial):
@@ -248,7 +285,7 @@ C.top_menu = top_menu
 
 def kind_of(i):
     name = C.norm(i.get('type') or i.get('name'))
-    for k in PILES:
+    for k in KINDS:
         if C.same_item(k, name) or C.same_item(k.rstrip('s'), name):
             return k
     return None
@@ -325,8 +362,9 @@ def run(forced_item):
     st = C.status()
     if st.get('takenOver'):
         raise Stop(f"the user has Icepick ({st['takenOver']}); waiting for them to hand him back")
-    if (st['x'], st['y']) != STAND:
+    if (st['x'], st['y']) not in (STAND, BARREL_STAND):
         raise Stop(f"Icepick is at {st['x']},{st['y']}, not on his square {STAND[0]},{STAND[1]} where the user put him")
+    C.BARREL = BARREL
     C.cancel_open_menus()
     if C.status().get('targeting'):
         call('POST', '/target', cancel=1)
@@ -364,8 +402,8 @@ def run(forced_item):
             say(f'now making {item} ({SKILL} {value})')
             state['item'] = item
         try:
-            tl = tool(state)
-            ingots(state)
+            go(stand_for(item))
+            tl = restock(state, item)
             before = {i['serial'] for i in pack()}
             start = item_start(item)
             waiting = state.get('waiting_for') == item and state.get('waiting_at') == value
@@ -420,10 +458,14 @@ def run(forced_item):
                 continue
             kind = kind_of(i)
             if not kind:
-                raise Stop(f"something new in his pack that isn't one of the three piles: {i.get('type')} "
-                           f"{i['serial']} ({i.get('graphic')})")
-            to_pile(i, kind)
-            t['piled'] += 1
+                raise Stop(f"something new in his pack that isn't clock parts, a lockpick or a heating stand: "
+                           f"{i.get('type')} {i['serial']} ({i.get('graphic')})")
+            if kind in TRASHED:
+                C.trash(i['serial'], kind)
+                t['trashed'] = t.get('trashed', 0) + 1
+            else:
+                to_pile(i, kind)
+                t['piled'] += 1
         row = skill_row(SKILL)
         if row['value'] != value or row['base'] != base:
             say(f"{SKILL} {value} -> {row['value']} (base {base} -> {row['base']}) after {since_gain['crafts']} "
