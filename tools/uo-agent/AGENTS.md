@@ -63,6 +63,13 @@ the tools room): read `SHOVELS.md` first; the tool is `shovels.py`.
 of 50 shovels from the tools room and Burgers' four reagents traded to him at the Ocllo bank, 2 bags into his bank and
 the 3rd in his pack, the empty backpacks home): read `BURGERS.md` first; the tool is `burgers.py`.
 
+**Ingots for Tinkering** (Burgers and Clem, from 2026-12-04: every iron ingot in Burgers' Ocllo bank ingot bag to
+the castle's ingot chest by the forge, 944,2326 top, for Icepick's Tinkering; a locked-down chest has no weight limit):
+`clem_ingots.py` (Burgers stays at the bank and trades Clem what he can carry; Clem takes the skara rune with the first
+trade, recalls to the north yard and in by the north door, and puts the rune back in the user's chest at the end).
+`ingots.py` is Burgers doing it alone (too slow: no Meditation, he waits for mana between trips). Logs in
+`~/claude/uo-agent-work/ingots/`.
+
 **Magery** (Icepick, Bananas and Machete, from 2026-11-28: Icepick casts at Bananas at the castle for Magery, Bananas
 raises Resisting Spells and does Eval Int and Snooping on Machete, and Machete bandages Bananas): read `MAGERY.md`
 first; the loop is `magery.py`, one thread per character. Bridge 16 (build cuo-agent35) adds `"aimAt"` (spells,
