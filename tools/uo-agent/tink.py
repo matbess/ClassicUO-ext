@@ -218,6 +218,32 @@ def supplies_line(state, t):
             f"out{uses}; {t['crafts']} crafts so far ({t['made']} made, {t['failed']} failed)")
 
 
+# ---- the tools' first question ----
+
+def top_menu(tool_serial):
+    """Tinker's tools ask "What materials would you like to work with?" with a target cursor first (2026-12-04): the
+    iron ingots in his pack are targeted, then the category menu comes. Replaces carp.top_menu for find_item."""
+    for _ in range(3):
+        answer = call('POST', '/use', serial=tool_serial)
+        d = C.last_menu(answer)
+        if not d:
+            for _ in range(30):
+                if answer.get('targeting') or C.status().get('targeting'):
+                    break
+                time.sleep(1)
+            mine = pack_ingots()
+            if not mine:
+                raise Stop('no iron ingots in his pack to answer "What materials would you like to work with?"')
+            d = C.wait_menu(call('POST', '/target', serial=mine[0]['serial']))
+        if d:
+            return d
+        say(f"no menu after the tools and the ingots ({[m['text'] for m in answer.get('messages', [])]}); again")
+    raise Stop("the tinker's tools didn't show their menu three times")
+
+
+C.top_menu = top_menu
+
+
 # ---- what he made: onto its pile ----
 
 def kind_of(i):
@@ -296,6 +322,8 @@ def run(forced_item):
     if (st['x'], st['y']) != STAND:
         raise Stop(f"Icepick is at {st['x']},{st['y']}, not on his square {STAND[0]},{STAND[1]} where the user put him")
     C.cancel_open_menus()
+    if C.status().get('targeting'):
+        call('POST', '/target', cancel=1)
     call('POST', '/open', serial=C.pack_serial())
     row = skill_row(SKILL)
     value, base = row['value'], row['base']
