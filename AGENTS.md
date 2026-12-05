@@ -76,5 +76,5 @@ about the bridge and sorting lives in **`tools/uo-agent/AGENTS.md`**; mining is 
 ## Building and installing
 
 See **`tools/build/README.md`**: `build.sh NAME`, `smoke.sh NAME`, `install.sh NAME BACKUP_NAME`. The installed build
-is the latest `cuo-agentN` in `~/claude/builds` (cuo-agent35, bridge 16, installed 2026-11-28); backups of every earlier install are in
+is the latest `cuo-agentN` in `~/claude/builds` (cuo-agent36, bridge 17, installed 2026-12-04); backups of every earlier install are in
 `~/Games/backups/classicuo-1.1.0.347-*`.
