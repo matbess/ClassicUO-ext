@@ -249,8 +249,8 @@ def run(trips):
                 shovels.go_in_north()
         try:
             shovels.cleanup({})  # the skara rune back in the user's chest, then the tools room
-        except castle.Stop as e:
-            if 'table is not on the ground' not in str(e):
+        except (castle.Stop, shovels.Stop) as e:
+            if not no_table(e):
                 raise
             # the user took the lockdown table away for Burgers (2026-12-04): nothing to lock behind him
             say("the user's table is gone (taken away for Burgers): Clem stays inside, nothing to lock down")
