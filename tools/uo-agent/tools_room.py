@@ -375,9 +375,12 @@ def put(kinds=None, extra=(), leave=True):
     for kind in kinds:
         if found[kind]:
             filled |= fill(kind, found[kind], pack, cache)
-    # the rest of the room counted again too (the user takes tools out): the page's totals are today's
-    here = nearby_bags()
-    for gone in set(cache) - {b['serial'] for b in here}:
+    # the rest of these kinds' stacks counted again too (the user takes tools out); only the kinds put away now (the
+    # user, 2026-12-04: "only when you're doing something related to the count ... If you're putting away axes, it
+    # doesn't make sense to care about shovels")
+    spots = {s for k in kinds for s in KINDS[k]['stacks']}
+    here = [b for b in nearby_bags() if (b['x'], b['y']) in spots]
+    for gone in {s for s, e in cache.items() if (e.get('x'), e.get('y')) in spots} - {b['serial'] for b in here}:
         del cache[gone]
     for b in here:
         if b['serial'] not in filled and not (TRUST_CACHE and b['serial'] in cache):
