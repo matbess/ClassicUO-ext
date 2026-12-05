@@ -48,7 +48,11 @@ def clem_room():
 def recall_regs():
     """Recall's reagents anywhere in his pack (loose ones count: 2026-12-04 the user's bought reagents were loose and
     shovels.recall_reagents, which reads only his reagent bag, said 0)."""
-    items = shovels.call('GET', '/contents', serial=shovels.status()['backpack']['serial'], depth=3)['items']
+    def flat(items):  # deeper levels come nested under each container's 'items'
+        for i in items:
+            yield i
+            yield from flat(i.get('items') or [])
+    items = list(flat(shovels.call('GET', '/contents', serial=shovels.status()['backpack']['serial'], depth=3)['items']))
     return {name: sum(i.get('amount') or 1 for i in items if int(i['graphic'], 16) == g)
             for g, name in shovels.RECALL_REAGENTS.items()}
 
