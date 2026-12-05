@@ -107,6 +107,14 @@ def run(trips):
             if os.path.exists(STOP_FILE):
                 say('asked to stop: no more trips')
                 break
+            # reagents before every trip out (the user, 2026-12-04: "You're supposed to check for reagents way
+            # before you end up running out"): any below 25 topped up at the castle chest while he's inside
+            st = shovels.status()
+            if castle.inside((st['x'], st['y'])) or tools_room.in_room((st['x'], st['y'])):
+                shovels.castle_call(shovels.refill_reagents)
+            regs = shovels.recall_reagents()
+            if min(regs.values()) < 2:
+                raise B.Stop(f'Clem has too few Recall reagents for the trip there and back: {regs}')
             clem_to_bank(kit)
             room = clem_room()
             b.bank()
