@@ -482,9 +482,17 @@ def run(forced_item):
                 say(f'{item} is on the menus now ({SKILL} {value})')
             text = C.craft_result(C.choose(sub, index))
             interrupted = 0
+            state['save_waits'] = 0
         except Interrupted as e:
             if 'world save' in str(e):  # a save holds the server a few seconds: wait it out, not counted
                 # (2026-12-05 13:27: five retries in 12 s during one save stopped the loop)
+                saves = state.get('save_waits', 0) + 1
+                state['save_waits'] = saves
+                if saves > 6:  # 3 minutes of silence is no save: his connection hung (2026-12-05 13:26, the user
+                    # reconnected the clients)
+                    state['save_waits'] = 0
+                    raise Stop("the server hasn't answered Icepick for 3 minutes: his connection seems hung "
+                               "(reconnect the client)")
                 say(f'craft interrupted by a world save; waiting 30 s')
                 time.sleep(30)
                 continue
