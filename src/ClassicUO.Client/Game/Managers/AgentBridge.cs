@@ -39,7 +39,7 @@ namespace ClassicUO.Game.Managers
     {
         private const int FIRST_PORT = 7780;
         private const int LAST_PORT = 7789;
-        private const int VERSION = 16; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35)
+        private const int VERSION = 17; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35); 17: /skilllock?id=&lock=up|down|locked sets one of the character's own skill locks when the rules have "skillLocks" (Icepick's Hiding pointed down for the end of Tinkering; the user, 2026-12-04)
         private const int GUARD_INTERVAL = 250;  // milliseconds between the guard's checks
         private const int GUARDS_GAP = 2000;     // milliseconds: no yelling for the guards more often than this
         private const int ALARM_FILE_INTERVAL = 1000;
@@ -850,6 +850,12 @@ namespace ClassicUO.Game.Managers
                     CheckNotHalted();
 
                     return SetStatLock(query.TryGetValue("stat", out string stat) ? stat : "", query.TryGetValue("lock", out string lockName) ? lockName : "");
+
+                case "/skilllock":
+                    RequireMethod(method, "POST");
+                    CheckNotHalted();
+
+                    return SetSkillLock(GetRequiredInt(query, "id"), query.TryGetValue("lock", out string skillLockName) ? skillLockName : "");
 
                 case "/dismount":
                     RequireMethod(method, "POST");
@@ -3571,6 +3577,66 @@ namespace ClassicUO.Game.Managers
             );
         }
 
+        // sets one of the character's own skill locks (up, down or locked) and waits for the server to send the new
+        // state back (Icepick's Hiding pointed down for the last of Tinkering's gains; the user, 2026-12-04)
+        private byte[] SetSkillLock(int id, string lockName)
+        {
+            Rules rules = RequireRules();
+
+            if (!rules.SkillLocks)
+            {
+                throw new BridgeException(403, "the rules don't let this character set its skill locks");
+            }
+
+            ClassicUO.Game.Data.Lock state = lockName switch
+            {
+                "up" => ClassicUO.Game.Data.Lock.Up,
+                "down" => ClassicUO.Game.Data.Lock.Down,
+                "locked" => ClassicUO.Game.Data.Lock.Locked,
+                _ => throw new BridgeException(400, "lock= is up, down or locked")
+            };
+
+            int count = OnGame(() => _world.Player?.Skills?.Length ?? 0);
+
+            if (id < 0 || id >= count)
+            {
+                throw new BridgeException(400, $"id= is a skill number from 0 to {count - 1}");
+            }
+
+            Func<ClassicUO.Game.Data.Lock> current = () => _world.Player.Skills[id].Lock;
+            WaitForActionSlot();
+
+            OnGame
+            (
+                () =>
+                {
+                    LogAction($"skill lock {_world.Player.Skills[id].Name} {lockName}", 0);
+                    GameActions.ChangeSkillLockStatus((ushort)id, (byte)state);
+
+                    return 0;
+                }
+            );
+
+            // the server answers with the skill's new state (the skills packet), which sets the client's lock
+            bool set = WaitFor(() => current() == state, MOVE_TIMEOUT);
+
+            return OnGame
+            (
+                () => Json
+                (
+                    w =>
+                    {
+                        w.WriteStartObject();
+                        w.WriteNumber("id", id);
+                        w.WriteString("skill", _world.Player.Skills[id].Name);
+                        w.WriteString("lock", LockName(current()));
+                        w.WriteBoolean("set", set);
+                        w.WriteEndObject();
+                    }
+                )
+            );
+        }
+
         private byte[] UseSkill(int skill, uint target = 0, bool keepCursor = false)
         {
             Rules rules = RequireRules();
@@ -4984,6 +5050,7 @@ namespace ClassicUO.Game.Managers
             public readonly HashSet<ushort> Goods = new HashSet<ushort>(); // the only kinds it may buy or sell (blank and drawn maps)
             public int Spend; // the most gold one purchase may cost
             public bool StatLocks; // may set its own stat locks (/statlock: Bananas' Dex locked at 35, the user, 2026-11-28)
+            public bool SkillLocks; // may set its own skill locks (/skilllock: Icepick's Hiding down for Tinkering, the user, 2026-12-04)
             public bool Fight; // may aim skills and spells at creatures anybody may attack, and at itself, and walk without waiting
             public bool HandOver; // a command the user gives themselves (a step, a spell, a skill, a click, a target) stops all actions until /resume
             public bool PauseForPeople = true;
@@ -5115,6 +5182,11 @@ namespace ClassicUO.Game.Managers
                 if (root.TryGetProperty("statLocks", out JsonElement statLocks))
                 {
                     rules.StatLocks = statLocks.GetBoolean();
+                }
+
+                if (root.TryGetProperty("skillLocks", out JsonElement skillLocks))
+                {
+                    rules.SkillLocks = skillLocks.GetBoolean();
                 }
 
                 if (root.TryGetProperty("handOver", out JsonElement handOver))
@@ -5319,6 +5391,7 @@ namespace ClassicUO.Game.Managers
                 WriteList(w, "keys", Keys, s => Hex(s));
                 w.WriteBoolean("fight", Fight);
                 w.WriteBoolean("statLocks", StatLocks);
+                w.WriteBoolean("skillLocks", SkillLocks);
                 w.WriteBoolean("handOver", HandOver);
 
                 if (Guard != null)
