@@ -168,7 +168,7 @@ def ingots(state):
 
 # the backpacks Clem fills with the tinker's tools he buys (tinktools.py; the user, 2026-12-04: "put them in some
 # backpacks on the ground near you by the forge"), on the floor south-west of his work square
-FLOOR_BAGS = (946, 2326)
+FLOOR_BAGS = (946, 2325)
 
 
 def floor_bags():

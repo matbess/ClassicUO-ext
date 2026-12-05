@@ -27,7 +27,7 @@ import shovels as S  # noqa: E402
 import tools_room  # noqa: E402
 
 TOOLS = {0x1EB8, 0x1EBC}
-SPOT = (946, 2326)              # the floor south-west of Icepick (he works at 947,2325, restocks at 946,2324)
+SPOT = (946, 2325)              # where the user put the first backpack (2026-12-04): beside Icepick, by Clem's spot
 FORGE_STAND = (945, 2325)       # Clem's spot by the ingot chest (clem_ingots): SPOT is one tile from it
 BAG_MAX = 50
 SPARE_PLACES = 4                # places kept free in his pack, for the empty backpacks
