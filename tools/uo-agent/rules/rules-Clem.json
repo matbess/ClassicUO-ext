@@ -84,8 +84,9 @@
   // citrine 0x0F15, sapphire 0x0F19, diamond 0x0F26, star sapphire 0x0F21, ruby 0x0F13, emerald 0x0F10, amethyst
   // 0x0F16, tourmaline 0x0F2D, amber 0x0F25
   // and the tinkers in the Tinkers runebook, shovels only (0x0F39, 0x0F3A; shovels.py, the user, 2026-11-24)
+  // and tinker's tools (0x1EB8, 0x1EBC; tinktools.py, the user, 2026-12-04: "have Clem buy tinker's tools from the tinkers")
   "vendors": ["mapmaker", "jeweler", "tinker"],
-  "goods": ["0x0F39", "0x0F3A", "0x14EB", "0x0F15", "0x0F19", "0x0F26", "0x0F21", "0x0F13", "0x0F10", "0x0F16", "0x0F2D", "0x0F25"],
+  "goods": ["0x0F39", "0x0F3A", "0x1EB8", "0x1EBC", "0x14EB", "0x0F15", "0x0F19", "0x0F26", "0x0F21", "0x0F13", "0x0F10", "0x0F16", "0x0F2D", "0x0F25"],
   "spend": 3000,
   // fights (bridge 7, COMBAT.md): skills and spells at creatures anybody may attack (never a person or a pet) and
   // at himself, and walks that don't wait
