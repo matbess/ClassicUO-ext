@@ -80,6 +80,31 @@ def entrance_chest_out():
     return out
 
 
+def no_table(e):
+    # the user took the lockdown table away for Burgers (2026-12-04): the top-up's finish.py can't lock it down
+    return 'table may still be aside' in str(e) or 'table is not on the ground' in str(e)
+
+
+def refill():
+    """Clem's reagents topped up (any below 25), the entrance chest itself from the other chests if it runs short."""
+    try:
+        shovels.castle_call(shovels.refill_reagents)
+    except (shovels.Stop, castle.Stop) as e:
+        if not no_table(e):
+            raise
+        say("the entrance chest top-up is done; only its last step, locking the user's table, had nothing to lock")
+        shovels.castle_call(shovels.refill_reagents)
+
+
+def topup(why):
+    try:
+        shovels.castle_call(shovels.topup_entrance_chest, why)
+    except (shovels.Stop, castle.Stop) as e:
+        if not no_table(e):
+            raise
+        say("the entrance chest top-up is done; only its last step, locking the user's table, had nothing to lock")
+
+
 def clem_to_bank(kit):
     st = shovels.status()
     if B.cheb((st['x'], st['y']), B.CLEM_LANDS) <= B.BANK_NEAR:
@@ -166,11 +191,11 @@ def run(trips):
             # before you end up running out"): any below 25 topped up at the castle chest while he's inside
             st = shovels.status()
             if castle.inside((st['x'], st['y'])) or tools_room.in_room((st['x'], st['y'])):
-                shovels.castle_call(shovels.refill_reagents)
+                refill()
                 out = entrance_chest_out()
                 if out:  # the user, 2026-12-04: "you need to look for more bloodmoss if the chest is out"
-                    shovels.castle_call(shovels.topup_entrance_chest, 'no ' + ', '.join(out))
-                    shovels.castle_call(shovels.refill_reagents)
+                    topup('no ' + ', '.join(out))
+                    refill()
             regs = recall_regs()
             if min(regs.values()) < 2:
                 raise B.Stop(f'Clem has too few Recall reagents for the trip there and back: {regs}')
