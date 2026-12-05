@@ -226,6 +226,27 @@ def supplies_line(state, t):
             f"out{uses}; {t['crafts']} crafts so far ({t['made']} made, {t['failed']} failed)")
 
 
+def trash(serial, what):
+    """Into the barrel next to him. It takes a drop without a word, which stops the bridge as if the server went quiet
+    (2026-12-04 23:26): when the item is in the barrel, that's what happened, so resume."""
+    try:
+        uo.call(info, 'POST', '/move', serial=serial, to=BARREL)
+    except uo.TakenOver as e:
+        raise Stop(f'the user took Icepick over ({e.message}); waiting for them to hand him back')
+    except uo.BridgeError as e:
+        if e.code == 423 and 'went quiet' in e.message:
+            try:
+                where = uo.call(info, 'GET', '/item', serial=serial).get('insideOf') or [{}]
+            except uo.BridgeError:
+                where = [{'serial': BARREL}]  # gone already: the barrel emptied
+            if where[0].get('serial') == BARREL:
+                uo.call(info, 'POST', '/resume')
+                return
+        if uo.resume_after_barrel_emptied(info, e):
+            return
+        raise Stop(f'throwing {what} {serial} away: {e}')
+
+
 # ---- his two squares ----
 
 def stand_for(item):
@@ -380,7 +401,7 @@ def run(forced_item):
     # the clock parts made before they went to the trash (a pile of 5 the user moved to 946,2325) go in the barrel
     for i in call('GET', '/nearby', range=2).get('items', []):
         if kind_of(i) in TRASHED and i.get('x') is not None and not i.get('container'):
-            C.trash(i['serial'], kind_of(i))
+            trash(i['serial'], kind_of(i))
             say(f"threw the {kind_of(i)} on the floor ({amount(i)}) in the trash barrel")
     for kind in STACKABLE:  # a pile left in pieces (before the fix above) merged into one
         on = pile_items(kind)
@@ -466,7 +487,7 @@ def run(forced_item):
                 raise Stop(f"something new in his pack that isn't clock parts, a lockpick or a heating stand: "
                            f"{i.get('type')} {i['serial']} ({i.get('graphic')})")
             if kind in TRASHED:
-                C.trash(i['serial'], kind)
+                trash(i['serial'], kind)
                 t['trashed'] = t.get('trashed', 0) + 1
             else:
                 to_pile(i, kind)
