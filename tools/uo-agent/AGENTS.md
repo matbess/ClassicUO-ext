@@ -68,7 +68,8 @@ the castle's ingot chest by the forge, 944,2326 top, for Icepick's Tinkering; a 
 `clem_ingots.py` (Burgers stays at the bank and trades Clem what he can carry; Clem takes the skara rune with the first
 trade, recalls to the north yard and in by the north door, and puts the rune back in the user's chest at the end).
 `ingots.py` is Burgers doing it alone (too slow: no Meditation, he waits for mana between trips). Logs in
-`~/claude/uo-agent-work/ingots/`.
+`~/claude/uo-agent-work/ingots/`; the procedure and everything learned: the skill `skills/uo-ingots/SKILL.md` (linked from
+`~/.claude/skills/uo-ingots/SKILL.md`).
 
 **Magery** (Icepick, Bananas and Machete, from 2026-11-28: Icepick casts at Bananas at the castle for Magery, Bananas
 raises Resisting Spells and does Eval Int and Snooping on Machete, and Machete bandages Bananas): read `MAGERY.md`

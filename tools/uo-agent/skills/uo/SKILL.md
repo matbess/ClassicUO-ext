@@ -40,6 +40,7 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
    | Shovels and reagents for Burgers (the mining session asks) | Clem + Burgers | `skills/uo-burgers/SKILL.md`, `BURGERS.md` | `burgers.py`, `burgers_test.py` |
    | Magery: Icepick casts at Bananas, Bananas Eval Int/Snooping on Machete, Machete heals | Icepick, Bananas, Machete | `MAGERY.md` | `magery.py` |
    | Running the castle: sorting intake loot, the tools room, spare backpacks, the entrance reagent chest | Clem | `skills/uo-castle/SKILL.md`, `CASTLE.md` | `tools_room.py`, `reagents_topup.py`, look/idall/plan/sortbatch/finish |
+   | Ingots from Burgers' Ocllo bank to the castle's ingot chest by the forge (Tinkering) | Clem + Burgers | `skills/uo-ingots/SKILL.md` | `clem_ingots.py` |
 
    Each doc ends with how to run it, what the user's words mean, and what to tell them. `HISTORY.md` is old notes.
 3. **Check what else is going on.** Several Claude sessions work on the same characters.
