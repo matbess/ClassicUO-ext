@@ -30,6 +30,7 @@ LOG = I.LOG
 STOP_FILE = I.STOP_FILE
 CHEST, CHEST_STAND = I.CHEST, I.CHEST_STAND
 MARGIN = 10
+I.ALL_COLOURS = True  # the user, 2026-12-04: "bring all the ingots, not just iron"
 
 
 def say(text):
@@ -124,6 +125,17 @@ def run(trips):
             before, chest = clem_drop_in_chest()
             moved += chest - before
             rune_given = True
+        st = shovels.status()
+        if not rune_given and not shovels.find_kit({})['rune']:
+            # a new run with the rune already back in the user's chest: Clem takes it from there
+            if not castle.inside((st['x'], st['y'])) and not tools_room.in_room((st['x'], st['y'])):
+                raise B.Stop("the skara rune isn't with Clem and he's not in the castle to fetch it")
+            shovels.castle_call(shovels.to_user_chest)
+            shovels.call('POST', '/move', serial=shovels.SKARA_RUNE, to=shovels.status()['backpack']['serial'])
+            if not shovels.find_kit({})['rune']:
+                raise B.Stop("the skara rune didn't come out of the user's chest")
+            say("Clem took the skara rune from the user's chest")
+            rune_given = True
         while trips is None or trip < trips:
             if os.path.exists(STOP_FILE):
                 say('asked to stop: no more trips')
@@ -140,7 +152,7 @@ def run(trips):
             b.open(I.INGOT_BAG)
             in_bank = I.total(I.ingots_in(b.contents(I.INGOT_BAG, depth=1)))
             if not in_bank:
-                say('the bank is out of iron ingots')
+                say('the bank is out of ingots')
                 break
             clem_to_bank(kit)
             room = clem_room()
@@ -177,7 +189,7 @@ def run(trips):
             say(f'trip {trip}: {chest - before} ingots into the ingot chest (it holds {chest}); {in_bank - got} left '
                 f'in the bank')
             if in_bank - got <= 0:
-                say('the bank is out of iron ingots')
+                say('the bank is out of ingots')
                 break
         st = shovels.status()
         if not castle.inside((st['x'], st['y'])) and not tools_room.in_room((st['x'], st['y'])):

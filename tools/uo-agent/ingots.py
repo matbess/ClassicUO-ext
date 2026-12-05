@@ -123,8 +123,12 @@ def walk_items(items):
         yield from walk_items(i.get('items') or [])
 
 
+ALL_COLOURS = False  # True: coloured ingots too (clem_ingots.py, the user 2026-12-04: "bring all the ingots, not just iron")
+
+
 def ingots_in(items):
-    return [i for i in walk_items(items) if int(i['graphic'], 16) == INGOT and not int(str(i.get('hue') or 0), 0)]
+    return [i for i in walk_items(items) if int(i['graphic'], 16) == INGOT
+            and (ALL_COLOURS or not int(str(i.get('hue') or 0), 0))]
 
 
 def total(piles):
