@@ -103,6 +103,15 @@ def run(trips):
     trip, moved, chest, rune_given = 0, 0, None, False
     try:
         b.call('POST', '/guard', on=0)
+        held = I.total(clem_pack_ingots())
+        if held:  # a run stopped with ingots in his pack (2026-12-04: out of reagents at the bank): those first
+            regs = shovels.recall_reagents()
+            if min(regs.values()) < 1:
+                raise B.Stop(f'Clem holds {held} ingots but has no Recall reagents: {regs}')
+            say(f'Clem holds {held} ingots from the last run: straight to the chest')
+            before, chest = clem_drop_in_chest()
+            moved += chest - before
+            rune_given = True
         while trips is None or trip < trips:
             if os.path.exists(STOP_FILE):
                 say('asked to stop: no more trips')
@@ -115,6 +124,12 @@ def run(trips):
             regs = shovels.recall_reagents()
             if min(regs.values()) < 2:
                 raise B.Stop(f'Clem has too few Recall reagents for the trip there and back: {regs}')
+            b.bank()
+            b.open(I.INGOT_BAG)
+            in_bank = I.total(I.ingots_in(b.contents(I.INGOT_BAG, depth=1)))
+            if not in_bank:
+                say('the bank is out of iron ingots')
+                break
             clem_to_bank(kit)
             room = clem_room()
             b.bank()
