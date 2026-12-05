@@ -38,8 +38,9 @@ TABLE_HOME, TABLE_ASIDE = (943, 2323), (942, 2324)
 TABLE_FRONT, TABLE_BEHIND = (941, 2323), (944, 2323)  # where he works it from (castle.TABLE_STAND, _BEHIND)
 PARK = (933, 2336)              # the middle of the great hall (the user, 2026-11-20)
 DEPOT = (939, 2349)             # at the dump chests: reaches them, the 938-941 columns (gold, gems, spare backpacks)
-BARREL = '0x404E160C'           # the trash barrel, 949,2322 (castle_site.BARREL)
-BARREL_AT = (949, 2322)
+BARREL = '0x409003B4'           # the trash barrel by Icepick's forge square (the user, 2026-12-05: "yes, use that barrel
+#                                  for trash"; the one at 949,2322 is gone)
+BARREL_AT = (948, 2324)
 
 
 def cheb(a, b):

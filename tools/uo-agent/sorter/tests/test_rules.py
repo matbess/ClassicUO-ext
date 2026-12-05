@@ -92,6 +92,11 @@ class TestTheKeepRules(unittest.TestCase):
         self.assertEqual(d[1], ('defense', 'plate', 'gloves'))
         self.assertEqual(d[4], 'smelt')
 
+    def test_spellbooks_go_in_their_bag_in_the_scrolls_chest(self):
+        # the user, 2026-12-05: "yes, add the spellbooks bag"
+        self.assertEqual(R.destination({'graphic': '0x0EFA', 'type': 'spellbook', 'weight': 3}, 'a spellbook'),
+                         ('bag', 'spellbooks', 'scrolls, circles 1-4'))
+
     def test_the_stackables(self):
         cases = [
             (item('Energy Bolt Scroll', '0x1F56'), ('bag', 'circle 6 scrolls', 'scrolls, circles 5-8')),

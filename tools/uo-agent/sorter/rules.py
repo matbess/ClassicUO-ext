@@ -20,6 +20,7 @@ import plan
 from sorter import items as I
 
 LUMBER_AXES = plan.LUMBER_AXES
+SPELLBOOK = '0x0EFA'
 
 
 def gear(item, name):
@@ -103,4 +104,7 @@ def destination(item, name=''):
         return ('potion', f'{p} potions') if p else ('trash',)  # Night Sight: the barrel
     if k == 'container':
         return ('backpacks',)
+    if gr == SPELLBOOK or plan.base(item.get('type', '')) == 'spellbook':
+        # the user, 2026-12-05: "yes, add the spellbooks bag" (in the scrolls chest, circles 1-4)
+        return ('bag', 'spellbooks', 'scrolls, circles 1-4')
     return gear(item, name)

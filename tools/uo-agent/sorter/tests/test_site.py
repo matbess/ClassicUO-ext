@@ -45,7 +45,7 @@ class TestMap(unittest.TestCase):
 
     def test_the_forge_corner(self):
         self.assertIn((948, 2323, 'g'), SITE.blocking)  # the anvil
-        self.assertIn((949, 2322, 'g'), SITE.blocking)  # the barrel
+        self.assertIn((948, 2324, 'g'), SITE.blocking)  # the barrel (moved by Icepick, 2026-12-05)
         self.assertTrue(SITE.free((949, 2323, 'g')))  # the pocket beside the barrel (where he got stuck)
 
 
