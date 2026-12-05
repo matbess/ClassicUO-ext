@@ -34,6 +34,22 @@ things").
   him; lockpicks onto one pile on the floor (948,2326), stacked (a single one shows no amount, so stacking is by kind).
 - Rules: `rules/rules-Icepick-tink.json` (the forge corner, the other forge chests offLimits, `skillLocks`).
 
+## Buying tinker's tools (Clem, `tinktools.py`)
+
+The user, 2026-12-04: "have Clem buy tinker's tools from the tinkers" ... "put them in some backpacks on the ground
+near you by the forge". A tool lasts about 64-72 crafts. `tinktools.py` is `shovels.py` with the goods changed
+(tinker's tools, 8 gold, 20 per tinker, its own clocks and state in `~/claude/uo-agent-work/tinktools/`): the tools go
+into backpacks on the floor beside Icepick (946,2325, where the user put the first one), 50 a bag, empty backpacks
+from the spare backpacks chest set out ahead of each load. Clem keeps 4 places free in his pack (the user: "he's at
+125 already and can't carry any more. you're supposed to watch that"). It stops at TARGET (300) in the bags.
+Icepick takes his next tool from the chest under the ingot chest, then from those backpacks, on his own; with none
+anywhere he waits for Clem's next load (the user: "You need to be able to figure it out and keep running while i'm
+away").
+
+```
+python3 -I tinktools.py run      # run_in_background; stop | pause | resume | status
+```
+
 ## How this server does it (2026-12-04)
 
 - Double-click the tinker's tools: "What materials would you like to work with?" with a target cursor: target the
