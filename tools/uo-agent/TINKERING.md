@@ -84,3 +84,8 @@ on a takeover, on anything it doesn't recognise in his pack, or at base 100.
 ## Progress
 
 - 2026-12-04 23:17: started on clock parts at 31.3 (base 25.0).
+- 2026-12-05 01:54: 45, lockpicks (under Tools, 1 ingot). 18:59: 90, heating stands (under Miscellaneous, 4 ingots).
+- **2026-12-06 05:40: GM (100.0)**, after about 10,950 crafts in 30.5 hours (including a reboot rollback each night and
+  one hung connection the user reconnected). About 16,500 plain iron ingots used (53,381 at the start, 36,889 left in
+  the chest); 183 tinker's tools worn out, about 60 crafts each; 143 spares left by the forge. Rough pace: 31-45 about
+  10 min a point, 45-90 4 to 1 points an hour, 90-100 about an hour a point.
