@@ -119,6 +119,8 @@ namespace ClassicUO.Game.Managers
         private bool _paralyzed, _magicReflection, _reactiveArmor;
         private uint _paralyzeStart, _reactiveArmorStart, _lastHealMessage;
         private int _reactiveArmorDuration; // ms, 0 when the caster's skill is unknown
+        private uint _invisibleStart;
+        private int _invisibleDuration; // ms
 
         private bool _equipmentKnown;
         private uint _equipmentHash, _lastEquipmentCheck, _lastEquipmentChange;
@@ -444,7 +446,18 @@ namespace ClassicUO.Game.Managers
             if (hidden && !_hidden)
             {
                 // the Hiding skill sets the same flag, the spell comes with its words and sound
-                Set(ref _invisible, HasSound(SOUND_INVISIBILITY, now) || FindWords(WORDS_INVISIBILITY, now, out _));
+                bool words = FindWords(WORDS_INVISIBILITY, now, out uint caster);
+
+                if (HasSound(SOUND_INVISIBILITY, now) || words)
+                {
+                    _invisibleStart = now;
+                    _invisibleDuration = InvisibilityDuration(words && caster == _playerSerial);
+                    Set(ref _invisible, true);
+                }
+                else
+                {
+                    Set(ref _invisible, false);
+                }
             }
             else if (!hidden)
             {
@@ -613,7 +626,7 @@ namespace ClassicUO.Game.Managers
 
             if (_invisible)
             {
-                wanted[BuffIconType.Invisibility] = new Shown { Text = "Invisible" };
+                wanted[BuffIconType.Invisibility] = new Shown { End = _invisibleStart + (uint)_invisibleDuration, Text = "Invisible" };
             }
 
             if (_nightSight)
@@ -755,22 +768,32 @@ namespace ClassicUO.Game.Managers
             UIManager.GetGump<BuffGump>()?.RequestUpdateContents();
         }
 
-        private int ReactiveArmorDuration()
+        private float Magery()
         {
-            // fits UOSA: 67 s at 100 Magery, 41 s at 57
-            float magery = 0;
-
             foreach (Skill skill in _world.Player.Skills)
             {
                 if (skill != null && skill.Name == "Magery")
                 {
-                    magery = skill.Value;
-
-                    break;
+                    return skill.Value;
                 }
             }
 
-            return (int)((7 + 0.6f * magery) * 1000);
+            return 0;
+        }
+
+        private int ReactiveArmorDuration()
+        {
+            // fits UOSA: 67 s at 100 Magery, 41 s at 57
+            return (int)((7 + 0.6f * Magery()) * 1000);
+        }
+
+        private int InvisibilityDuration(bool ownSpell)
+        {
+            // RunUO's 1.2 s per point of the caster's Magery and 1 s more; UOSA: 121 s at 100 Magery.
+            // Someone else's spell, or skills not known yet, count as a GM caster's.
+            float magery = ownSpell ? Magery() : 0;
+
+            return (int)((1.2f * (magery > 0 ? magery : 100) + 1) * 1000);
         }
 
         private bool HasSound(ushort sound, uint time)
