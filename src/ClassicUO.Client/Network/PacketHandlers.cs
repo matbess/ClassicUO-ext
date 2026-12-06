@@ -3485,6 +3485,12 @@ namespace ClassicUO.Network
                 return;
             }
 
+            // flag 0 is the tip of the day; the fork hides it unless Options > Experimental asks for it
+            if (flag == 0 && !(ProfileManager.CurrentProfile?.ShowTips ?? false))
+            {
+                return;
+            }
+
             uint tip = p.ReadUInt32BE();
             string str = p.ReadASCII(p.ReadUInt16BE())?.Replace('\r', '\n');
 

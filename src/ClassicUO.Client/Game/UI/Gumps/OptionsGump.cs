@@ -116,6 +116,7 @@ namespace ClassicUO.Game.UI.Gumps
 
         // agent bridge
         private Checkbox _agentBridge;
+        private Checkbox _showTips;
 
         // combat & spells
         private ClickableColorBox _innocentColorPickerBox, _friendColorPickerBox, _crimialColorPickerBox, _canAttackColorPickerBox, _enemyColorPickerBox, _murdererColorPickerBox, _neutralColorPickerBox, _beneficColorPickerBox, _harmfulColorPickerBox;
@@ -3292,6 +3293,17 @@ namespace ClassicUO.Game.UI.Gumps
 
             startY += _agentBridge.Height + 10;
 
+            _showTips = AddCheckBox
+            (
+                rightArea,
+                "Show the tip of the day at login",
+                _currentProfile.ShowTips,
+                startX,
+                startY
+            );
+
+            startY += _showTips.Height + 10;
+
             NiceButton reloadArt = new NiceButton
             (
                 startX,
@@ -3931,6 +3943,7 @@ namespace ClassicUO.Game.UI.Gumps
                     _disableAutoMove.IsChecked = false;
                     _recordEffects.IsChecked = false;
                     _agentBridge.IsChecked = false;
+                    _showTips.IsChecked = false;
 
                     break;
             }
@@ -4387,6 +4400,7 @@ namespace ClassicUO.Game.UI.Gumps
             _currentProfile.DisableAutoMove = _disableAutoMove.IsChecked;
             _currentProfile.RecordEffects = _recordEffects.IsChecked;
             _currentProfile.AgentBridge = _agentBridge.IsChecked;
+            _currentProfile.ShowTips = _showTips.IsChecked;
             _currentProfile.AutoOpenDoors = _autoOpenDoors.IsChecked;
             _currentProfile.SmoothDoors = _smoothDoors.IsChecked;
             _currentProfile.AutoOpenCorpses = _autoOpenCorpse.IsChecked;

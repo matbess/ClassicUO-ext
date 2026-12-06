@@ -55,6 +55,7 @@ This is the user's fork of ClassicUO (github.com/matbess/ClassicUO-ext). All of 
 | Info bar items one per line | `info_bar_vertical` | info bar gump |
 | Buff tracker: works out buffs and debuffs on servers that send no buff packets (UOSA), from stat changes, flags, light, body, spell sounds and effects, words and messages | `track_buffs` (on by default) | `Game/Managers/BuffTracker.cs` |
 | Option to hide the buff bar frame and rotate gem | `buff_bar_frame` (on by default) | buff gump |
+| Tip of the day hidden at login (the user, 2026-12-05: "I don't want to see Tips when I log into CUO"); tick it in Options > Experimental to see them again | `show_tips` (off by default) | `Network/PacketHandlers.cs` TipWindow |
 | Effect recorder for studying buff signals (logs to `Logs/Effects`); can be dropped once the tracker is settled | `record_effects` | `Network/EffectRecorder.cs` |
 | **Agent bridge**: a local HTTP API that lets an agent such as Claude see the game and act as one character | `agent_bridge` (Options > Experimental) | `Game/Managers/AgentBridge.cs`, hooks in `World.cs` and `Network/PacketHandlers.cs` |
 
