@@ -50,6 +50,15 @@ away").
 python3 -I tinktools.py run      # run_in_background; stop | pause | resume | status
 ```
 
+## Known bug: /skilllock (bridge 17)
+
+2026-12-06 05:38: tink.py pointed Hiding down at base 99.9 and the bridge answered `"lock": "up", "set": false`.
+`SetSkillLock` only sends the request (`GameActions.ChangeSkillLockStatus`) and waits for the client's lock to change,
+but this server doesn't echo lock changes, and the client's own skill gump sets `skill.Lock` itself after sending. So
+the server has most likely taken the change, and the client just doesn't show it. Fix for the next bridge build: set
+`_world.Player.Skills[id].Lock = state` after sending, as SkillGump does. Until then the user checks the arrow by
+hand.
+
 ## How this server does it (2026-12-04)
 
 - Double-click the tinker's tools: "What materials would you like to work with?" with a target cursor: target the
