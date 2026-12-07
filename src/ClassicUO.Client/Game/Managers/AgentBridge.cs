@@ -39,7 +39,7 @@ namespace ClassicUO.Game.Managers
     {
         private const int FIRST_PORT = 7780;
         private const int LAST_PORT = 7789;
-        private const int VERSION = 17; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35); 17: /skilllock?id=&lock=up|down|locked sets one of the character's own skill locks when the rules have "skillLocks" (Icepick's Hiding pointed down for the end of Tinkering; the user, 2026-12-04)
+        private const int VERSION = 18; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35); 17: /skilllock?id=&lock=up|down|locked sets one of the character's own skill locks when the rules have "skillLocks" (Icepick's Hiding pointed down for the end of Tinkering; the user, 2026-12-04); 18: /steps walks an exact path of tiles, each step straight to the client's walking, no path finder, in one action (playing back the user's own walks; the user, 2026-12-07)
         private const int GUARD_INTERVAL = 250;  // milliseconds between the guard's checks
         private const int GUARDS_GAP = 2000;     // milliseconds: no yelling for the guards more often than this
         private const int ALARM_FILE_INTERVAL = 1000;
@@ -757,6 +757,13 @@ namespace ClassicUO.Game.Managers
 
                     return Travel(query.TryGetValue("path", out string pathText) ? pathText : "");
 
+                case "/steps":
+                    RequireMethod(method, "POST");
+                    CheckNotHalted();
+                    CheckNoAlarm();
+
+                    return Steps(query.TryGetValue("path", out string stepsText) ? stepsText : "", GetInt(query, "run", 1) != 0);
+
                 case "/move":
                     RequireMethod(method, "POST");
                     CheckNotHalted();
@@ -1403,6 +1410,260 @@ namespace ClassicUO.Game.Managers
                     }
                 )
             );
+        }
+
+        // walks an exact path ("x,y;x,y;...", every tile, each one next to the one before, the first next to where he
+        // stands): each step goes straight to the client's own walking, as a key press would, with no path finder, as
+        // fast as he walks (running unless run=0). One action, however long. It stops the moment a step goes anywhere
+        // but the next tile (the client slid round something in the way, or the server refused the step), an alarm
+        // goes off, a step leaves the agent's areas, or no step is taken for a while (someone standing on the path).
+        // Made to play back the user's own walks exactly (the user, 2026-12-07: "Why can't you simply record what I do
+        // and play it back exactly?"): /travel hands points to the path finder, which cuts corners and takes its own
+        // way, and /walk is one request, and one pacing gap, a tile.
+        private byte[] Steps(string pathText, bool run)
+        {
+            Rules rules = RequireRules();
+            var points = new List<(int X, int Y)>();
+
+            foreach (string pair in pathText.Split(';', StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] xy = pair.Split(',');
+
+                if (xy.Length != 2 || !int.TryParse(xy[0], out int px) || !int.TryParse(xy[1], out int py))
+                {
+                    throw new BridgeException(400, $"not a tile: {pair}");
+                }
+
+                points.Add((px, py));
+            }
+
+            if (points.Count == 0 || points.Count > 400)
+            {
+                throw new BridgeException(400, "give 1 to 400 tiles as path=x,y;x,y;...");
+            }
+
+            AreaWatch area = OnGame
+            (
+                () =>
+                {
+                    PlayerMobile p = _world.Player;
+                    (int X, int Y) prev = (p.X, p.Y);
+
+                    if (points[0] == prev)
+                    {
+                        points.RemoveAt(0); // starting on the tile he stands on
+                    }
+
+                    foreach ((int px, int py) in points)
+                    {
+                        if (!rules.Contains(_world.MapIndex, px, py, p.Z))
+                        {
+                            throw new BridgeException(403, $"tile {px},{py} is outside the agent's area");
+                        }
+
+                        if (Math.Max(Math.Abs(px - prev.X), Math.Abs(py - prev.Y)) != 1)
+                        {
+                            throw new BridgeException(400, $"tile {px},{py} isn't next to {prev.X},{prev.Y}");
+                        }
+
+                        prev = (px, py);
+                    }
+
+                    return new AreaWatch(m => rules.Contains(_world.MapIndex, m.X, m.Y, m.Z), p);
+                }
+            );
+
+            WaitForActionSlot("steps");
+
+            int next = 0;     // the next tile to step onto
+            int reached = -1; // the farthest tile of the path he has stood on
+            bool leftArea = false;
+            string stopped = null;
+            DateTime end = DateTime.UtcNow.AddMilliseconds(TRAVEL_TIMEOUT);
+            DateTime lastProgress = DateTime.UtcNow;
+
+            while (points.Count > 0)
+            {
+                if (_alarm != null)
+                {
+                    stopped = "alarm";
+
+                    break;
+                }
+
+                (bool arrived, string why, bool outside, int at) = OnGame
+                (
+                    () =>
+                    {
+                        PlayerMobile p = _world.Player;
+
+                        if (area.Left(p))
+                        {
+                            return (false, null, true, reached);
+                        }
+
+                        int on = reached;
+
+                        for (int k = reached + 1; k < next; k++)
+                        {
+                            if (points[k].X == p.X && points[k].Y == p.Y)
+                            {
+                                on = k;
+                            }
+                        }
+
+                        if (p.Walker.WalkingFailed)
+                        {
+                            return (false, $"a step was refused (at {p.X},{p.Y})", false, on);
+                        }
+
+                        if (next < points.Count)
+                        {
+                            int fx = p.X, fy = p.Y;
+
+                            if (p.Steps.Count > 0)
+                            {
+                                ref Mobile.Step last = ref p.Steps.Back();
+                                fx = last.X;
+                                fy = last.Y;
+                            }
+
+                            (int tx, int ty) = points[next];
+
+                            if (Math.Max(Math.Abs(tx - fx), Math.Abs(ty - fy)) != 1)
+                            {
+                                return (false, $"off the path at {fx},{fy} (next {tx},{ty})", false, on);
+                            }
+
+                            if (p.Walk(StepDirection(tx - fx, ty - fy), run))
+                            {
+                                int nx = p.X, ny = p.Y;
+
+                                if (p.Steps.Count > 0)
+                                {
+                                    ref Mobile.Step last = ref p.Steps.Back();
+                                    nx = last.X;
+                                    ny = last.Y;
+                                }
+
+                                if (nx == tx && ny == ty)
+                                {
+                                    next++;
+                                }
+                                else if (nx != fx || ny != fy)
+                                {
+                                    // the client went round something in the way: not the path any more
+                                    return (false, $"stepped to {nx},{ny}, not {tx},{ty}: something in the way", false, on);
+                                }
+
+                                // else he only turned to face the step: it comes next time
+                            }
+                        }
+
+                        (int lx, int ly) = points[points.Count - 1];
+
+                        return (next == points.Count && p.Steps.Count == 0 && p.X == lx && p.Y == ly, null, false, on);
+                    }
+                );
+
+                if (at > reached)
+                {
+                    reached = at;
+                    lastProgress = DateTime.UtcNow;
+                }
+
+                if (outside)
+                {
+                    leftArea = true;
+                    stopped = "left the area";
+
+                    break;
+                }
+
+                if (why != null)
+                {
+                    stopped = why;
+
+                    break;
+                }
+
+                if (arrived)
+                {
+                    break;
+                }
+
+                if ((DateTime.UtcNow - lastProgress).TotalMilliseconds > TRAVEL_STUCK)
+                {
+                    stopped = "no progress";
+
+                    break;
+                }
+
+                if (DateTime.UtcNow > end)
+                {
+                    stopped = "took too long";
+
+                    break;
+                }
+
+                Thread.Sleep(POLL_INTERVAL);
+            }
+
+            // the steps already handed over finish (a few at most) before he answers where he is
+            WaitFor(() => _world.Player.Steps.Count == 0, 2000);
+            PaceFromNow();
+
+            return OnGame
+            (
+                () => Json
+                (
+                    w =>
+                    {
+                        PlayerMobile p = _world.Player;
+                        (int lx, int ly) = points.Count > 0 ? points[points.Count - 1] : (p.X, p.Y);
+
+                        w.WriteStartObject();
+                        w.WriteBoolean("arrived", p.X == lx && p.Y == ly);
+                        w.WriteNumber("x", p.X);
+                        w.WriteNumber("y", p.Y);
+                        w.WriteNumber("z", p.Z);
+                        w.WriteNumber("reached", reached);
+                        w.WriteNumber("tiles", points.Count);
+
+                        if (stopped != null)
+                        {
+                            w.WriteString("stopped", stopped);
+                        }
+
+                        if (leftArea)
+                        {
+                            w.WriteBoolean("leftArea", true);
+                        }
+
+                        w.WriteEndObject();
+                    }
+                )
+            );
+        }
+
+        private static Direction StepDirection(int dx, int dy)
+        {
+            if (dx == 0)
+            {
+                return dy < 0 ? Direction.North : Direction.South;
+            }
+
+            if (dy == 0)
+            {
+                return dx > 0 ? Direction.East : Direction.West;
+            }
+
+            if (dx > 0)
+            {
+                return dy < 0 ? Direction.Right : Direction.Down;
+            }
+
+            return dy < 0 ? Direction.Up : Direction.Left;
         }
 
         // "left the area", for a walk or a ride: a step took him from inside the agent's area to outside it. One that
