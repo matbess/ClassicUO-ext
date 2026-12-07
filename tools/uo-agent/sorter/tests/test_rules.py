@@ -97,6 +97,11 @@ class TestTheKeepRules(unittest.TestCase):
         self.assertEqual(R.destination({'graphic': '0x0EFA', 'type': 'spellbook', 'weight': 3}, 'a spellbook'),
                          ('bag', 'spellbooks', 'scrolls, circles 1-4'))
 
+    def test_a_runebook_is_not_a_spellbook(self):
+        # 2026-12-06: the runebook in Clem's pack went into the spellbooks bag
+        self.assertEqual(R.destination({'graphic': '0x0EFA', 'type': 'spellbook', 'hue': 1121, 'weight': 3}, 'runebook'),
+                         ('chest', 'needs your decision'))
+
     def test_the_stackables(self):
         cases = [
             (item('Energy Bolt Scroll', '0x1F56'), ('bag', 'circle 6 scrolls', 'scrolls, circles 5-8')),

@@ -104,6 +104,9 @@ def destination(item, name=''):
         return ('potion', f'{p} potions') if p else ('trash',)  # Night Sight: the barrel
     if k == 'container':
         return ('backpacks',)
+    if 'runebook' in (name or '').lower() or 'runebook' in item.get('type', '').lower():
+        # 2026-12-06: a runebook in Clem's pack (hue 1121) says "spellbook" for its type; it isn't one
+        return ('chest', 'needs your decision')
     if gr == SPELLBOOK or plan.base(item.get('type', '')) == 'spellbook':
         # the user, 2026-12-05: "yes, add the spellbooks bag" (in the scrolls chest, circles 1-4)
         return ('bag', 'spellbooks', 'scrolls, circles 1-4')
