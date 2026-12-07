@@ -378,7 +378,7 @@
   "bags": [
    {
     "kind": "circle 3 scrolls",
-    "known": 8,
+    "known": 0,
     "marker": {
      "name": "Unlock Scroll",
      "serial": "0x40888CB7",
@@ -391,7 +391,7 @@
    },
    {
     "kind": "circle 4 scrolls",
-    "known": 9,
+    "known": 0,
     "marker": {
      "name": "Recall",
      "serial": "0x4097351D",
@@ -404,7 +404,7 @@
    },
    {
     "kind": "circle 1 scrolls",
-    "known": 8,
+    "known": 0,
     "marker": {
      "name": "Heal Scroll",
      "serial": "0x406FF258",
@@ -443,7 +443,7 @@
    },
    {
     "kind": "spellbooks",
-    "known": 2,
+    "known": 3,
     "marker": {
      "name": "Energy Fied Scroll",
      "serial": "0x406FFAB1",
@@ -471,7 +471,7 @@
   "items": 14,
   "label": "castle: scrolls, circles 1-4 (east 2336, top)",
   "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406B4455": {
   "bags": [],
@@ -3177,7 +3177,7 @@
  },
  "0x406D313E": {
   "bags": [],
-  "items": 1,
+  "items": 4,
   "label": "castle: needs your decision (east 2337, floor)",
   "loose": [
    {
@@ -3186,9 +3186,30 @@
     "serial": "0x40245D6A",
     "x": 18,
     "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "magic wand",
+    "serial": "0x40783C36",
+    "x": 42,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "wizard's hat",
+    "serial": "0x407A5CC1",
+    "x": 60,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "robe",
+    "serial": "0x407A5CC4",
+    "x": 87,
+    "y": 105
    }
   ],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406D3AC9": {
   "bags": [],
@@ -3369,7 +3390,7 @@
   "items": 0,
   "label": "castle: gold (my vault 941, top)",
   "loose": [],
-  "recorded": "2026-11-27 01:27"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406E3BFC": {
   "bags": [],
@@ -3397,7 +3418,7 @@
   "items": 0,
   "label": "castle: intake (east) (intake 938,2349, floor)",
   "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406E70A6": {
   "bags": [],
@@ -3411,14 +3432,14 @@
   "items": 0,
   "label": "castle: gems (my vault 939, floor)",
   "loose": [],
-  "recorded": "2026-11-27 01:27"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406E85EC": {
   "bags": [],
   "items": 0,
   "label": "castle: intake (east) (my vault 938, floor)",
   "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406E9CD6": {
   "bags": [],
@@ -3450,14 +3471,6 @@
  },
  "0x406ED0AA": {
   "bags": [
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40802544",
-    "x": 110,
-    "y": 105
-   },
    {
     "kind": "?",
     "known": 0,
@@ -4115,10 +4128,10 @@
     "y": 129
    }
   ],
-  "items": 83,
+  "items": 82,
   "label": "castle: spare backpacks (my vault 938, 3rd) [secure]",
   "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-06 18:23"
  },
  "0x406EDB9B": {
   "bags": [],
@@ -4406,7 +4419,7 @@
   "items": 0,
   "label": "castle: intake (east) (intake 938,2350, floor)",
   "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-06 18:23"
  },
  "0x4080C375": {
   "bags": [
