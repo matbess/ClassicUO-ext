@@ -2723,7 +2723,7 @@
   "bags": [
    {
     "kind": "ID wands & staves (spares)",
-    "known": 0,
+    "known": 6,
     "marker": null,
     "serial": "0x4049D6B8",
     "x": 18,
@@ -2733,6 +2733,13 @@
   "items": 14,
   "label": "castle: supplies & ID wands (east 2337, 3rd)",
   "loose": [
+   {
+    "amount": 27,
+    "name": "empty bottles",
+    "serial": "0x408A846F",
+    "x": 63,
+    "y": 106
+   },
    {
     "amount": 5,
     "name": "blank scrolls",
@@ -2816,16 +2823,9 @@
     "serial": "0x4088DBE9",
     "x": 18,
     "y": 139
-   },
-   {
-    "amount": 27,
-    "name": "empty bottles",
-    "serial": "0x408A846F",
-    "x": 63,
-    "y": 106
    }
   ],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-07 11:33"
  },
  "0x406C71AF": {
   "bags": [
@@ -3177,7 +3177,7 @@
  },
  "0x406D313E": {
   "bags": [],
-  "items": 4,
+  "items": 1,
   "label": "castle: needs your decision (east 2337, floor)",
   "loose": [
    {
@@ -3186,30 +3186,9 @@
     "serial": "0x40245D6A",
     "x": 18,
     "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "magic wand",
-    "serial": "0x40783C36",
-    "x": 42,
-    "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "wizard's hat",
-    "serial": "0x407A5CC1",
-    "x": 60,
-    "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "robe",
-    "serial": "0x407A5CC4",
-    "x": 87,
-    "y": 105
    }
   ],
-  "recorded": "2026-12-06 18:23"
+  "recorded": "2026-12-07 11:33"
  },
  "0x406D3AC9": {
   "bags": [],
