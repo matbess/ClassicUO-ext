@@ -23,7 +23,10 @@ HOTBAG = '0x407660FB'                                 # his casting reagents
 SPARES = '0x4049D6B8'                                 # the spare ID wands pouch in the supplies chest
 WAND = '0x4086096C'                                   # the ID wand in his hand, 8 charges left on 2026-11-27
 REPAIR_BAGS = {'0x409397CC': (946, 2323), '0x4098F2E3': (947, 2323)}
-SCISSORS = '0x4084BAFA'
+SCISSORS = '0x40FFFF01'                               # the pair in the tools chest (his own: CLEM_OWN)
+OWN = {'0x407F88AF': ('0x0EFA', 'spellbook', 3), '0x40942F08': ('0x0EFA', 'spellbook', 3),
+       '0x4093E519': ('0x0F52', 'dagger', 1), '0x4093E542': ('0x0E9D', 'tambourine', 2),
+       '0x409680F6': ('0x170B', 'boots', 3)}
 CHEST_NAMES = {s: e['what'] for s, e in PLAN.items()}
 
 
@@ -108,7 +111,10 @@ def build(loot=True, seed=7, loot_bag_contents=None, dump=None):
     hot = castle.add({'graphic': '0x0E76', 'type': 'bag', 'hue': 33, 'weight': 1}, parent=pack, serial=HOTBAG)
     for gr in I.REAGENTS:
         castle.add({'graphic': gr, 'type': I.REAGENTS[gr], 'amount': 40, 'weight': 0.1, 'stackable': True}, parent=hot)
-    castle.add({'graphic': '0x0EFA', 'type': 'spellbook', 'weight': 3}, parent=pack)
+    # his own things (site.CLEM_OWN, 2026-12-07), the scissors aside: the tools chest pair gets borrowed here
+    for s, (gr, t, w) in OWN.items():
+        castle.add({'graphic': gr, 'type': t, 'weight': w, 'hue': 1121 if t == 'runebook' else 0}, parent=pack,
+                   serial=s)
     bags = json.load(open(os.path.join(FIX, 'loot-2026-11-27.json'), encoding='utf-8')) if loot else []
     if dump is not None:
         bags = [b for b in bags if b['serial'] in dump]

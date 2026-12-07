@@ -37,7 +37,7 @@ SECURE_STONES = 395
 SPARES = '0x4049D6B8'          # the spare ID wands pouch, in the supplies chest
 DROP_SPOT = (90, 120)          # inside a backpack's, a bag's and a chest's gump alike
 USER_LOOT_BAG = '0x409167C6'   # the user's loot bag: stays in Clem's pack, emptied (the user, 2026-11-24)
-KEEP_IN_PACK = {'0x4084BB01'}  # Clem's own hatchet (tools_room.KEEP)
+KEEP_IN_PACK = set(S.CLEM_OWN)  # Clem's own things (site.CLEM_OWN): never sorted, never moved
 WAND_LOW = 30                  # fewer charges than this in his hand: a spare comes along on the way in
 UNIDENTIFIED = re.compile(r'^(an? )?magic ', re.I)
 DEPOT = (S.DEPOT[0], S.DEPOT[1], 'g')
@@ -245,6 +245,7 @@ class Trip:
             if sort:
                 self.sort()
                 self.return_empties()
+                self.wands_back()
             if self.dests:  # what's still to go (the top-up's surplus, back where it came from) on the way out
                 self.walk_out([s for s in self.dests if self.carried(s)])
             if topup:
@@ -420,6 +421,8 @@ class Trip:
 
     # ---- moves ----
     def move(self, serial, to, x=None, y=None, amount=None):
+        if serial in KEEP_IN_PACK and to != self.pack:
+            raise Stop(f'{S.CLEM_OWN[serial]} ({serial}) was about to leave his pack')
         if x is None and to != S.BARREL and self.is_container(to):
             # always a spot: dropped with none, the server stacks a scroll or reagent onto a pile of its kind
             # there, the dropped one is gone, and the bridge stops with no answer (2026-12-06 17:21, 17:28)
@@ -451,7 +454,8 @@ class Trip:
         bags, items = [], {}
         self.bag_holder = {}
         intake = castle_site.intake(SIDE)
-        mine = set(self.state.get('carried', [])) | {USER_LOOT_BAG}
+        # 2026-12-06: a spellbook of his was in 'carried' and went into the spellbooks bag: his own never count
+        mine = (set(self.state.get('carried', [])) | {USER_LOOT_BAG}) - KEEP_IN_PACK
         roots = [(c, i) for c in intake for i in self.look(c)] + \
                 [(self.pack, i) for i in self.look(self.pack) if i['serial'] in mine]
         queue = []
@@ -495,6 +499,21 @@ class Trip:
             self.names[s] = name
             self.say(f'{s}  {name}')
         self.report['ID wand'].append(f'{wand} has {left} charges left')
+
+    def wands_back(self):
+        """At the end of a sort the ID wands he has (in his hand, spares in his pack) go back in the spares pouch, an
+        empty one in the barrel (the user, 2026-12-07: "the sorting is supposed to put the ID wand away at the end")."""
+        wand, _ = self.wand()
+        if wand:
+            self.move(wand, self.pack)
+        for i in self.look(self.pack):
+            s = i['serial']
+            if s in self.dests or s in KEEP_IN_PACK:
+                continue
+            m = re.search(r'identification \((\d+) charges?\)', i.get('name') or self.name_of(s))
+            if m:
+                self.items[s] = dict(i, bag=self.pack)
+                self.dests[s] = ('spares',) if int(m.group(1)) else ('trash',)
 
     def next_wand(self, empty):
         """The empty one into his pack (it goes in the barrel with the trash), a spare from his pack in his hand."""

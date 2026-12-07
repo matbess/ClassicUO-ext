@@ -167,6 +167,16 @@ class TestWhereHeStarts(unittest.TestCase):
         self.assertNotIn('no scissors in the tools chest: the cloth and leather wait', report.get('tell the user', []))
         assert_done(self, c, report)
 
+    def test_his_own_things_are_never_sorted_even_when_counted_as_loot(self):
+        # 2026-12-06 run 8: a spellbook in his pack was in the state's 'carried' and went into the spellbooks bag;
+        # the user, 2026-12-07: remember the IDs of his spellbook, hatchet, scissors, dagger, instrument, boots
+        c = world.build()
+        own = list(world.OWN) + [world.HATCHET, world.HOTBAG] + world.TRAPPED
+        report = trip_for(c, state={'carried': list(own), 'empties': []}).run(sort=True)
+        for s in own:
+            self.assertEqual(c.where(s), c.me['pack'], s)
+        assert_done(self, c, report)
+
 
 class TestStacking(unittest.TestCase):
     def test_a_scroll_into_his_pack_beside_a_pile_of_its_kind(self):

@@ -44,6 +44,20 @@ TABLE_GAP = {(942, 2323), (943, 2323)}
 BARREL = '0x409003B4'           # the trash barrel by Icepick's forge square (the user, 2026-12-05: "yes, use that barrel
 #                                  for trash"; the one at 949,2322 is gone)
 BARREL_AT = (948, 2324)
+# Clem's own things in his pack: never sorted, never moved out of it (the user, 2026-12-07: "You should remember the
+# IDs for his items like his spellbook, hatchet, scisors, dagger, instrument, boots.. so you know that they are his")
+CLEM_OWN = {
+    '0x407F88AF': 'his spellbook',
+    '0x40942F08': 'his runebook',
+    '0x4084BB01': 'his hatchet',
+    '0x4084BAFA': 'his scissors',
+    '0x4093E519': 'his dagger',
+    '0x4093E542': 'his tambourine',
+    '0x409680F6': 'his boots of invisibility',
+    '0x407660FB': 'his reagents bag (Razor HotBag)',
+    '0x408558A0': "the user's trapped pouch", '0x4085588D': "the user's trapped pouch",
+    '0x4085589F': "the user's trapped pouch",
+}
 
 
 def cheb(a, b):

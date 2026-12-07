@@ -59,7 +59,7 @@ class TestASort(unittest.TestCase):
 
     def test_nothing_trapped_or_off_limits_is_touched(self):
         self.assertEqual(self.castle.events('TRAP'), [])
-        for s in world.TRAPPED + [world.HATCHET, world.HOTBAG, world.LOOT_BAG]:
+        for s in world.TRAPPED + [world.HATCHET, world.HOTBAG, world.LOOT_BAG] + list(world.OWN):
             self.assertEqual(self.castle.where(s), self.castle.me['pack'], s)
         for s, (x, y) in world.REPAIR_BAGS.items():
             self.assertEqual(len(self.castle.children(s)), 1)
@@ -101,6 +101,15 @@ class TestASort(unittest.TestCase):
         self.assertTrue(self.trip.trash_later)
         for s in self.trip.trash_later:  # in the barrel (gone after three minutes), or gone with its 50th item
             self.assertIn(self.castle.where(s) if s in self.castle.items else S.BARREL, (S.BARREL,), s)
+
+    def test_the_id_wands_are_put_away_at_the_end(self):
+        # the user, 2026-12-07: "the sorting is supposed to put the ID wand away at the end"
+        c = self.castle
+        self.assertIsNone(c.me['hands'])
+        wands = [s for s, i in c.items.items() if 'identification' in (i.get('name') or '') and c.carried(s)]
+        self.assertEqual(wands, [])
+        if world.WAND in c.items and c.items[world.WAND].get('charges'):
+            self.assertEqual(c.where(world.WAND), world.SPARES)
 
     def test_gold_goes_straight_from_the_dump_chests(self):
         # never carried: from the loot bag in the dump chest to the gold chest beside it
