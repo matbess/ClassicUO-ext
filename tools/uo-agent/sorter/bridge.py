@@ -135,8 +135,10 @@ class Bridge:
             # the barrel by Icepick's square takes a drop without a word, which stops the bridge as if the server
             # went quiet (2026-12-06, twice in the first live sort): the item in the barrel says it was only that
             if 'no answer after dropping' in str(e):
+                # in the barrel, or unknown to his client (it doesn't see into the closed barrel: 17:35:54, a 404;
+                # tinkering's tink.py takes it the same way)
                 it = self.item(serial)
-                if it is not None and barrel in [c.get('serial') for c in it.get('insideOf') or []]:
+                if it is None or barrel in [c.get('serial') for c in it.get('insideOf') or []]:
                     self._call('POST', '/resume')
                     return {'moved': True, 'messages': [], 'silent': True}
             raise

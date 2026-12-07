@@ -605,7 +605,7 @@ class FakeCastle:
         self.barrel_count += 1
         self.note('trash', it['serial'], it['type'])
         it['parent'] = S.BARREL
-        self.known.add(S.BARREL)  # the server tells his client what lands in it
+        # his client doesn't see into the closed barrel: the item is unknown to it now (2026-12-06 17:35:54, a 404)
         self._kids_key = None
         if self.barrel_count % BARREL_FULL == 0:
             self.say('The trash is full! Emptying!', S.BARREL)
