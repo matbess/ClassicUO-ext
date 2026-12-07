@@ -122,11 +122,18 @@ class Bridge:
         except Stop as e:
             if to != barrel or isinstance(e, UserHas):
                 raise
-            if not any('trash is full' in m['text'].lower() for m in self.messages()[-3:]):
-                raise
-            self._call('POST', '/resume')
-            self.say('the trash barrel was full and emptied itself; carrying on')
-            return {'moved': True, 'messages': [], 'emptied': True}
+            if any('trash is full' in m['text'].lower() for m in self.messages()[-3:]):
+                self._call('POST', '/resume')
+                self.say('the trash barrel was full and emptied itself; carrying on')
+                return {'moved': True, 'messages': [], 'emptied': True}
+            # the barrel by Icepick's square takes a drop without a word, which stops the bridge as if the server
+            # went quiet (2026-12-06, twice in the first live sort): the item in the barrel says it was only that
+            if 'no answer after dropping' in str(e):
+                it = self.item(serial)
+                if it is not None and barrel in [c.get('serial') for c in it.get('insideOf') or []]:
+                    self._call('POST', '/resume')
+                    return {'moved': True, 'messages': [], 'silent': True}
+            raise
 
     def put_down(self, serial, x, y):
         return self.call('POST', '/move', serial=serial, ground=1, x=x, y=y)

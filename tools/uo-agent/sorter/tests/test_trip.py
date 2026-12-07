@@ -81,7 +81,7 @@ class TestASort(unittest.TestCase):
             kind = {'bag': lambda: d[2], 'chest': lambda: d[1], 'pile': lambda: d[1], 'potion': lambda: d[1],
                     'smelt': lambda: 'smelting', 'spares': lambda: 'supplies', 'backpacks': lambda: 'new backpacks',
                     'limit': lambda: d[3]}.get(d[0], lambda: None)()
-            ok = kind and top in castle_site.targets(kind, 'east')
+            ok = kind and top in castle_site.targets(kind, 'east') or d[0] == 'trash' and top == S.BARREL
             if d[0] == 'limit':
                 ok = ok or top in castle_site.targets('smelting', 'east')
             if d[0] == 'backpacks' and s == world.LOOT_BAG:
@@ -97,8 +97,8 @@ class TestASort(unittest.TestCase):
     def test_the_empty_id_wands_go_in_the_barrel(self):
         # 2026-11-27: the empty ID wand went to the barrel, out of sight from the dump chests (a 404)
         self.assertTrue(self.trip.trash_later)
-        for s in self.trip.trash_later:
-            self.assertNotIn(s, self.castle.items, s)
+        for s in self.trip.trash_later:  # in the barrel (gone after three minutes), or gone with its 50th item
+            self.assertIn(self.castle.where(s) if s in self.castle.items else S.BARREL, (S.BARREL,), s)
 
     def test_gold_goes_straight_from_the_dump_chests(self):
         # never carried: from the loot bag in the dump chest to the gold chest beside it

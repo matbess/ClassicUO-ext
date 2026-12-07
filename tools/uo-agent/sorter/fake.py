@@ -576,14 +576,20 @@ class FakeCastle:
         return {'moved': True, 'item': self.item_json(it), 'messages': messages}
 
     def into_barrel(self, it):
+        """The barrel by Icepick's square takes a drop without a word, so the bridge stops as if the server went
+        quiet, every time (2026-12-04 23:26 tinkering, 2026-12-06 sorting); what's in it goes after three minutes
+        (left there here), and its 50th item empties it at once."""
         self.barrel_count += 1
         self.note('trash', it['serial'], it['type'])
-        self.delete(it['serial'])
+        it['parent'] = S.BARREL
+        self.known.add(S.BARREL)  # the server tells his client what lands in it
+        self._kids_key = None
         if self.barrel_count % BARREL_FULL == 0:
             self.say('The trash is full! Emptying!', S.BARREL)
-            self.halted = f"no answer after dropping {it['serial']}"
-            raise err(423, f"stopped: {self.halted}")
-        return {'moved': True, 'messages': []}
+            for c in list(self.children(S.BARREL)):
+                self.delete(c['serial'])
+        self.halted = f"no answer after dropping {it['serial']}"
+        raise err(423, f"stopped: {self.halted}")
 
     def delete(self, serial):
         for c in self.children(serial):
