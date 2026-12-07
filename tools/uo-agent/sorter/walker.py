@@ -60,7 +60,51 @@ class Walker:
         return b
 
     # ---- walking ----
+    def can_step(self):
+        """Bridge 18 and up walks an exact path in one request (/steps)."""
+        if getattr(self, '_steps', None) is None:
+            self._steps = (self.bridge.status().get('bridge') or 0) >= 18
+        return self._steps
+
     def go(self, goal, what='', accept=None):
+        if self.can_step():
+            return self.go_steps(goal, what, accept)
+        return self.go_legs(goal, what, accept)
+
+    def go_steps(self, goal, what='', accept=None):
+        """To goal along the route, every tile handed to the bridge in one /steps: he walks it as the user would,
+        without stopping, and with no path-finder to cut corners or take its own way (the user, 2026-12-07: "Why can't
+        you simply record what I do and play it back exactly?"). The route keeps to the tiles the user walked. A stop
+        (someone in the way) is worked out again from where he is."""
+        goal = (goal[0], goal[1], goal[2] if len(goal) > 2 else 'g')
+        tries = {}
+        for _ in range(12):
+            here = self.here()
+            tries[here] = tries.get(here, 0) + 1
+            if tries[here] > 2:
+                raise Stop(f"the way {what} keeps coming back to {here[0]},{here[1]}")
+            if here == goal or accept and here[2] == goal[2] and S.cheb(here, goal) <= 1 and accept(here):
+                return
+            path = self.site.route(here, goal, self.blocked())
+            if path is None:
+                raise Stop(f"no way {what or 'to %d,%d' % goal[:2]} from {here[0]},{here[1]}")
+            tiles = [p[:2] for p in path]
+            self.legs.append(S.Leg('steps', tiles, goal[2]))
+            r = {}
+            for k in range(1, len(tiles), 399):  # the bridge takes up to 400 tiles a call
+                r = self.bridge.steps(tiles[k - 1:k + 399])
+                if r.get('stopped'):
+                    break
+            after = self.here()
+            if after == goal:
+                return
+            if r.get('stopped') and after[2] == goal[2] and S.cheb(after, goal) <= 1 and \
+                    (accept is None or accept(after)):  # someone stands on the last tile
+                self.say(f'{goal[0]},{goal[1]} is taken; next to it at {after[0]},{after[1]}')
+                return
+        raise Stop(f'too many stops on the way {what}')
+
+    def go_legs(self, goal, what='', accept=None):
         """To goal, one straight leg at a time, the route worked out again from wherever each leg ends: the bridge's
         ride stops a tile short of its last point, and the next leg starts from there (no step spent on that tile).
         Only the last one is made exact, unless `accept(here)` says where he is will do (still in reach)."""

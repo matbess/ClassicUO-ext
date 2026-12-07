@@ -152,7 +152,9 @@ user's ClassicUO (Wine)                       this Mac
 - **Endpoints.** Read only (nothing sent to the server): `GET /status`, `/nearby?range=&containers=`,
   `/item?serial=`, `/contents?serial=&depth=` (with the container's gump and item area, and each item's art box),
   `/messages`, `/rules`, `/actions` (the send log). Acting: `POST /open`, `/close`, `/name` (single-click, a comma
-  list), `/walk?x=&y=` or `?to=&distance=`, `/move?serial=&to=&x=&y=&amount=` (amount splits a stack: the moved part
+  list), `/walk?x=&y=` or `?to=&distance=`, `/travel?path=x,y;...` (waypoints for the client's path-finder),
+  `/steps?path=x,y;...&run=1` (bridge 18: an exact path, every tile next to the one before, each step straight to the
+  client's walking, one request), `/move?serial=&to=&x=&y=&amount=` (amount splits a stack: the moved part
   keeps the serial), `/equip`, `/use?serial=&target=`, `/cancel`, `/resume`. Errors: 404 unknown item, 403 not
   allowed, 409 paused/too far/refused, 423 stopped.
 - **`Agent/rules.json`** sits in the client folder (`<prefix>/drive_c/ClassicUO/Agent/`). A copy of the house's is

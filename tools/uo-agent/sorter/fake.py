@@ -95,6 +95,7 @@ class FakeCastle:
         self.next_serial = 0x50000000
         self.targeting = None
         self.overloaded_walks = 0
+        self.version = 18        # the bridge's version: /steps from 18
         self.moves = 0            # bumped whenever anything changes container (the children cache)
         self.me = {'serial': '0x0004344A', 'character': 'Clem', 'x': S.PARK[0], 'y': S.PARK[1], 'z': 6, 'f': 'g',
                    'weightMax': 390, 'gear': 85, 'mana': 100, 'hands': None, 'pack': None}
@@ -292,7 +293,7 @@ class FakeCastle:
 
     def get_status(self):
         pack = self.items[self.me['pack']]
-        return {'bridge': 15, 'halted': self.halted, 'takenOver': self.taken_over,
+        return {'bridge': self.version, 'halted': self.halted, 'takenOver': self.taken_over,
                 'character': self.me['character'], 'serial': self.me['serial'], 'map': 0,
                 'x': self.me['x'] + getattr(self, 'west_drift', 0), 'y': self.me['y'] + self.stairs_drift(), 'z': self.me['z'], 'hits': 100, 'hitsMax': 100,
                 'mana': self.me['mana'], 'manaMax': 100, 'weight': self.weight(), 'weightMax': self.me['weightMax'],
@@ -449,6 +450,43 @@ class FakeCastle:
         ok = self.hop(target, distance)
         return {'arrived': ok, 'x': self.me['x'], 'y': self.me['y'], 'z': self.me['z'],
                 'tilesLeft': S.cheb(self.here(), target)}
+
+    def post_steps(self, path, run=1):
+        """Bridge 18: each tile in turn, straight to the client's walking (no path-finder). A step onto anything
+        but the next tile isn't taken: he stops there, as the bridge does."""
+        if self.version < 18:
+            raise err(404, 'no endpoint POST /steps')
+        pts = [tuple(int(v) for v in p.split(',')) for p in path.split(';') if p]
+        if pts and pts[0] == self.here():
+            pts = pts[1:]
+        prev = self.here()
+        for t in pts:
+            if S.cheb(prev, t) != 1:
+                raise err(400, f"tile {t[0]},{t[1]} isn't next to {prev[0]},{prev[1]}")
+            prev = t
+        self.note('steps', pts)
+        reached, stopped = -1, None
+        blocked = self.blocked()
+        for k, t in enumerate(pts):
+            if self.weight() > self.me['weightMax']:
+                self.overloaded_walks += 1
+                self.note('overloaded', self.weight())
+                stopped = 'no progress'
+                break
+            here = (self.me['x'], self.me['y'], self.me['f'])
+            n = next((n for n in self.site.neighbours(here, blocked) if n[:2] == t), None)
+            if n is None:
+                self.note('STEP REFUSED', here, t)
+                stopped = 'no progress'
+                break
+            self.step_to(n)
+            reached = k
+        self.forget_far()
+        out = {'arrived': bool(pts) and self.here() == pts[-1] or not pts, 'x': self.me['x'], 'y': self.me['y'],
+               'z': self.me['z'], 'reached': reached, 'tiles': len(pts)}
+        if stopped:
+            out['stopped'] = stopped
+        return out
 
     def post_travel(self, path):
         pts = [tuple(int(v) for v in p.split(',')) for p in path.split(';') if p]

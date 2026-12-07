@@ -39,6 +39,26 @@ class TestWalking(unittest.TestCase):
         self.assertEqual(castle.here(), S.PARK)
         self.assertEqual(castle.events('STAIRS RIDE'), [])
 
+    def test_a_walk_is_one_request_on_bridge_18(self):
+        # the user, 2026-12-07: "Why does it walk so ridiculously slow and jerky? ... play it back exactly": the
+        # route from the great hall to the foot of the west stairs, up and down both stairs, in one /steps
+        castle, bridge, w = setup(loot=False)
+        n = len(castle.log)
+        w.go((925, 2327, 'g'))
+        reqs = [e[3] for e in castle.log[n:] if e[1] == 'request' and e[2] == 'POST']
+        self.assertEqual(reqs, ['/steps'])
+        self.assertEqual(castle.here(), (925, 2327))
+
+    def test_an_older_bridge_still_walks_in_legs(self):
+        castle, bridge, w = setup(loot=False)
+        castle.version = 17
+        w.enter()
+        w.go(S.DEPOT)
+        w.leave()
+        self.assertEqual(castle.here(), S.PARK)
+        self.assertEqual(castle.events('steps'), [])
+        self.assertTrue(castle.events('travel'))
+
     def test_the_table_is_locked_from_in_front_as_he_passes(self):
         # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE. Don't go to the great hall and then back"
         castle, bridge, w = setup(loot=False)

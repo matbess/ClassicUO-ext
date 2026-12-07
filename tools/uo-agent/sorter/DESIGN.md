@@ -40,7 +40,18 @@ Everything the sorter touches lies **behind the user's table** (943,2323), along
   wall** (948,2331, 948,2336, 948,2341).
 - So a trip is a walk along a line, and the order that walks least is simply the order along the line.
 
-## Walking: short straight legs, checked
+## Walking: the whole route in one /steps (bridge 18)
+
+- Bridge 18's `/steps` takes every tile of the route and hands each step straight to the client's walking, as a key
+  press would: no path-finder, no pacing gap between tiles, one request for the whole walk (the user, 2026-12-07:
+  "Why does it walk so ridiculously slow and jerky? ... play it back exactly"). The route keeps to the tiles the user
+  walked (`walked` in the map), so it plays back his walks. A whole sort in the test castle: 20 walking requests,
+  against 166 in legs.
+- After it: `/status`. Stopped short (someone in the way), the route is worked out again from where he is; one tile
+  off the last (someone standing there) is accepted where the next thing is still in reach.
+- An older bridge has no `/steps` (`/status` "bridge" under 18): then the legs below, as before.
+
+## Walking on an older bridge: short straight legs, checked
 
 - The floor plan comes from the game's own data (`multi.mul`, the castle multi 0x7E, centred at 935,2336; its doors
   match the real ones), plus the furniture (chests from `castle/chests.json`, the forge, anvil, barrel, tables).

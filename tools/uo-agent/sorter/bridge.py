@@ -149,6 +149,10 @@ class Bridge:
     def travel(self, points):
         return self.call('POST', '/travel', path=';'.join(f'{x},{y}' for x, y in points))
 
+    def steps(self, tiles):
+        """Bridge 18: an exact path, every tile, each next to the one before; one request however long."""
+        return self.call('POST', '/steps', path=';'.join(f'{x},{y}' for x, y in tiles), run=1)
+
     def walk(self, x, y, distance=0):
         return self.call('POST', '/walk', x=x, y=y, distance=distance)
 
