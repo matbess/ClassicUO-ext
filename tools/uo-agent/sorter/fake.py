@@ -91,6 +91,7 @@ class FakeCastle:
         self.people = set()      # tiles someone else stands on
         self.trapped = set()     # pouches with a trap: opening one sets it off (logged)
         self.barrel_count = 0
+        self.razor_autosearch = False  # Razor opening every bag that lands in his pack, mid-move
         self.next_serial = 0x50000000
         self.targeting = None
         self.overloaded_walks = 0
@@ -505,6 +506,11 @@ class FakeCastle:
     def post_move(self, serial, to=None, x=None, y=None, amount=None, ground=None):
         it = self.require(serial)
         self.lift_check(it)
+        if to is not None and it['parent'] == to and amount is None and not ground:
+            # dropped again where it already is: the server says nothing, and the bridge stops as if it went quiet
+            # (2026-12-06 17:21:30, the move sent again after Razor's click)
+            self.halted = f'no answer after dropping {serial}'
+            raise err(423, f'stopped because the server went quiet ({self.halted})')
         if ground:
             if it['graphic'] not in self.rules.get('dropOnGround', []):
                 raise err(403, "the rules don't allow putting that on the ground (dropOnGround)")
@@ -573,6 +579,11 @@ class FakeCastle:
         self.note('move', serial, to)
         if self.weight() > self.me['weightMax']:
             self.note('OVERWEIGHT', self.weight())
+        if it['container'] and into_pack and self.razor_autosearch:
+            # Razor double-clicks the bag as it lands, before the bridge has its answer: the move is done, and the
+            # bridge says the user took over (2026-12-06 17:21:24)
+            self.taken_over = f'a double-click at 17:21:{self.actions % 60:02d}'
+            raise err(423, f'the user took over ({self.taken_over}); resume when they hand the character back')
         return {'moved': True, 'item': self.item_json(it), 'messages': messages}
 
     def into_barrel(self, it):

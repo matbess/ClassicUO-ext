@@ -70,7 +70,8 @@ class Trip:
         self.full = set()         # chests the server said are full
         self.report = collections.defaultdict(list)
         self.line = {}            # stand -> steps from the depot
-        self.empties = []         # empty backpacks in his pack, for new bags
+        # empty backpacks in his pack, for new bags; kept across a stop (2026-12-06: each run took more)
+        self.empties = list(self.state.get('empties', []))
         self.trash_later = []     # empty ID wands, for the barrel
         self.bag_holder = {}      # loot bag -> the dump chest (or his pack) it's in
         self.items = {}
@@ -242,6 +243,7 @@ class Trip:
                 self.topup_put()
             if sort:
                 self.sort()
+                self.return_empties()
             if self.dests:  # what's still to go (the top-up's surplus, back where it came from) on the way out
                 self.walk_out([s for s in self.dests if self.carried(s)])
             if topup:
@@ -724,6 +726,8 @@ class Trip:
         empty = next((i for i in self.look(self.pack) if i['serial'] in self.empties), None)
         if empty is not None:
             self.empties.remove(empty['serial'])
+            self.state['empties'] = self.empties
+            self.save_state(self.state)
         elif self.site.reaches(self.w.here(), self.spot(self.spare_chest())):
             empty = self.empty_backpack()  # beside the spare backpacks chest (at the depot): one straight from it
         if empty is None:
@@ -822,6 +826,8 @@ class Trip:
                 break
             self.move(i['serial'], self.pack)
             self.empties.append(i['serial'])
+            self.state['empties'] = self.empties
+            self.save_state(self.state)
         for bag in whole + pieces:
             self.known(bag)
             if self.move(bag, self.pack) is None:
@@ -882,6 +888,15 @@ class Trip:
                         self.report['could not put away'].append(self.name_of(s) or s)
             self.scissors_back()
         self.scissors_back()
+
+    def return_empties(self):
+        """The empty backpacks he took for new bags and didn't need: back in the spare backpacks chest."""
+        left = [e for e in self.empties if self.carried(e) and not self.look(e)]
+        if left:
+            self.put_away_bags(left)
+        self.empties = []
+        self.state['empties'] = []
+        self.save_state(self.state)
 
     def put_away_bags(self, bags):
         """The emptied loot bags (and the empty bags inside them) to the spare backpacks chest, beside the depot, or
@@ -947,7 +962,6 @@ def show(report):
 def main():
     import time
     import uo
-    import razor
     import layout as layout_mod
     args = sys.argv[1:]
     sort, topup = '--sort' in args or not args, '--topup' in args
@@ -959,7 +973,9 @@ def main():
     import castle
     if not castle.inside((st['x'], st['y'])):
         sys.exit(f"Clem isn't inside the castle ({st['x']},{st['y']}): castle.py in first")
-    razor.install(uo, info)
+    # Razor's clicks are handled by the Bridge (not razor.install, which sends a move again after a click mid-move)
+    import castle_move
+    castle_move.info, castle_move.say = info, print
     log = open(os.path.join(LOGS, time.strftime('trip-%Y%m%d-%H%M.log')), 'a', encoding='utf-8')
 
     def say(text):
@@ -976,7 +992,8 @@ def main():
         with open(STATE, 'w', encoding='utf-8') as fh:
             json.dump(st, fh)
     from sorter.bridge import Bridge
-    b = Bridge(lambda m, e, **p: uo.call(info, m, e, **p), labels=uo.load_labels, say=say)
+    b = Bridge(lambda m, e, **p: uo.call(info, m, e, **p), labels=uo.load_labels, say=say,
+               razor=castle_move.razor_opened)
     layout = json.load(open(os.path.join(TOOLS, 'layout.json'), encoding='utf-8'))
     trip = Trip(b, say=say, save_label=uo.save_label, names=uo.load_names,
                 estimates={s: e.get('items', 0) for s, e in layout.items()}, state=state, save_state=save_state,

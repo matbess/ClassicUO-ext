@@ -40,6 +40,12 @@ class Bridge:
             except uo.TakenOver as e:
                 if self.razor and self.razor(params.get('serial') or self.dropped_bag):
                     self.say("Razor's AutoSearch opened a bag in his pack: not the user; carrying on")
+                    if method == 'POST' and endpoint == '/move' and params.get('to') and not params.get('amount'):
+                        # Razor clicked the bag as it landed, before the move had its answer: if it's there, the
+                        # move is done; sent again, the server says nothing and the bridge stops (2026-12-06 17:21)
+                        it = self.item(params['serial'])
+                        if it and (it.get('insideOf') or [{}])[0].get('serial') == params['to']:
+                            return {'moved': True, 'messages': [], 'razor': True}
                     continue
                 raise UserHas(f'the user took Clem over ({e.message}); nothing more is sent to him')
             except uo.BridgeError as e:

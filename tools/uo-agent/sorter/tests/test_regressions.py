@@ -12,9 +12,19 @@ INTAKE = sorted(s for s, e in PLAN.items() if e['what'] == 'intake (east)')
 MAIN_REAGENTS = next(s for s, e in PLAN.items() if e['what'] == 'reagents' and e['side'] == 'east')
 
 
+def razor_for(castle):
+    """The live check (castle_move.razor_opened) in the test castle: a double-click takeover is Razor's; resume."""
+    def razor(serial):
+        if (castle.taken_over or '').startswith('a double-click'):
+            castle.post_resume()
+            return True
+        return False
+    return razor
+
+
 def trip_for(castle, state=None):
     names = lambda: {s: i['name'] for s, i in castle.items.items() if i.get('name')}  # noqa: E731
-    bridge = Bridge(castle.call, labels=lambda: castle.labels, say=lambda t: None)
+    bridge = Bridge(castle.call, labels=lambda: castle.labels, say=lambda t: None, razor=razor_for(castle))
     return Trip(bridge, site=castle.site, say=lambda t: None, names=names, state=state,
                 save_label=lambda s, t: castle.labels.__setitem__(s, t))
 
@@ -156,6 +166,30 @@ class TestWhereHeStarts(unittest.TestCase):
         self.assertEqual(c.where(world.SCISSORS), c.me['pack'])
         self.assertNotIn('no scissors in the tools chest: the cloth and leather wait', report.get('tell the user', []))
         assert_done(self, c, report)
+
+
+class TestRazor(unittest.TestCase):
+    def test_a_bag_opened_by_razor_as_it_lands_is_not_dropped_again(self):
+        # 2026-12-06 17:21: Razor opened each backpack as it landed in his pack, before the move had its answer; the
+        # move was sent again, the server said nothing to the second drop, and the trip stopped as if it went quiet
+        c = world.build()
+        c.razor_autosearch = True
+        report = trip_for(c).run(sort=True)
+        assert_done(self, c, report)
+
+    def test_a_second_run_uses_the_empty_backpacks_already_in_his_pack(self):
+        # 2026-12-06: each run after a stop took more spare backpacks, and the ones from before stayed in his pack
+        c = world.build()
+        state = {}
+        c.faults.append((200, 'quiet', 'no answer after dropping 0x40765064'))
+        with self.assertRaises(Stop):
+            trip_for(c, state).run(sort=True)
+        c.halted = None
+        report = trip_for(c, state).run(sort=True)
+        assert_done(self, c, report)
+        empty = [i for i in c.children(c.me['pack']) if i['graphic'] in ('0x0E75', '0x09B2') and not c.children(i['serial'])
+                 and i['serial'] != world.LOOT_BAG]
+        self.assertEqual(empty, [])
 
 
 class TestTheUsersLootBag(unittest.TestCase):
