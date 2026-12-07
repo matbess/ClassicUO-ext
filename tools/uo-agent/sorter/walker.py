@@ -85,12 +85,13 @@ class Walker:
                     if self.here()[:2] != leg.end:
                         raise Stop(f"stuck on the stairs going {what} at {self.here()[:2]} (next {leg.end})")
                 continue
-            if S.TABLE_GAP & {t[:2] for t in leg.tiles}:
-                # the gap past the tables: a step at a time (the client's path-finder won't ride it, 2026-12-06)
+            if S.TABLE_GAP & {t[:2] for t in leg.tiles} or {leg.tiles[0][:2], leg.tiles[-1][:2]} & S.STAIR_ENDS:
+                # a step at a time: the gap past the tables (the client's path-finder won't ride it, 2026-12-06), and
+                # off or onto the stairs' ends (a ride from the top of the west stairs went back down, 2026-12-07)
                 for t in leg.tiles[1:]:
                     self.bridge.walk(t[0], t[1], 0)
                     if self.here()[:2] != tuple(t[:2]):
-                        raise Stop(f"could not step onto {t[0]},{t[1]} past the table going {what}: he is at "
+                        raise Stop(f"could not step onto {t[0]},{t[1]} going {what}: he is at "
                                    f"{self.here()[0]},{self.here()[1]}")
                 continue
             if S.cheb(here, leg.end) == 1:

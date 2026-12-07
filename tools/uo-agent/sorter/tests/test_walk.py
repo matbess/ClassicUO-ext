@@ -30,6 +30,15 @@ class TestWalking(unittest.TestCase):
         # 2026-12-06: a ride through the gap past the tables went nowhere, 60 times over: a step at a time there
         self.assertEqual(castle.events('TABLE GAP'), [])
 
+    def test_up_the_west_stairs_and_off_them(self):
+        # 2026-12-07 12:26: at the top of the west stairs a ride east took him back down beside the top step,
+        # three times over ("keeps coming back to 921,2323"); off the stairs' ends he steps
+        castle, bridge, w = setup(loot=False)
+        w.go((925, 2327, 'g'))
+        w.go(S.PARK)
+        self.assertEqual(castle.here(), S.PARK)
+        self.assertEqual(castle.events('STAIRS RIDE'), [])
+
     def test_the_table_is_locked_from_in_front_as_he_passes(self):
         # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE. Don't go to the great hall and then back"
         castle, bridge, w = setup(loot=False)

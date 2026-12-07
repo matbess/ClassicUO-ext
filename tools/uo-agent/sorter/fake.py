@@ -294,7 +294,7 @@ class FakeCastle:
         pack = self.items[self.me['pack']]
         return {'bridge': 15, 'halted': self.halted, 'takenOver': self.taken_over,
                 'character': self.me['character'], 'serial': self.me['serial'], 'map': 0,
-                'x': self.me['x'], 'y': self.me['y'] + self.stairs_drift(), 'z': self.me['z'], 'hits': 100, 'hitsMax': 100,
+                'x': self.me['x'] + getattr(self, 'west_drift', 0), 'y': self.me['y'] + self.stairs_drift(), 'z': self.me['z'], 'hits': 100, 'hitsMax': 100,
                 'mana': self.me['mana'], 'manaMax': 100, 'weight': self.weight(), 'weightMax': self.me['weightMax'],
                 'mounted': True, 'targeting': bool(self.targeting), 'holding': None,
                 'backpack': dict(self.item_json(pack), items=len(self.children(pack['serial']))),
@@ -381,6 +381,7 @@ class FakeCastle:
     # ---- walking ----
     def step_to(self, node):
         self.me['x'], self.me['y'], self.me['f'] = node
+        self.west_drift = 0
         if node[2] == 's':
             for st in S.STAIRS:
                 if node[:2] in st['tiles']:
@@ -455,6 +456,14 @@ class FakeCastle:
             raise err(400, 'give 1 to 200 waypoints as path=x,y;x,y;...')
         self.note('travel', pts)
         end = pts[-1]
+        # a ride from the top of the west stairs: the client takes him down onto the stairs beside the top step and
+        # stops (2026-12-07 12:26: from 921,2322 z26, a ride to 923,2322 ended at 922,2323 z23, three times over)
+        if (self.me['x'], self.me['y'], self.me['f']) == (S.STAIRS[1]['tiles'][-1] + ('u',)):
+            self.step_to(S.STAIRS[1]['tiles'][-2] + ('s',))
+            self.west_drift = 1
+            self.note('STAIRS RIDE', pts)
+            return {'arrived': False, 'x': self.me['x'] + 1, 'y': self.me['y'], 'z': self.me['z'], 'reached': 0,
+                    'stopped': 'no progress'}
         # the real client's path-finder won't ride through the gap past the tables (2026-12-06): he takes a step off
         # to the side and the ride stops
         here, line = self.here(), []

@@ -24,6 +24,9 @@ STAIRS = [{'name': 'the great hall stairs', 'tiles': [(933, 2333), (932, 2332), 
                                                        (928, 2332)]},
           {'name': 'the west stairs', 'tiles': [(921, 2327), (921, 2326), (921, 2325), (921, 2324), (921, 2323),
                                                  (921, 2322)]}]  # bottom (ground) first, top (upper) last
+# the stairs' ends: a ride starting or ending there may take him onto the stairs (2026-12-07 12:26: from the top of
+# the west stairs a ride east ended beside the top step, at z 23), so legs there are stepped a tile at a time
+STAIR_ENDS = {t for s in STAIRS for t in (s['tiles'][0], s['tiles'][-1])}
 # the user's routes from the great hall to the south-east (castle_site.ROUTE, recorded 2026-11-19): every tile on them
 # is walkable on its floor, whatever the map says about the stairs' landings
 ROUTE = [(934, 2338, 6), (933, 2338, 6), (933, 2333, 6), (928, 2332, 26), (928, 2336, 26), (923, 2336, 26),
