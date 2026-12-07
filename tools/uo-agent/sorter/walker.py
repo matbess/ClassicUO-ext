@@ -35,9 +35,14 @@ class Walker:
     def here(self):
         st = self.bridge.status()
         x, y, z = st['x'], st['y'], st['z']
-        for s in S.STAIRS:
-            if (x, y) in s['tiles'][1:-1] and 6 < z < 26:
-                return (x, y, 's')
+        if 6 < z < 26:
+            # on the stairs: the great hall stairs are two tiles wide, and the client may put him on the row beside
+            # the one the map has (2026-12-06 17:45: 929,2333 at z 23); the step he's on is the nearest one
+            for s in S.STAIRS:
+                near = [t for t in s['tiles'][1:-1] if S.cheb(t, (x, y)) <= 1 and (t[0] == x or t[1] == y)]
+                if near:
+                    t = min(near, key=lambda t: (S.cheb(t, (x, y)), t != (x, y)))
+                    return (t[0], t[1], 's')
         return (x, y, S.floor_of(z))
 
     def is_behind(self, node=None):

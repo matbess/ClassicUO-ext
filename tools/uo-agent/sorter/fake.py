@@ -285,11 +285,16 @@ class FakeCastle:
                        knownItems=len(self.children(it['serial'])) if it['serial'] in self.known else 0)
         return out
 
+    def stairs_drift(self):
+        """The great hall stairs are two tiles wide (y 2332 and 2333): stepping along them, the client may put him
+        on the south row (2026-12-06 17:45: at 929,2333 at z 23, and the way on was planned as if on the floor)."""
+        return 1 if self.me['f'] == 's' and 929 <= self.me['x'] <= 932 and self.me['y'] == 2332 else 0
+
     def get_status(self):
         pack = self.items[self.me['pack']]
         return {'bridge': 15, 'halted': self.halted, 'takenOver': self.taken_over,
                 'character': self.me['character'], 'serial': self.me['serial'], 'map': 0,
-                'x': self.me['x'], 'y': self.me['y'], 'z': self.me['z'], 'hits': 100, 'hitsMax': 100,
+                'x': self.me['x'], 'y': self.me['y'] + self.stairs_drift(), 'z': self.me['z'], 'hits': 100, 'hitsMax': 100,
                 'mana': self.me['mana'], 'manaMax': 100, 'weight': self.weight(), 'weightMax': self.me['weightMax'],
                 'mounted': True, 'targeting': bool(self.targeting), 'holding': None,
                 'backpack': dict(self.item_json(pack), items=len(self.children(pack['serial']))),
