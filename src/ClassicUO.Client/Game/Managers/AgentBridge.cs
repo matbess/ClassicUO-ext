@@ -3873,6 +3873,9 @@ namespace ClassicUO.Game.Managers
                 {
                     LogAction($"skill lock {_world.Player.Skills[id].Name} {lockName}", 0);
                     GameActions.ChangeSkillLockStatus((ushort)id, (byte)state);
+                    // this server doesn't send the change back: set it here, as the client's own skill gump does
+                    // (bridge 17 answered "set": false, TINKERING.md)
+                    _world.Player.Skills[id].Lock = state;
 
                     return 0;
                 }
