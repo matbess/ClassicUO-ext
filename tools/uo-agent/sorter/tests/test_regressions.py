@@ -168,6 +168,19 @@ class TestWhereHeStarts(unittest.TestCase):
         assert_done(self, c, report)
 
 
+class TestStacking(unittest.TestCase):
+    def test_a_scroll_into_his_pack_beside_a_pile_of_its_kind(self):
+        # 2026-12-06 17:21 and 17:28: Ginseng and a Weaken Scroll into his pack, where a pile of each lay already; the
+        # server stacked them and the bridge stopped with no answer
+        c = world.build()
+        for gr, t in (('0x1F34', 'Weaken Scroll'), ('0x1F31', 'Heal Scroll'), ('0x0F85', 'Ginseng'),
+                      ('0x1F4A', 'Lightning Scroll'), ('0x0F7A', 'Black Pearl')):
+            c.add({'graphic': gr, 'type': t, 'amount': 1, 'weight': 0.1, 'stackable': True}, parent=c.me['pack'])
+            c.add({'graphic': gr, 'type': t, 'amount': 3, 'weight': 0.1, 'stackable': True}, parent=INTAKE[0])
+        report = trip_for(c).run(sort=True)
+        assert_done(self, c, report)
+
+
 class TestRazor(unittest.TestCase):
     def test_a_bag_opened_by_razor_as_it_lands_is_not_dropped_again(self):
         # 2026-12-06 17:21: Razor opened each backpack as it landed in his pack, before the move had its answer; the

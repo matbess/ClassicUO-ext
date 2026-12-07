@@ -558,6 +558,18 @@ class FakeCastle:
         into_pack = dest is not None and (dest['serial'] == self.me['pack'] or self.carried(dest['serial']))
         if dest is not None and dest['serial'] == S.BARREL:
             return self.into_barrel(it)
+        if target['container'] and x is None and it['stackable']:
+            pile = next((c for c in self.children(to) if c['serial'] != serial and not c['container'] and
+                         c['graphic'] == it['graphic'] and c['hue'] == it['hue'] and c['stackable']), None)
+            if pile:
+                # dropped with no spot, the server stacks it onto a pile of its kind there and the dropped one is
+                # gone: the bridge has no answer for it and stops as if the server went quiet (2026-12-06 17:28:34,
+                # a Weaken Scroll into his pack)
+                pile['amount'] += it['amount']
+                self.delete(serial)
+                self.note('merge', serial, pile['serial'])
+                self.halted = f'no answer after dropping {serial}'
+                raise err(423, f'stopped because the server went quiet ({self.halted})')
         if dest is not None:
             adding = 0 if stack else 1 + (self.count_in(serial) if it['container'] else 0)
             if self.count_in(dest['serial']) + adding > LIMIT and not into_pack:

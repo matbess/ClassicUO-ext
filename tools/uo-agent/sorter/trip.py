@@ -35,6 +35,7 @@ SIDE = 'east'
 LIMIT = 125
 SECURE_STONES = 395
 SPARES = '0x4049D6B8'          # the spare ID wands pouch, in the supplies chest
+DROP_SPOT = (90, 120)          # inside a backpack's, a bag's and a chest's gump alike
 USER_LOOT_BAG = '0x409167C6'   # the user's loot bag: stays in Clem's pack, emptied (the user, 2026-11-24)
 KEEP_IN_PACK = {'0x4084BB01'}  # Clem's own hatchet (tools_room.KEEP)
 WAND_LOW = 30                  # fewer charges than this in his hand: a spare comes along on the way in
@@ -419,6 +420,10 @@ class Trip:
 
     # ---- moves ----
     def move(self, serial, to, x=None, y=None, amount=None):
+        if x is None and to != S.BARREL and self.is_container(to):
+            # always a spot: dropped with none, the server stacks a scroll or reagent onto a pile of its kind
+            # there, the dropped one is gone, and the bridge stops with no answer (2026-12-06 17:21, 17:28)
+            x, y = DROP_SPOT
         r = self.b.move(serial, to, x, y, amount, barrel=S.BARREL)
         if not r.get('moved'):
             text = self.b.texts(r)
@@ -426,6 +431,12 @@ class Trip:
                 return None
             raise Stop(f'{serial} did not go into {to}: {text or "no reason given"}')
         return r
+
+    def is_container(self, serial):
+        if serial == self.pack or serial in PLAN or serial in self.seen or serial in self.empties:
+            return True
+        it = self.items.get(serial) or (self.b.item(serial) or {}).get('item') or {}
+        return I.kind(it) == 'container' if it else False
 
     def pick(self, serial, amount=None):
         """Into his pack, if he can carry it: never over his maximum (2026-11-26: 415/390)."""
