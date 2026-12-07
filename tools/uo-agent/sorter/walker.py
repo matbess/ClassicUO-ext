@@ -60,8 +60,12 @@ class Walker:
         ride stops a tile short of its last point, and the next leg starts from there (no step spent on that tile).
         Only the last one is made exact, unless `accept(here)` says where he is will do (still in reach)."""
         goal = (goal[0], goal[1], goal[2] if len(goal) > 2 else 'g')
+        tries = {}
         for _ in range(60):
             here = self.here()
+            tries[here] = tries.get(here, 0) + 1
+            if tries[here] > 3:  # going round in circles (2026-12-06: back and forth by the tables 60 times)
+                raise Stop(f"the way {what} keeps coming back to {here[0]},{here[1]}")
             if here == goal or accept and here[2] == goal[2] and S.cheb(here, goal) <= 1 and accept(here):
                 return
             legs = self.site.way(here, goal, self.blocked())
@@ -75,6 +79,14 @@ class Walker:
                     self.bridge.walk(leg.end[0], leg.end[1], 0)
                     if self.here()[:2] != leg.end:
                         raise Stop(f"stuck on the stairs going {what} at {self.here()[:2]} (next {leg.end})")
+                continue
+            if S.TABLE_GAP & {t[:2] for t in leg.tiles}:
+                # the gap past the tables: a step at a time (the client's path-finder won't ride it, 2026-12-06)
+                for t in leg.tiles[1:]:
+                    self.bridge.walk(t[0], t[1], 0)
+                    if self.here()[:2] != tuple(t[:2]):
+                        raise Stop(f"could not step onto {t[0]},{t[1]} past the table going {what}: he is at "
+                                   f"{self.here()[0]},{self.here()[1]}")
                 continue
             if S.cheb(here, leg.end) == 1:
                 # one tile: a plain step (a ride to its last point stops a tile short, so it wouldn't move)

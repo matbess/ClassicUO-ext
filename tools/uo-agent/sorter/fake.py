@@ -449,6 +449,24 @@ class FakeCastle:
             raise err(400, 'give 1 to 200 waypoints as path=x,y;x,y;...')
         self.note('travel', pts)
         end = pts[-1]
+        # the real client's path-finder won't ride through the gap past the tables (2026-12-06): he takes a step off
+        # to the side and the ride stops
+        here, line = self.here(), []
+        for p in pts:
+            try:
+                line += S.line(here[:2], p)
+            except ValueError:  # not straight: the gap only if it ends in it
+                line.append(p)
+            here = p
+        if S.TABLE_GAP & set(line):
+            h = self.here()
+            blocked = self.blocked()
+            off = next((n for n in self.site.neighbours((h[0], h[1], self.me["f"]), blocked) if n[:2] not in S.TABLE_GAP and n[1] != h[1]), None)
+            if off:
+                self.me['x'], self.me['y'] = off[0], off[1]
+            self.note('TABLE GAP', pts)
+            return {'arrived': False, 'x': self.me['x'], 'y': self.me['y'], 'z': self.me['z'], 'reached': 0,
+                    'stopped': 'no progress'}
         best, since = S.cheb(self.here(), end), 0.0
         stopped = None
         reached = 0

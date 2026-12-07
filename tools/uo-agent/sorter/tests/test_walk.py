@@ -27,6 +27,8 @@ class TestWalking(unittest.TestCase):
         self.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
         self.assertTrue(castle.items[S.TABLE_OTHER]['locked'])
         self.assertEqual(castle.events('PATHFINDER'), [], 'every hop should be a straight line he can walk')
+        # 2026-12-06: a ride through the gap past the tables went nowhere, 60 times over: a step at a time there
+        self.assertEqual(castle.events('TABLE GAP'), [])
 
     def test_the_table_is_locked_from_in_front_as_he_passes(self):
         # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE. Don't go to the great hall and then back"

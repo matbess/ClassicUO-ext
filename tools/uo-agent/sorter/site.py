@@ -38,6 +38,9 @@ TABLE_HOME, TABLE_ASIDE = (943, 2323), (942, 2324)
 TABLE_FRONT, TABLE_BEHIND = (941, 2323), (944, 2323)  # where he works it from (castle.TABLE_STAND, _BEHIND)
 PARK = (933, 2336)              # the middle of the great hall (the user, 2026-11-20)
 DEPOT = (939, 2349)             # at the dump chests: reaches them, the 938-941 columns (gold, gems, spare backpacks)
+# the gap past the tables: the client's path-finder won't ride through it (2026-12-06: a /travel from 941,2323 to
+# 944,2323 with the table aside went to 941,2324 and stopped, "no progress", 60 times over); a step at a time works
+TABLE_GAP = {(942, 2323), (943, 2323)}
 BARREL = '0x409003B4'           # the trash barrel by Icepick's forge square (the user, 2026-12-05: "yes, use that barrel
 #                                  for trash"; the one at 949,2322 is gone)
 BARREL_AT = (948, 2324)
