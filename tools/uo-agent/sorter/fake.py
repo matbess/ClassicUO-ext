@@ -666,14 +666,16 @@ class FakeCastle:
             raise err(409, 'both must be in his pack')
         made = tgt.get('cuts_into')
         t = tgt['type'].lower()
-        if not made and (t.startswith(('leather', 'studded')) or tgt['graphic'] in ('0x1078', '0x1079')):
+        if re.search(r"\b(robe|wizard's hat)\b", t):
+            made = None  # 2026-12-06 17:35: "Scissors cannot be used on that to produce anything." (a robe, a wizard's hat)
+        elif not made and (t.startswith(('leather', 'studded')) or tgt['graphic'] in ('0x1078', '0x1079')):
             made = {'graphic': '0x1081', 'type': 'cut up leather', 'amount': max(1, tgt['amount'] * 4), 'weight': 1}
         elif not made and re.search(r'\b(hat|cap|robe|shirt|tunic|doublet|skirt|kilt|pants|cloak|dress|sash|apron|'
                                     r'surcoat|bandana|bonnet)\b', t):
             made = {'graphic': '0x1766', 'type': 'cut cloth', 'amount': 8, 'weight': 0.1}
         if not made:
-            self.say("Scissors can not be used on that to produce anything.")
-            return {'targeted': True, 'messages': [{'text': 'Scissors can not be used on that.'}]}
+            self.say("Scissors cannot be used on that to produce anything.")
+            return {'targeted': True, 'messages': [{'text': 'Scissors cannot be used on that to produce anything.'}]}
         self.delete(tgt['serial'])
         self.add(dict(made, stackable=True), parent=self.me['pack'])
         self.note('cut', tgt['serial'])

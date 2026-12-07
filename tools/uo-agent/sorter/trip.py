@@ -687,9 +687,16 @@ class Trip:
             self.move(pair['serial'], self.pack)
             self.scissors = (pair['serial'], tools, pair.get('x'), pair.get('y'))
         before = {i['serial'] for i in self.look(self.pack)}
+        last = max((m.get('id', 0) for m in self.b.messages()), default=0)
         r = self.b.use(self.scissors[0], serial)
         if not r.get('targeted'):
             raise Stop(f'the scissors on {serial}: {self.b.texts(r)}')
+        said = (self.b.texts(r) + ' ' + ' '.join(m['text'] for m in self.b.messages() if m.get('id', 0) > last)).lower()
+        if 'cannot be used on that' in said or 'can not be used on that' in said:
+            # 2026-12-06: a robe and a wizard's hat can't be cut here; they were taken for cut and left in his pack
+            self.dests[serial] = ('chest', 'needs your decision')
+            self.tell(f"{self.name_of(serial) or serial} can't be cut: in \"needs your decision\"")
+            return False
         self.say(f'cut {self.name_of(serial) or serial}')
         self.items.pop(serial, None)
         for i in self.look(self.pack):

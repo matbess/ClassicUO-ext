@@ -84,6 +84,8 @@ class TestASort(unittest.TestCase):
             ok = kind and top in castle_site.targets(kind, 'east') or d[0] == 'trash' and top == S.BARREL
             if d[0] == 'limit':
                 ok = ok or top in castle_site.targets('smelting', 'east')
+            if d[0] == 'cut':  # what the scissors can't cut (a robe, a wizard's hat: 2026-12-06) goes to the user
+                ok = ok or top in castle_site.targets('needs your decision', 'east')
             if d[0] == 'backpacks' and s == world.LOOT_BAG:
                 ok = c.carried(s)
             if not ok:
