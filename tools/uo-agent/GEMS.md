@@ -216,6 +216,15 @@ whether or not there are any gems left over, you just put them back in The Vault
 
 The whole job from inside the tower: `gems.py fetch`, then `gems.py sell` (which ends with the cleanup).
 
+**The first castle tour (2026-12-07 19:04-19:52)**: 291 gems (both bags and the loose ones, the marker tourmaline left
+in the chest). Every jeweler had about 2,000 gold after the trick and nothing before it: Aubrey (Britain 2) 21,
+Amos (Jhelom) 21, Karlenne (Trinsic) 27, Maria (Magincia) 32, Abella (Nujel'm) 33, about 1,990 gold each, 11,955
+in all; Vesper's Lamar none (the door). Britain 1: a player (Hardrock Hammond, standing 7 tiles off) twice, then its
+spot blocked three times, so he came home by the courtyard rune with 157 gems. The user took him over as he opened the
+north door (19:14:52), sold to the last jewelers themselves and brought him back in; `gems.py cleanup` (after their
+"Please return the book and gem bag now") put the bag (75 gems left) on its spot, the book and the rune in their
+chest. Home by the courtyard rune and the north door worked on the first try.
+
 ## Next
 
 - Vesper's jeweler: the door at 2875,719 (its serial into his rules' doors, then a way in like Marnie's).
