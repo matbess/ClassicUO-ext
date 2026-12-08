@@ -31,7 +31,7 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
    | Carpentry to 100 | Icepick | `CARPENTRY.md` | `carp.py`, `chests.py` |
    | Blacksmithing, smelting vault junk | Icepick | `SMITHING.md` | `smith.py`, `vault.py` |
    | Cartography, map vendor trips | Clem | `CARTO.md` | `carto.py`, `trips.py`, `drawing.py` |
-   | Selling gems to jewelers | Clem | `GEMS.md` | `gems.py` |
+   | Selling gems to jewelers (from the castle since 2026-12-07) | Clem | `GEMS.md` ("In the castle") | `gems.py` |
    | Fighting, the tower's front door | Clem | `COMBAT.md` | `fight.py`, `door.py`, `restock.py` |
    | Healing on a ghost | Burgers | `HEALING.md` | `heal.py` |
    | Cooking fish steaks for Intelligence | Icepick | `COOKING.md` | `cook.py` |

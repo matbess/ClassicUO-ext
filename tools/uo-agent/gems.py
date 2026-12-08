@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Clem sells the gems (GEMS.md; the user, 2026-11-09). This is every trip's first phase, getting ready, as the user
-laid it out; every step is logged to ~/claude/uo-agent-work/gems/gems.log.
+"""Clem sells the gems (GEMS.md; the user, 2026-11-09). Every step is logged to ~/claude/uo-agent-work/gems/gems.log.
 
-  python3 -I gems.py fetch [--resume]     from anywhere inside the tower:
+In the castle (the user, 2026-12-07; GEMS.md "In the castle"), which is home now:
+  python3 -I gems.py fetch [--resume]     from inside the castle: behind the user's table to the depot (939,2349), the
+                                          gem bag from my vault 939 floor (its loose marker into it first), the Gems
+                                          runebook and the courtyard rune from the user's chest (938 top), reagents;
+                                          out, the table locked down, parked in the great hall
+  python3 -I gems.py sell [--jewelers N]  the jewelers as below; home by the courtyard rune to the north yard and the
+                                          north door; at the end the gold into 941 top and the bag, book and rune back
+  python3 -I gems.py cleanup              only that last step
+
+The tower (until 2026-11-19; kept for reference and for shovels.py, which uses the runebook helpers):
+
+  (tower) fetch                           from anywhere inside the tower:
     1. up to the second floor and into the vault (the locked door 0x408AEA59 at 1757,1412; its key ring 0x404099E0
        hangs in the bag room at 1756,1410): unlock, open, into the doorway, lock, in, close (as Icepick goes in,
        SMITHING.md);
@@ -50,6 +60,7 @@ import door  # noqa: E402
 import fight  # noqa: E402
 import restock  # noqa: E402
 import trips  # noqa: E402
+import castle  # noqa: E402
 
 CHAR = 'Clem'
 WORK = os.path.expanduser('~/claude/uo-agent-work/gems')
@@ -284,14 +295,16 @@ def out_of_vault():
 
 # ---- the gems ----
 
-def take_gem_bag(state):
-    """The loose gem into the gem bag (onto its stack), then the bag into his pack. Returns the bag's serial."""
-    call('POST', '/walk', to=GEMS_CHEST, distance=1, run=1)
-    spot = uo.on_floor(info, GEMS_CHEST)
+def take_gem_bag(state, chest=GEMS_CHEST):
+    """The loose gem into the gem bag (onto its stack), then the bag into his pack. Returns the bag's serial. In the
+    castle (chest given) he's at the depot already, in reach."""
+    if chest == GEMS_CHEST:
+        call('POST', '/walk', to=GEMS_CHEST, distance=1, run=1)
+    spot = uo.on_floor(info, chest)
     if not spot or spot['distance'] > carto.REACH:
         raise Stop(f'could not get within reach of the gems chest: {spot}')
-    call('POST', '/open', serial=GEMS_CHEST)
-    items = call('GET', '/contents', serial=GEMS_CHEST, depth=1)['items']
+    call('POST', '/open', serial=chest)
+    items = call('GET', '/contents', serial=chest, depth=1)['items']
     bags = [i for i in items if i.get('container')]
     loose = [i for i in items if not i.get('container')]
     say('gems chest: ' + ', '.join(f"{i['serial']} {kind(i) or i['graphic']}" + (f" x{i['amount']}" if i.get('amount') else '')
@@ -316,7 +329,7 @@ def take_gem_bag(state):
             raise Stop(f"the loose {kind(g)} {g['serial']} didn't go into the gem bag: {r}")
         say(f"the loose {kind(g) or g['graphic']} ({g.get('amount') or 1}) into the gem bag" +
             (f" onto its stack {to}" if same else ''))
-    call('POST', '/close', serial=GEMS_CHEST)
+    call('POST', '/close', serial=chest)
     trips.pick_up(bag)  # gets past Razor's auto-search of a bag landing in his pack
     if not trips.in_pack(bag):
         raise Stop(f'the gem bag {bag} is not in his pack')
@@ -969,20 +982,23 @@ def sell(state, limit=None):
     trips.VENDOR = VENDORS
     v = load_vendors()
     st = status()
-    if gems_carried() == 0 and trips.inside(st):
+    if gems_carried() == 0 and home_inside(st):
         raise Stop('no gems in his pack (gems.py fetch first)')
-    home = tower_rune()
+    book, home = kit_in_pack(state)
+    if not (book and home):
+        raise Stop(f'the Gems runebook ({book}) or the courtyard rune ({home}) is not in his pack (gems.py fetch first)')
+    state['runebook'] = book
     g = open_book(state)
     entries = book_entries(g)
     close_book(g)
     say('the Gems runebook: ' + ', '.join(f"{e['name']} {e['spot']}" for e in entries) + f'; home: {home}')
     # handed back in town (the user took over at a jeweler): carry on from there, no Recall to it
     start_here = None
-    if not trips.inside(st):
+    if not home_inside(st):
         start_here = next((e for e in entries if e.get('spot') and max(abs(st['x'] - e['spot'][0]),
                                                                       abs(st['y'] - e['spot'][1])) <= LANDING_SLACK), None)
         if not start_here:
-            raise Stop(f"he is neither inside the tower nor at a jeweler in the book ({st['x']},{st['y']},{st['z']})")
+            raise Stop(f"he is neither inside the castle nor at a jeweler in the book ({st['x']},{st['y']},{st['z']})")
         say(f"starting in town, at {start_here['name']} ({st['x']},{st['y']},{st['z']})")
     tour = state.get('tour') or {'started': time.strftime('%Y-%m-%d %H:%M:%S'), 'done': [], 'gold0': trips.gold_carried(),
                                  'gems0': gems_carried()}
@@ -997,7 +1013,7 @@ def sell(state, limit=None):
         if not todo or (gems_carried() == 0 and not start_here) or stopping['flag']:
             break
         if not start_here:
-            trips.ready_to_leave()
+            ready_to_leave_castle()
         _, items = trips.pack_list()
         say(f"--- off to sell: {gems_carried()} gems, {trips.gold_carried()} gold, {trips.count_items(items)} items, "
             f"mana {status()['mana']}; jewelers to go: {', '.join(e['name'] for e in todo)}")
@@ -1023,7 +1039,7 @@ def sell(state, limit=None):
                     except LeaveTown:
                         if away:
                             raise
-                        raise Stop(f'could not Recall to {entry["name"]} from the tower')
+                        raise Stop(f'could not Recall to {entry["name"]} from the castle')
                 away, me = True, st['serial']
                 here['entry'] = entry
                 check_town(v, me)
@@ -1067,9 +1083,9 @@ def sell(state, limit=None):
                 call('POST', '/shop', close=1)
             except uo.BridgeError:
                 pass
-            trips.home_and_in()
+            castle_home()
         if gold_run:
-            deposit_gold(tour)
+            gold_run_castle(tour)
             save_state(state)
             tour['gold_runs'] = tour.get('gold_runs', 0) + 1
             if tour['gold_runs'] > GOLD_RUNS:
@@ -1090,17 +1106,331 @@ def sell(state, limit=None):
             if st.get('takenOver') or st.get('halted'):
                 raise Stop(st.get('takenOver') or st.get('halted'))
             time.sleep(10)
-    deposit_gold(tour)  # the gold goes into the chest by the forge at the end too
-    gold, left = trips.gold_carried() + tour.get('deposited', 0), gems_carried()
+    left = gems_carried()
+    # the gold into the gold chest, the gem bag, the runebook and the courtyard rune back where they came from, gems
+    # left or not (the user), in one walk behind the table; parked in the great hall
+    cleanup_castle(state, tour)
+    gold = trips.gold_carried() + tour.get('deposited', 0)
     say(f"=== tour over: sold {tour['gems0'] - left} of {tour['gems0']} gems for {gold - tour['gold0']} gold "
-        f"({tour.get('deposited', 0)} put in the chest by the forge); "
+        f"({tour.get('deposited', 0)} put in the gold chest); "
         f"{left} gems left; jewelers visited: {', '.join(e['name'] for e in entries if e['slot'] in tour['done'])}")
     if not stopping['flag'] or not left:
         state.pop('tour', None)
         save_state(state)
     st = status()
     say(f"parked at {st['x']},{st['y']},{st['z']}, health {st['hits']}/{st['hitsMax']}, mana {st['mana']}")
-    cleanup(state)  # the runebook and the gem bag back where they came from, gems left or not (the user)
+
+
+# ---- the castle (the user, 2026-12-07) ----
+# "I live in a castle now, not the tower anymore, but I want you to sell gems the same way still. The safe zone of the
+# castle is in the throne room / great hall. The Gem runebook is in my personal chest, along with a recall rune that can
+# be used to come back to the castle courtyard (always return it to the chest) at the end of a run."
+# The sorting session (2026-12-07): the gem bag is the one bag in my vault 939 floor, its marker (a tourmaline) loose
+# in the chest under it; gold goes into the first gold chest, 941 top, onto a pile when there is one; both chests, and
+# the user's chest (938 top), are in reach from the depot (939,2349) behind the user's table, reached with the sorter's
+# Walker (enter: the table aside; leave: the table back, locked down, and parked in the great hall).
+
+CASTLE_GEMS_CHEST = '0x406E7AA0'  # my vault 939 floor: the gem bag, its marker loose under it
+CASTLE_GOLD_CHEST = '0x406E34E8'  # my vault 941 top: the sorter's first gold chest
+USER_CHEST = '0x406E70A6'         # 938 top, the user's personal secure chest by the window: the Gems runebook, the rune
+# the courtyard ("skara") rune, by serial (SHOVELS.md: its name was wiped by a second Mark; 0x408E20F9 "Skara" is the
+# castle FRONT, among the creatures). It lands him in the north yard at 935,2328; in by the north door (as shovels.py).
+SKARA_RUNE = '0x406EAA74'
+NORTH_YARD = (930, 2326, 941, 2331)
+NORTH_DOOR, NORTH_KEY = '0x40913575', '0x408CB8EB'
+NORTH_SHUT, NORTH_OUT, NORTH_IN = (935, 2325), (935, 2327), (935, 2324)
+CASTLE_FRONT = (929, 2351, 941, 2362)
+RUNEBOOK_GRAPHICS = {0x0EFA, 0x22C5}
+RUNE_GRAPHICS = {0x1F14, 0x1F15, 0x1F16, 0x1F17}
+W = {}
+
+
+def walker():
+    """The sorter's castle walker (sorter v2) over Clem's bridge, made once."""
+    if 'w' not in W:
+        import castle_move
+        from sorter.bridge import Bridge
+        from sorter.walker import Walker
+        from sorter import site as S
+        castle_move.info, castle_move.say = info, say
+        b = Bridge(lambda m, e, **p: uo.call(info, m, e, **p), labels=uo.load_labels, say=say,
+                   razor=castle_move.razor_opened)
+        W['w'], W['S'] = Walker(b, S.Site(), say), S
+    return W['w']
+
+
+def walking(fn, *args):
+    """A walker step: its stops become ours."""
+    from sorter.bridge import Stop as WalkStop
+    try:
+        return fn(*args)
+    except WalkStop as e:
+        raise Stop(f'walking in the castle: {e}')
+
+
+def in_north_yard(st):
+    x1, y1, x2, y2 = NORTH_YARD
+    return x1 <= st['x'] <= x2 and y1 <= st['y'] <= y2 and st['z'] < 4
+
+
+def home_inside(st):
+    """Inside the castle, behind its doors (the north yard is outside the north door)."""
+    import castle
+    return castle.inside((st['x'], st['y'])) and not in_north_yard(st)
+
+
+def taken():
+    st = uo.call(info, 'GET', '/status')
+    return st.get('takenOver') or st.get('halted')
+
+
+def to_vault():
+    """Past the user's table (moved aside) to the depot, 939,2349: the gems chest, the gold chest and the user's
+    chest all in reach."""
+    w = walker()
+    walking(w.enter)
+    walking(w.go, W['S'].DEPOT, "to the user's vault")
+
+
+def leave_vault():
+    """Out past the table, the table back and locked down as he passes it, parked in the great hall (933,2336)."""
+    walking(walker().leave)
+
+
+def in_vault_do(fn, *args):
+    """fn behind the user's table; he always comes out again, the table locked (unless the user has him)."""
+    to_vault()
+    try:
+        out = fn(*args)
+    except BaseException:
+        if not taken():
+            leave_vault()
+        raise
+    leave_vault()
+    return out
+
+
+def carried(serial):
+    _, items = trips.pack_list()
+    return any(i['serial'] == serial for i in trips.walk_items(items))
+
+
+def kit_in_pack(state):
+    """The Gems runebook and the skara rune in his pack: (book or None, rune or None)."""
+    try:
+        call('POST', '/open', serial=restock.BAG)  # the client knows nothing inside bags after a login
+    except uo.BridgeError:
+        pass
+    _, items = trips.pack_list()
+    every = list(trips.walk_items(items))
+    rune = SKARA_RUNE if any(i['serial'] == SKARA_RUNE for i in every) else None
+    books = [i['serial'] for i in every if int(i['graphic'], 16) in RUNEBOOK_GRAPHICS]
+    book = None
+    for a in call('POST', '/name', serial=','.join(books)) if books else []:
+        if 'gem' in ' '.join(a.get('lines', [])).lower():
+            book = a['serial']
+    return book, rune
+
+
+def take_kit(state):
+    """The Gems runebook (into his pack) and the skara rune (into his reagent bag, as on the shovel runs) from the
+    user's chest; where each lay is noted, to go back on the same spot."""
+    book, rune = kit_in_pack(state)
+    if book and rune:
+        state['runebook'] = book
+        say(f'the Gems runebook {book} and the skara rune are in his pack already')
+        return
+    call('POST', '/open', serial=USER_CHEST)
+    inside = call('GET', '/contents', serial=USER_CHEST, depth=1)['items']
+    pack = status()['backpack']['serial']
+    if not book:
+        books = [i['serial'] for i in inside if int(i['graphic'], 16) in RUNEBOOK_GRAPHICS]
+        for a in call('POST', '/name', serial=','.join(books)) if books else []:
+            text = ' '.join(a.get('lines', []))
+            say(f"in the user's chest: {a['serial']} \"{text}\"")
+            if 'gem' in text.lower() and not book:
+                book = a['serial']
+        if not book:
+            raise Stop("no runebook named for gems in the user's chest (938 top)")
+        at = next(i for i in inside if i['serial'] == book)
+        state['runebook_at'] = [at['x'], at['y']] if at.get('x') is not None else None
+        r = call('POST', '/move', serial=book, to=pack)
+        if not carried(book):
+            raise Stop(f'the Gems runebook {book} did not come into his pack: {r}')
+    if not rune:
+        at = next((i for i in inside if i['serial'] == SKARA_RUNE), None)
+        if not at:
+            raise Stop(f"the courtyard rune ({SKARA_RUNE}) is not in the user's chest (938 top)")
+        state['rune_at'] = [at['x'], at['y']] if at.get('x') is not None else None
+        r = call('POST', '/move', serial=SKARA_RUNE, to=restock.BAG)
+        if not carried(SKARA_RUNE):
+            raise Stop(f'the courtyard rune did not come into his pack: {r}')
+    call('POST', '/close', serial=USER_CHEST)
+    state['runebook'], state['runebook_chest'] = book, USER_CHEST
+    save_state(state)
+    say(f"from the user's chest: the Gems runebook {book} and the courtyard rune {SKARA_RUNE}")
+
+
+def castle_reagents():
+    """Any reagent below 25: from the user's entrance reagent chest (938 2nd), in reach of the depot."""
+    tower_chest, restock.CHEST = restock.CHEST, restock.CASTLE_CHEST
+    try:
+        restock.ensure(walk=lambda: None)
+    except restock.Stop as e:
+        raise Stop(f'reagents: {e}')
+    finally:
+        restock.CHEST = tower_chest
+
+
+def fetch_castle():
+    """Phase 1 in the castle: behind the user's table to the depot; the loose gems into the gem bag and the bag into
+    his pack; the Gems runebook and the courtyard rune from the user's chest; reagents; out, the table locked, parked
+    in the great hall."""
+    state = load_state()
+    st = status()
+    if not home_inside(st):
+        raise Stop(f"he is not inside the castle ({st['x']},{st['y']},{st['z']})")
+    _, items = trips.pack_list()
+    say(f"--- getting ready to sell gems (the castle): at {st['x']},{st['y']},{st['z']}, {trips.count_items(items)} "
+        f"items in his pack, {st.get('weight')}/{st.get('weightMax')} stones")
+
+    def errand():
+        bag = state.get('bag')
+        if bag and trips.in_pack(bag) and gems_carried():
+            say(f'the gem bag {bag} is in his pack already')
+        else:
+            state.pop('bag_at', None)
+            take_gem_bag(state, CASTLE_GEMS_CHEST)
+        take_kit(state)
+        castle_reagents()
+    in_vault_do(errand)
+    st = status()
+    _, items = trips.pack_list()
+    say(f"ready to sell: parked at {st['x']},{st['y']},{st['z']}, {trips.count_items(items)} items in his pack, "
+        f"{st.get('weight')}/{st.get('weightMax')} stones, health {st['hits']}/{st['hitsMax']}, mana {st['mana']}")
+
+
+def ready_to_leave_castle():
+    """Before each Recall out, in the great hall: reagents (any below 25: the user's chest, behind the table), healed,
+    mana for the trip."""
+    if restock.low(restock.counts()):
+        in_vault_do(castle_reagents)
+    st = status()
+    if st['hits'] < st['hitsMax'] and st['mana'] >= 11:
+        spell = trips.GREATER_HEAL if st['hits'] < st['hitsMax'] * 0.8 else trips.HEAL
+        a = call('POST', '/cast', spell=spell, target=st['serial'])
+        say(f'healed before leaving: {texts(a) or "-"}')
+    trips.meditate_to(min(trips.LEAVE_MANA + 30, status()['manaMax']))
+
+
+def castle_home():
+    """Recall on the courtyard rune to the north yard, in by the north door (unlock, open, in, lock, close; checked
+    shut), and to the great hall. Landing at the castle front: in by the front door with the fight logic, then stop."""
+    import castle
+    castle.info = info
+    if status()['mana'] < 11:
+        trips.meditate_to(15)
+    try:
+        st = castle.recall(SKARA_RUNE, 'home: the castle courtyard')
+        if in_north_yard(st):
+            castle.through(NORTH_DOOR, NORTH_KEY, NORTH_SHUT, NORTH_OUT, NORTH_IN, 'north door')
+            if castle.spot(NORTH_DOOR) != NORTH_SHUT:
+                raise Stop(f'the north door is not shut after coming in (it stands at {castle.spot(NORTH_DOOR)})')
+            st = status()
+            if not home_inside(st):
+                raise Stop(f"not inside after the north door ({st['x']},{st['y']},{st['z']})")
+            say("home: in by the north door, locked (\"You lock it.\") and shut")
+            walking(walker().go, W['S'].PARK, 'to the great hall')
+            return
+        x1, y1, x2, y2 = CASTLE_FRONT
+        where = f"{st['x']},{st['y']},{st['z']}"
+        if x1 <= st['x'] <= x2 and y1 <= st['y'] <= y2:
+            say(f'the courtyard rune put him at the castle front ({where}): in by the front door (the fight logic)')
+            castle.go_in()
+        raise Stop(f'the courtyard rune put him at {where}, not in the north yard')
+    except castle.Stop as e:
+        raise Stop(f'coming home: {e}')
+
+
+def deposit_here(tour):
+    """At the depot: all his gold into the gold chest (941 top), onto its biggest pile that takes it."""
+    gold = trips.gold_carried()
+    if not gold:
+        return 0
+    call('POST', '/open', serial=CASTLE_GOLD_CHEST)
+    piles = [i for i in carto.contents(CASTLE_GOLD_CHEST) if int(i['graphic'], 16) == trips.GOLD]
+    _, items = trips.pack_list()
+    mine = sorted((i for i in trips.walk_items(items) if int(i['graphic'], 16) == trips.GOLD),
+                  key=lambda i: -(i.get('amount') or 1))
+    for g in mine:
+        amount = g.get('amount') or 1
+        fits = [p for p in piles if (p.get('amount') or 1) + amount <= MAX_STACK]
+        onto = max(fits, key=lambda p: p.get('amount') or 1)['serial'] if fits else CASTLE_GOLD_CHEST
+        r = call('POST', '/move', serial=g['serial'], to=onto)
+        if not r.get('moved'):
+            raise Stop(f'his gold {g["serial"]} ({amount}) did not go into the gold chest: {r}')
+        piles = [i for i in carto.contents(CASTLE_GOLD_CHEST) if int(i['graphic'], 16) == trips.GOLD]
+    call('POST', '/close', serial=CASTLE_GOLD_CHEST)
+    put = gold - trips.gold_carried()
+    tour['deposited'] = tour.get('deposited', 0) + put
+    in_chest = sum(i.get('amount') or 1 for i in piles)
+    st = status()
+    say(f"put {put} gold in the gold chest (my vault 941 top: {in_chest} there now); he weighs {st['weight']} of "
+        f"{st['weightMax']}")
+    return put
+
+
+def put_kit_back(state):
+    """At the depot: the gem bag (gems left or not) into the gems chest on its spot; the Gems runebook and the
+    courtyard rune into the user's chest on theirs."""
+    bag = state.get('bag')
+    if bag and trips.in_pack(bag):
+        left = gems_carried()
+        call('POST', '/open', serial=CASTLE_GEMS_CHEST)
+        if state.get('bag_at'):
+            put_back(bag, CASTLE_GEMS_CHEST, state['bag_at'], f'the gem bag ({left} gems in it)')
+        else:
+            call('POST', '/move', serial=bag, to=CASTLE_GEMS_CHEST)
+            if trips.in_pack(bag):
+                raise Stop(f'the gem bag {bag} did not go back into the gems chest')
+            say(f'the gem bag {bag} ({left} gems in it) back in the gems chest')
+        call('POST', '/close', serial=CASTLE_GEMS_CHEST)
+    book, rune = kit_in_pack(state)
+    if book or rune:
+        call('POST', '/open', serial=USER_CHEST)
+        for serial, at, what in ((book, state.get('runebook_at'), 'the Gems runebook'),
+                                 (rune, state.get('rune_at'), 'the courtyard rune')):
+            if not serial:
+                continue
+            if at:
+                put_back(serial, USER_CHEST, at, what)
+            else:
+                call('POST', '/move', serial=serial, to=USER_CHEST)
+            if carried(serial):
+                raise Stop(f"{what} {serial} did not go back into the user's chest")
+        call('POST', '/close', serial=USER_CHEST)
+        say("the Gems runebook and the courtyard rune are back in the user's chest (938 top)")
+
+
+def cleanup_castle(state, tour=None):
+    st = status()
+    if not home_inside(st):
+        raise Stop(f"cleanup is done from inside the castle ({st['x']},{st['y']},{st['z']})")
+
+    def errand():
+        if tour is not None:
+            deposit_here(tour)
+        put_kit_back(state)
+    in_vault_do(errand)
+    st = status()
+    _, items = trips.pack_list()
+    say(f"cleanup done: parked in the great hall at {st['x']},{st['y']},{st['z']}, {trips.count_items(items)} items "
+        f"in his pack, {st['weight']}/{st['weightMax']} stones")
+
+
+def gold_run_castle(tour):
+    """Mid-tour: the gold into the gold chest, out again, parked in the great hall."""
+    in_vault_do(deposit_here, tour)
 
 
 def on_term(signum, frame):
@@ -1131,9 +1461,9 @@ def main():
         say(f'resumed: the user handed him back (was: {stopped})')
     try:
         if args.command == 'fetch':
-            fetch()
+            fetch_castle()
         elif args.command == 'cleanup':
-            cleanup(load_state())
+            cleanup_castle(load_state())
         elif args.command == 'sell':
             signal.signal(signal.SIGTERM, on_term)
             sell(load_state(), args.jewelers)
@@ -1161,7 +1491,7 @@ def main():
             say(f"runebook test done: he stays at {st['x']},{st['y']},{st['z']}")
         else:
             out_of_vault()
-    except (Stop, trips.Stop, door.Stop, restock.Stop, fight.Stop) as e:
+    except (Stop, trips.Stop, door.Stop, restock.Stop, fight.Stop, castle.Stop) as e:
         say(f'STOPPED: {e}')
         sys.exit(1)
     except SystemExit as e:

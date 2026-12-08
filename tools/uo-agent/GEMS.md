@@ -4,6 +4,35 @@ Started 2026-11-09. Like CARTO.md and COMBAT.md, this records what the user aske
 decided, so any session can pick it up. Newer notes win where they disagree with older ones. The tool is `gems.py`;
 its log is `~/claude/uo-agent-work/gems/gems.log` and its state `state.json` there.
 
+## In the castle (the user, 2026-12-07): read this first
+
+"I live in a castle now, not the tower anymore, but I want you to sell gems the same way still. The safe zone of the
+castle is in the throne room / great hall. The Gem runebook is in my personal chest, along with a recall rune that can
+be used to come back to the castle courtyard (always return it to the chest) at the end of a run." The jewelers, the
+selling, the trick, the weight rule and the player rule are as below; only home changed (`gems.py` fetch, sell and
+cleanup are the castle's now; the tower code is kept for shovels.py's use of the runebook helpers):
+
+- **Where things are** (the sorting session, 2026-12-07): the gem bag is the one bag in **my vault 939 floor**
+  (`0x406E7AA0`), its marker (a tourmaline) loose in the chest under it; the **Gems runebook** (`0x40761A3B`) and the
+  **courtyard ("skara") rune** `0x406EAA74` in the user's chest, **938 top** (`0x406E70A6`); the gold goes into the
+  sorter's first gold chest, **941 top** (`0x406E34E8`), onto its biggest pile. All three are behind the user's table
+  and in reach from the depot, 939,2349.
+- **Walking**: the sorter's v2 Walker (`sorter/walker.py`): `enter` puts the table aside, `go(DEPOT)`, and `leave`
+  puts it back, locks it down as he passes it, and parks him in the middle of the great hall (933,2336). Each errand
+  behind the table (`in_vault_do`) always ends with `leave`, unless the user has taken him over.
+- **fetch**: one walk behind the table: the loose marker into the gem bag and the bag into his pack; the book into
+  his pack and the rune into his reagent bag (where each lay noted); reagents below 25 from the entrance chest (938
+  2nd, also in reach); out, the table locked, parked in the great hall.
+- **Before each Recall out**: reagents (behind the table if any is low), healed, mana. No horse check.
+- **Home**: Recall on the courtyard rune to the north yard (935,2328: no creatures, no fight), in by the north door
+  (unlock, open, in to 935,2324, lock, close, checked shut; as shovels.py), then to the great hall. A landing at the
+  castle front goes in by the front door with the fight logic, then stops.
+- **A gold run** (within 10 stones of his max): home, the gold into 941 top, out again, parked, back to the jeweler.
+- **The end of every sell**: one walk behind the table: the gold into 941 top, the gem bag back on its spot in 939
+  floor, the book and the rune back on their spots in 938 top; out, the table locked, parked in the great hall.
+- Tested offline in the sorter's test castle (fetch and cleanup: everything back on its spot, the table released and
+  locked once each way) before the first run.
+
 ## The job (the user, 2026-11-09)
 
 Clem takes the gem bag to town and sells the gems to several NPCs (sell only, nothing bought), then comes home to the
