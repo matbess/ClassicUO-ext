@@ -1335,7 +1335,17 @@ def take_gems_castle(state):
         if int(other['graphic'], 16) != BACKPACK:
             say(f"the emptied {kind(other)} {other['serial']} isn't a backpack: it stays in the gems chest")
             continue
-        r = call('POST', '/move', serial=other['serial'], to=SPARE_BACKPACKS)
+        try:
+            r = call('POST', '/move', serial=other['serial'], to=SPARE_BACKPACKS)
+        except Stop as e:
+            # the chest takes a backpack without a word, and the bridge stops for the silence (2026-12-07 19:05:59;
+            # clem_ingots.py meets it with ingots): gone from the gems chest means it went in
+            if 'went quiet' not in str(e) or any(i['serial'] == other['serial'] for i in
+                                                  call('GET', '/contents', serial=chest, depth=1)['items']):
+                raise
+            uo.call(info, 'POST', '/resume')
+            say('the spare backpacks chest took it without a word (the bridge stopped for the silence): resumed')
+            r = {'moved': True}
         if not r.get('moved'):
             raise Stop(f"the emptied backpack {other['serial']} didn't go into the spare backpacks chest: {r}")
         say(f"the emptied backpack {other['serial']} into the spare backpacks chest (938 3rd)")
