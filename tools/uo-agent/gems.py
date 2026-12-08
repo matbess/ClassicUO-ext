@@ -505,7 +505,11 @@ RECALL = 3                   # a rune's buttons in the book (RunUO's runebook): 
                              # the rune, 2 set default, 3 Recall (the flag under the rune), 4 Gate Travel
 ONWARD_MANA = 11 + 14 + 11 + 5  # on to the next town: that Recall, then Magic Reflection and Recall home from there
 FRIENDS = ('icepick', 'burgers', "here's johnny", 'johnny', 'isabel', 'clem')  # the user's characters aren't strangers
-PLAYER_WAITS = 3             # a player in town: home, 15 minutes inside, again; at most this many times a run
+PLAYER_WAITS = 3             # a player in town found while not at a jeweler (meditating): home, then on; at most this often
+# a player in town (the user, 2026-12-07, after Clem went home and waited 15 minutes for one at Britain: "I don't want
+# you to wait 15 minutes. I want you to immediately go to the next jeweler on the list. When the list is done then you
+# go back to any jewelers you missed"): straight on to the next jeweler; the missed one goes to the end of the list
+PLAYER_TRIES = 3             # tries at a jeweler with players about, in one tour; then he's left for this tour
 # the gold (the user, 2026-11-09, after the first tour ended at 389 of 390 stones: "As soon as he gets to within 10
 # stones of his max weight then recall home and put the gold in the bottom chest next to the forge ... then you can go
 # back to the tour starting by returning to the same vendor you were in the middle of talking to")
@@ -1020,8 +1024,11 @@ def sell(state, limit=None):
             f"mana {status()['mana']}; jewelers to go: {', '.join(e['name'] for e in todo)}")
         away, player, gold_run = bool(start_here), None, False
         me = status()['serial']
+        queue = list(todo)
+        tour.setdefault('missed', {})
         try:
-            for entry in todo:
+            while queue:
+                entry = queue.pop(0)
                 if gems_carried() == 0 or stopping['flag']:
                     break
                 if entry is start_here:
@@ -1043,14 +1050,32 @@ def sell(state, limit=None):
                         raise Stop(f'could not Recall to {entry["name"]} from the castle')
                 away, me = True, st['serial']
                 here['entry'] = entry
-                check_town(v, me)
-                jewelers = find_jewelers(v, me)
-                if not jewelers:
-                    say(f'no jeweler near where {entry["name"]} lands')
-                for j in jewelers:
-                    if gems_carried() == 0 or stopping['flag']:
-                        break
-                    sell_to(v, me, j, entry)
+                try:
+                    check_town(v, me)
+                    jewelers = find_jewelers(v, me)
+                    if not jewelers:
+                        say(f'no jeweler near where {entry["name"]} lands')
+                    for j in jewelers:
+                        if gems_carried() == 0 or stopping['flag']:
+                            break
+                        sell_to(v, me, j, entry)
+                except PlayerInTown as e:
+                    try:
+                        call('POST', '/shop', close=1)
+                    except uo.BridgeError:
+                        pass
+                    key = str(entry['slot'])
+                    tour['missed'][key] = tour['missed'].get(key, 0) + 1
+                    save_state(state)
+                    if tour['missed'][key] < PLAYER_TRIES:
+                        queue.append(entry)
+                        say(f"{entry['name']}: {e}; straight on to the next jeweler, {entry['name']} again at the end "
+                            f"(missed {tour['missed'][key]} of {PLAYER_TRIES})")
+                    else:
+                        tour['done'].append(entry['slot'])
+                        save_state(state)
+                        say(f"{entry['name']}: {e}; players there {PLAYER_TRIES} times: left for this tour")
+                    continue
                 tour['done'].append(entry['slot'])
                 save_state(state)
         except PlayerInTown as e:
@@ -1100,13 +1125,7 @@ def sell(state, limit=None):
         if waits > PLAYER_WAITS:
             say('players in town again and again: the tour stops here')
             break
-        say(f'a player was in town: {trips.PLAYER_WAIT // 60} minutes inside before going on')
-        end = time.time() + trips.PLAYER_WAIT
-        while time.time() < end and not stopping['flag']:
-            st = status()
-            if st.get('takenOver') or st.get('halted'):
-                raise Stop(st.get('takenOver') or st.get('halted'))
-            time.sleep(10)
+        say('a player was in town while he waited for mana: home, and straight out again to the next jeweler')
     left = gems_carried()
     # the gold into the gold chest, the gem bag, the runebook and the courtyard rune back where they came from, gems
     # left or not (the user), in one walk behind the table; parked in the great hall

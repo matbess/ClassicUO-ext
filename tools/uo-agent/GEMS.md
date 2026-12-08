@@ -30,6 +30,16 @@ cleanup are the castle's now; the tower code is kept for shovels.py's use of the
 - **A gold run** (within 10 stones of his max): home, the gold into 941 top, out again, parked, back to the jeweler.
 - **The end of every sell**: one walk behind the table: the gold into 941 top, the gem bag back on its spot in 939
   floor, the book and the rune back on their spots in 938 top; out, the table locked, parked in the great hall.
+- **A player in town: straight on to the next jeweler** (the user, 2026-12-07, after Clem went home from Britain and
+  sat out 15 minutes for two players: "I don't want you to wait 15 minutes. I want you to immediately go to the next
+  jewler on the list. When the list is done then you go back to the any jewlers you missed."). He Recalls from that
+  town to the next jeweler in the book; the missed one goes to the end of the list, tried at most 3 times a tour
+  (`PLAYER_TRIES`). No more going home and waiting 15 minutes (`PLAYER_WAIT` isn't used by gems.py now).
+- **Two gem bags** (2026-12-07: the tower's old one and the sorter's, with 5 loose star sapphires): the user, "yes take
+  everything and sell them all. When you are done put a single gem back for gems and tell the sorter what you did.
+  You can put the extra backpack in the chest with empty backpacks". `take_gems_castle`: every gem into the sorter's
+  labelled bag, the loose single gem (the marker) left in the chest under it, an emptied backpack to the spare
+  backpacks chest (938 3rd: it takes a drop without a word, so the bridge's stop for the silence is resumed).
 - Tested offline in the sorter's test castle (fetch and cleanup: everything back on its spot, the table released and
   locked once each way) before the first run.
 
