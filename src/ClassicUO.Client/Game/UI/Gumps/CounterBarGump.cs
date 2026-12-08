@@ -31,6 +31,15 @@ namespace ClassicUO.Game.UI.Gumps
         private int _rectSize;
         private ScissorControl _scissor;
 
+        // the fork has two counter bars, 1 and 2, each with its own Enable Counters box in Options
+        public int Bar { get; private set; } = 1;
+
+        public static bool IsBarEnabled(int bar) =>
+            bar == 2 ? ProfileManager.CurrentProfile.CounterBar2Enabled : ProfileManager.CurrentProfile.CounterBarEnabled;
+
+        public static CounterBarGump Find(int bar) =>
+            UIManager.Gumps.OfType<CounterBarGump>().FirstOrDefault(g => !g.IsDisposed && g.Bar == bar);
+
         public bool ReadOnly
         {
             get => !ShowBorder;
@@ -98,11 +107,13 @@ namespace ClassicUO.Game.UI.Gumps
             World world,
             int x,
             int y,
-            int rectSize = MIN_SIZE
+            int rectSize = MIN_SIZE,
+            int bar = 1
         ) : this(world)
         {
             X = x;
             Y = y;
+            Bar = bar;
 
             SetCellSize(rectSize);
 
@@ -317,6 +328,7 @@ namespace ClassicUO.Game.UI.Gumps
             writer.WriteAttributeString("width", Width.ToString());
             writer.WriteAttributeString("height", Height.ToString());
             writer.WriteAttributeString("readonly", ReadOnly.ToString());
+            writer.WriteAttributeString("bar", Bar.ToString());
 
             IEnumerable<CounterItem> controls = FindControls<CounterItem>();
 
@@ -340,6 +352,8 @@ namespace ClassicUO.Game.UI.Gumps
         public override void Restore(XmlElement xml)
         {
             base.Restore(xml);
+
+            Bar = int.TryParse(xml.GetAttribute("bar"), out int bar) && bar == 2 ? 2 : 1;
 
             SetCellSize(int.Parse(xml.GetAttribute("rectsize")));
 
@@ -401,7 +415,7 @@ namespace ClassicUO.Game.UI.Gumps
                 }
             }
 
-            IsEnabled = IsVisible = ProfileManager.CurrentProfile.CounterBarEnabled;
+            IsEnabled = IsVisible = IsBarEnabled(Bar);
 
             // resize only after items have been added
             // because an empty counter bar will always receive a minimum width for the help text

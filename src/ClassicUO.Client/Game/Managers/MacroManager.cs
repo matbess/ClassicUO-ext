@@ -1794,7 +1794,7 @@ namespace ClassicUO.Game.Managers
                         MacroObjectString objectString = (MacroObjectString)macro;
                         string slotString = objectString.Text;
 
-                        if (UIManager.GetGump<CounterBarGump>() is { } bar)
+                        if (CounterBarGump.Find(1) is { } bar)
                         {
                             bar.UseSlot(slotString);
                         }

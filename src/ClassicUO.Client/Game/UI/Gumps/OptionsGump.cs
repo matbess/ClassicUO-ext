@@ -53,7 +53,7 @@ namespace ClassicUO.Game.UI.Gumps
 
 
         //counters
-        private Checkbox _enableCounters, _highlightOnChange, _highlightOnAmount, _enableAbbreviatedAmount;
+        private Checkbox _enableCounters, _enableCounters2, _highlightOnChange, _highlightOnAmount, _enableAbbreviatedAmount;
         private Checkbox _enableDragSelect, _dragSelectHumanoidsOnly, _dragSelectHostileOnly;
 
         // sounds
@@ -3091,14 +3091,25 @@ namespace ClassicUO.Game.UI.Gumps
             _enableCounters = AddCheckBox
             (
                 rightArea,
-                ResGumps.EnableCounters,
+                "Enable Counters 1",
                 _currentProfile.CounterBarEnabled,
                 startX,
                 startY
             );
 
-            startX += 40;
             startY += _enableCounters.Height + 2;
+
+            _enableCounters2 = AddCheckBox
+            (
+                rightArea,
+                "Enable Counters 2",
+                _currentProfile.CounterBar2Enabled,
+                startX,
+                startY
+            );
+
+            startX += 40;
+            startY += _enableCounters2.Height + 2;
 
             _highlightOnChange = AddCheckBox
             (
@@ -3194,6 +3205,41 @@ namespace ClassicUO.Game.UI.Gumps
             );
 
             Add(rightArea, PAGE);
+        }
+
+        // shows, hides or opens counter bar 1 or 2 after Apply, and gives it the cell size
+        private void ApplyCounterBar(int bar, bool before, bool enabled, int x, int y)
+        {
+            CounterBarGump counterGump = CounterBarGump.Find(bar);
+
+            if (before != enabled)
+            {
+                if (counterGump == null)
+                {
+                    if (enabled)
+                    {
+                        UIManager.Add
+                        (
+                            new CounterBarGump
+                            (
+                                World,
+                                x,
+                                y,
+                                _currentProfile.CounterBarCellSize,
+                                bar
+                            )
+                        );
+                    }
+                }
+                else
+                {
+                    counterGump.IsEnabled = counterGump.IsVisible = enabled;
+                }
+            }
+            else if (counterGump != null)
+            {
+                counterGump.SetCellSize(_currentProfile.CounterBarCellSize);
+            }
         }
 
         private void BuildExperimental()
@@ -3904,6 +3950,7 @@ namespace ClassicUO.Game.UI.Gumps
 
                 case 9: // counters
                     _enableCounters.IsChecked = false;
+                    _enableCounters2.IsChecked = false;
                     _highlightOnChange.IsChecked = false;
                     _enableAbbreviatedAmount.IsChecked = false;
                     _columns.SetText("1");
@@ -4331,7 +4378,9 @@ namespace ClassicUO.Game.UI.Gumps
             // counters
 
             bool before = _currentProfile.CounterBarEnabled;
+            bool before2 = _currentProfile.CounterBar2Enabled;
             _currentProfile.CounterBarEnabled = _enableCounters.IsChecked;
+            _currentProfile.CounterBar2Enabled = _enableCounters2.IsChecked;
             _currentProfile.CounterBarCellSize = _cellSize.Value;
 
             _currentProfile.CounterBarHighlightOnChange = _highlightOnChange.IsChecked;
@@ -4352,35 +4401,8 @@ namespace ClassicUO.Game.UI.Gumps
             _currentProfile.CounterBarHighlightOnAmount = _highlightOnAmount.IsChecked;
             _currentProfile.CounterBarDisplayAbbreviatedAmount = _enableAbbreviatedAmount.IsChecked;
 
-            CounterBarGump counterGump = UIManager.GetGump<CounterBarGump>();
-
-            if (before != _currentProfile.CounterBarEnabled)
-            {
-                if (counterGump == null)
-                {
-                    if (_currentProfile.CounterBarEnabled)
-                    {
-                        UIManager.Add
-                        (
-                            new CounterBarGump
-                            (
-                                World,
-                                200,
-                                200,
-                                _currentProfile.CounterBarCellSize
-                            )
-                        );
-                    }
-                }
-                else
-                {
-                    counterGump.IsEnabled = counterGump.IsVisible = _currentProfile.CounterBarEnabled;
-                }
-            }
-            else if (counterGump != null)
-            {
-                counterGump.SetCellSize(_currentProfile.CounterBarCellSize);
-            }
+            ApplyCounterBar(1, before, _currentProfile.CounterBarEnabled, 200, 200);
+            ApplyCounterBar(2, before2, _currentProfile.CounterBar2Enabled, 200, 260);
 
             // experimental
             // Reset nested checkboxes if parent checkbox is unchecked

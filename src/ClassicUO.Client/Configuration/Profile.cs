@@ -229,6 +229,7 @@ namespace ClassicUO.Configuration
         public bool InfoBarVertical { get; set; } // one item per line instead of a single row
 
         public bool CounterBarEnabled { get; set; }
+        public bool CounterBar2Enabled { get; set; } // the fork's second counter bar
         public bool CounterBarHighlightOnChange { get; set; } = true;
         public bool CounterBarHighlightOnAmount { get; set; }
         public bool CounterBarDisplayAbbreviatedAmount { get; set; }
