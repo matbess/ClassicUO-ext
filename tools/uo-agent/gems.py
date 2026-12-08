@@ -129,7 +129,8 @@ def kind(i):
 
 def is_gem(i):
     k = kind(i)
-    return any(g in k for g in GEMS)
+    # by graphic too: "rubies" has no "ruby" in it (2026-12-07 19:05, a pile of rubies taken for not a gem)
+    return any(g in k for g in GEMS) or int(i['graphic'], 16) in GEM_GRAPHICS
 
 
 # ---- the vault door ----
