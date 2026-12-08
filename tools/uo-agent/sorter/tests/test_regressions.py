@@ -191,6 +191,64 @@ class TestStacking(unittest.TestCase):
         assert_done(self, c, report)
 
 
+GEMS_CHEST = next(s for s, e in PLAN.items() if e['what'] == 'gems')
+
+
+def gems_loot(c):
+    """Gems of every kind in a dump chest: stacks and singles, two singles of a kind among them."""
+    from sorter import items as I
+    for k, gr in enumerate(I.GEMS):
+        c.add({'graphic': gr, 'type': 'gem', 'amount': 1 + k % 3, 'weight': 0.1, 'stackable': True}, parent=INTAKE[0])
+        c.add({'graphic': gr, 'type': 'gem', 'amount': 1, 'weight': 0.1, 'stackable': True}, parent=INTAKE[1])
+
+
+def assert_one_gems_bag(test, c, markers):
+    """One bag in the gems chest holding every gem, one pile a kind; loose in the chest only the markers."""
+    from sorter import items as I
+    kids = c.children(GEMS_CHEST)
+    bags = [i for i in kids if i['container']]
+    test.assertEqual(len(bags), 1, [c.labels.get(b['serial']) for b in bags])
+    loose = [i for i in kids if not i['container']]
+    test.assertEqual(len(loose), markers, loose)
+    test.assertTrue(all(i['amount'] == 1 for i in loose), loose)
+    piles = [i['graphic'] for i in c.children(bags[0]['serial'])]
+    test.assertEqual(sorted(piles), sorted(set(piles)), 'one pile of each kind of gem')
+    test.assertTrue(set(I.GEMS) <= set(piles))
+
+
+class TestGems(unittest.TestCase):
+    # the user, 2026-12-07: "There should be a single bag with gems in it and a single marker gem to show what's in
+    # it" ... "1 bag for ALL gems"
+    def test_every_gem_goes_in_the_one_gems_bag(self):
+        c = world.build(loot=False)
+        markers = len([i for i in c.children(GEMS_CHEST) if not i['container']])
+        gems_loot(c)
+        report = trip_for(c).run(sort=True)
+        assert_done(self, c, report)
+        assert_one_gems_bag(self, c, markers)
+
+    def test_no_second_bag_when_the_chest_is_slow_to_show_its_bags(self):
+        # 2026-12-06 17:05: a second "gems" bag was made beside the first
+        c = world.build(loot=False)
+        markers = len([i for i in c.children(GEMS_CHEST) if not i['container']])
+        c.slow_open.add(GEMS_CHEST)
+        gems_loot(c)
+        report = trip_for(c).run(sort=True)
+        assert_done(self, c, report)
+        assert_one_gems_bag(self, c, markers)
+
+    def test_a_new_gems_bag_gets_a_single_gem_as_its_marker(self):
+        c = world.build(loot=False)
+        for i in list(c.children(GEMS_CHEST)):  # an empty gems chest
+            for j in [i] + list(c.children(i['serial'])):
+                c.items.pop(j['serial'], None)
+        c._kids_key = None
+        gems_loot(c)
+        report = trip_for(c).run(sort=True)
+        assert_done(self, c, report)
+        assert_one_gems_bag(self, c, 1)
+
+
 class TestRazor(unittest.TestCase):
     def test_a_bag_opened_by_razor_as_it_lands_is_not_dropped_again(self):
         # 2026-12-06 17:21: Razor opened each backpack as it landed in his pack, before the move had its answer; the

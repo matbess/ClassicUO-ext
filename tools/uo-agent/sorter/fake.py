@@ -96,6 +96,7 @@ class FakeCastle:
         self.targeting = None
         self.overloaded_walks = 0
         self.version = 18        # the bridge's version: /steps from 18
+        self.slow_open = set()   # containers whose first open answers before their items have come
         self.moves = 0            # bumped whenever anything changes container (the children cache)
         self.me = {'serial': '0x0004344A', 'character': 'Clem', 'x': S.PARK[0], 'y': S.PARK[1], 'z': 6, 'f': 'g',
                    'weightMax': 390, 'gear': 85, 'mana': 100, 'hands': None, 'pack': None}
@@ -353,6 +354,10 @@ class FakeCastle:
             self.note('TRAP', serial)
         self.known.add(serial)
         self.note('open', serial)
+        if serial in self.slow_open:
+            # the chest's window opened before its items came (a second gems bag made beside the first, 2026-12-06)
+            self.slow_open.discard(serial)
+            return {'opened': True, 'messages': [], 'contents': dict(self.get_contents(serial), items=[])}
         return {'opened': True, 'messages': [], 'contents': self.get_contents(serial)}
 
     def name_lines(self, it):

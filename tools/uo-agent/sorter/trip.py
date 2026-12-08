@@ -640,8 +640,9 @@ class Trip:
             return None
         for i in self.seen[container]:
             if i.get('graphic') == item.get('graphic') and i.get('hue', 0) == item.get('hue', 0) and \
-                    i['serial'] != item['serial'] and (i.get('amount', 1) > 1 or item.get('amount', 1) > 1) and \
-                    I.kind(i) != 'gear':
+                    i['serial'] != item['serial'] and (i.get('amount', 1) > 1 or item.get('amount', 1) > 1 or
+                                                       I.stackable(i.get('graphic', ''))) and \
+                    I.kind(i) != 'gear':  # two single gems stack too (2026-12-06: a sapphire beside a sapphire)
                 return i['serial']
         return None
 
@@ -660,6 +661,16 @@ class Trip:
             container, pile, new_bag = r
             chest = self.chest_of(container) if not new_bag else container
             self.look(chest) if chest not in (S.BARREL,) else None
+            if new_bag:
+                # one bag of a kind to a chest (the user, 2026-12-07: "There should be a single bag with gems in it"):
+                # what he sees in the chest now, looked at again if its client may not have had the bags yet
+                existing = self.bag_in(chest, new_bag, self.labels())
+                if existing is None:
+                    self.opened.discard(chest)
+                    self.look(chest)
+                    existing = self.bag_in(chest, new_bag, self.labels())
+                if existing is not None:
+                    container, new_bag = existing, None
             if new_bag:
                 container = self.make_bag(chest, new_bag, serial)
                 if container is None:
@@ -782,7 +793,18 @@ class Trip:
         self.opened.add(empty['serial'])
         label = castle_site.new_bag_label(kind, chest, self.labels())
         self.save_label(empty['serial'], label)
-        self.say(f'new bag "{kind}" in {self.labels().get(chest, chest)}; its marker: {self.name_of(first)}')
+        n = item.get('amount', 1)
+        if n > 1 and I.stackable(item.get('graphic', '')):
+            # the marker is a single one (the user, 2026-12-07: "a single marker gem"): the rest of the stack goes
+            # into the bag (the part moved keeps the serial; the one left behind as the marker gets a new one)
+            x, y = Layout([], BAG_AREA).spot(item.get('art') or {'w': 30, 'h': 30, 'visible': [0, 0, 30, 30]})
+            self.move(first, empty['serial'], x, y, amount=n - 1)
+            self.items[first] = dict(item, amount=n - 1, bag=empty['serial'])
+            self.opened.discard(chest)
+            self.look(chest)
+            self.seen[empty['serial']] = [dict(self.items[first], x=x, y=y)]
+        self.say(f'new bag "{kind}" in {self.labels().get(chest, chest)}; its marker: one '
+                 f'{self.name_of(first) or item.get("type", "")}')
         return first
 
     # ---- loads ----
