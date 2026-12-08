@@ -1271,6 +1271,95 @@ def take_kit(state):
     say(f"from the user's chest: the Gems runebook {book} and the courtyard rune {SKARA_RUNE}")
 
 
+SPARE_BACKPACKS = '0x406ED0AA'  # my vault 938 3rd: the spare backpacks chest (CASTLE.md), in reach of the depot
+BACKPACK = 0x0E75
+
+
+def take_gems_castle(state):
+    """At the depot. The user, 2026-12-07, when the gems chest held two gem bags (the tower's and the sorter's) and
+    5 loose star sapphires: "yes take everything and sell them all. When you are done put a single gem back for gems
+    and tell the sorter what you did. You can put the extra backpack in the chest with empty backpacks".
+    Every gem in the chest goes into one bag (the one labelled for this chest, else the first), except the marker (a
+    loose single gem, under the bag), which stays for the sorter; an emptied extra backpack goes to the spare
+    backpacks chest; the bag into his pack."""
+    chest = CASTLE_GEMS_CHEST
+    spot = uo.on_floor(info, chest)
+    if not spot or spot['distance'] > carto.REACH:
+        raise Stop(f'could not get within reach of the gems chest: {spot}')
+    call('POST', '/open', serial=chest)
+    items = call('GET', '/contents', serial=chest, depth=1)['items']
+    say('gems chest: ' + ', '.join(f"{i['serial']} {kind(i) or i['graphic']}" + (f" x{i['amount']}" if i.get('amount') else '')
+                                   for i in items))
+    bags = [i for i in items if i.get('container')]
+    if not bags:
+        raise Stop('no gem bag in the gems chest')
+    labels = uo.load_labels()
+    main = next((b for b in bags if chest_label_ok(labels.get(b['serial'], ''))), bags[0])
+    bag = main['serial']
+    if main.get('x') is not None:
+        state['bag_at'] = [main['x'], main['y']]
+    loose = [i for i in items if not i.get('container') and is_gem(i)]
+    singles = [i for i in loose if (i.get('amount') or 1) == 1]
+    marker = singles[0] if singles else None
+    if marker:
+        say(f"the marker stays in the chest for the sorter: {marker['serial']} {kind(marker)}")
+    call('POST', '/open', serial=bag)
+    inside = call('GET', '/contents', serial=bag, depth=1)['items']
+    before = sum(i.get('amount') or 1 for i in inside)
+
+    def into_main(g, what):
+        inside_now = call('GET', '/contents', serial=bag, depth=1)['items']
+        same = [i for i in inside_now if i['graphic'] == g['graphic'] and i.get('hue') == g.get('hue')]
+        to = same[0]['serial'] if same else bag
+        r = call('POST', '/move', serial=g['serial'], to=to)
+        if not r.get('moved'):
+            raise Stop(f"{what} {g['serial']} didn't go into the gem bag: {r}")
+        say(f"{what}: {g.get('amount') or 1} {kind(g) or g['graphic']} into the gem bag")
+    for g in loose:
+        if marker and g['serial'] == marker['serial']:
+            continue
+        into_main(g, 'loose in the chest')
+    for other in bags:
+        if other['serial'] == bag:
+            continue
+        call('POST', '/open', serial=other['serial'])
+        stuff = call('GET', '/contents', serial=other['serial'], depth=1)['items']
+        for g in stuff:
+            if not is_gem(g):
+                raise Stop(f"the other bag {other['serial']} holds something that isn't a gem: {g['serial']} {kind(g)}")
+            into_main(g, f"from the other bag {other['serial']}")
+        if call('GET', '/contents', serial=other['serial'], depth=1)['items']:
+            raise Stop(f"the other bag {other['serial']} isn't empty after moving its gems")
+        call('POST', '/close', serial=other['serial'])
+        if int(other['graphic'], 16) != BACKPACK:
+            say(f"the emptied {kind(other)} {other['serial']} isn't a backpack: it stays in the gems chest")
+            continue
+        r = call('POST', '/move', serial=other['serial'], to=SPARE_BACKPACKS)
+        if not r.get('moved'):
+            raise Stop(f"the emptied backpack {other['serial']} didn't go into the spare backpacks chest: {r}")
+        say(f"the emptied backpack {other['serial']} into the spare backpacks chest (938 3rd)")
+        state.setdefault('emptied', []).append(other['serial'])
+    call('POST', '/close', serial=chest)
+    trips.pick_up(bag)
+    if not trips.in_pack(bag):
+        raise Stop(f'the gem bag {bag} is not in his pack')
+    inside = call('GET', '/contents', serial=bag, depth=1)['items']
+    tally = {}
+    for i in inside:
+        k = kind(i) or i['graphic']
+        tally[k] = tally.get(k, 0) + (i.get('amount') or 1)
+    state['bag'], state['gems'] = bag, tally
+    state['marker'] = marker['serial'] if marker else None
+    save_state(state)
+    say(f"the gem bag {bag} is in his pack: {sum(tally.values())} gems ({before} in it before): " +
+        ', '.join(f'{n} {k}' for k, n in tally.items()))
+    return bag
+
+
+def chest_label_ok(text):
+    return text.startswith('bag: gems') and '939' in text
+
+
 def castle_reagents():
     """Any reagent below 25: from the user's entrance reagent chest (938 2nd), in reach of the depot."""
     tower_chest, restock.CHEST = restock.CHEST, restock.CASTLE_CHEST
@@ -1300,7 +1389,7 @@ def fetch_castle():
             say(f'the gem bag {bag} is in his pack already')
         else:
             state.pop('bag_at', None)
-            take_gem_bag(state, CASTLE_GEMS_CHEST)
+            take_gems_castle(state)
         take_kit(state)
         castle_reagents()
     in_vault_do(errand)
