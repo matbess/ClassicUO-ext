@@ -53,7 +53,7 @@ namespace ClassicUO.Game.UI.Gumps
 
 
         //counters
-        private Checkbox _enableCounters, _enableCounters2, _highlightOnChange, _highlightOnAmount, _enableAbbreviatedAmount;
+        private Checkbox _enableCounters, _enableCounters2, _highlightOnChange, _highlightOnAmount, _highlightOnAmount2, _enableAbbreviatedAmount;
         private Checkbox _enableDragSelect, _dragSelectHumanoidsOnly, _dragSelectHostileOnly;
 
         // sounds
@@ -132,7 +132,7 @@ namespace ClassicUO.Game.UI.Gumps
         private ClickableColorBox _poisonColorPickerBox, _paralyzedColorPickerBox, _invulnerableColorPickerBox;
         private NiceButton _randomizeColorsButton;
         private Checkbox _restorezoomCheckbox, _zoomCheckbox;
-        private InputField _rows, _columns, _highlightAmount, _abbreviatedAmount;
+        private InputField _rows, _columns, _highlightAmount, _highlightAmount2, _abbreviatedAmount;
 
         // speech
         private Checkbox _scaleSpeechDelay, _saveJournalCheckBox;
@@ -3088,6 +3088,7 @@ namespace ClassicUO.Game.UI.Gumps
             int startY = 5;
 
 
+            // each bar: its own Enable box and its own red highlight below an amount; the rest is for both bars
             _enableCounters = AddCheckBox
             (
                 rightArea,
@@ -3099,6 +3100,17 @@ namespace ClassicUO.Game.UI.Gumps
 
             startY += _enableCounters.Height + 2;
 
+            (_highlightOnAmount, _highlightAmount) = AddCounterHighlightRow
+            (
+                rightArea,
+                _currentProfile.CounterBarHighlightOnAmount,
+                _currentProfile.CounterBarHighlightAmount,
+                startX + 40,
+                ref startY
+            );
+
+            startY += 5;
+
             _enableCounters2 = AddCheckBox
             (
                 rightArea,
@@ -3108,8 +3120,23 @@ namespace ClassicUO.Game.UI.Gumps
                 startY
             );
 
-            startX += 40;
             startY += _enableCounters2.Height + 2;
+
+            (_highlightOnAmount2, _highlightAmount2) = AddCounterHighlightRow
+            (
+                rightArea,
+                _currentProfile.CounterBar2HighlightOnAmount,
+                _currentProfile.CounterBar2HighlightAmount,
+                startX + 40,
+                ref startY
+            );
+
+            startY += 10;
+
+            Label bothBars = AddLabel(rightArea, "Both bars", startX, startY);
+
+            startX += 40;
+            startY += bothBars.Height + 2;
 
             _highlightOnChange = AddCheckBox
             (
@@ -3131,12 +3158,10 @@ namespace ClassicUO.Game.UI.Gumps
                 startY
             );
 
-            startX += _enableAbbreviatedAmount.Width + 5;
-
             _abbreviatedAmount = AddInputField
             (
                 rightArea,
-                startX,
+                startX + _enableAbbreviatedAmount.Width + 5,
                 startY,
                 50,
                 TEXTBOX_HEIGHT,
@@ -3150,38 +3175,7 @@ namespace ClassicUO.Game.UI.Gumps
 
             startX = 5;
             startX += 40;
-            startY += _enableAbbreviatedAmount.Height + 2;
-
-            _highlightOnAmount = AddCheckBox
-            (
-                rightArea,
-                ResGumps.HighlightRedWhenBelow,
-                _currentProfile.CounterBarHighlightOnAmount,
-                startX,
-                startY
-            );
-
-            startX += _highlightOnAmount.Width + 5;
-
-            _highlightAmount = AddInputField
-            (
-                rightArea,
-                startX,
-                startY,
-                50,
-                TEXTBOX_HEIGHT,
-                null,
-                50,
-                false,
-                true,
-                999
-            );
-
-            _highlightAmount.SetText(_currentProfile.CounterBarHighlightAmount.ToString());
-
-            startX = 5;
-            startX += 40;
-            startY += _highlightAmount.Height + 2 + 5;
+            startY += _enableAbbreviatedAmount.Height + 2 + 5;
 
             startY += 40;
 
@@ -3205,6 +3199,31 @@ namespace ClassicUO.Game.UI.Gumps
             );
 
             Add(rightArea, PAGE);
+        }
+
+        // one counter bar's "Highlight red when amount is below [N]" row
+        private (Checkbox, InputField) AddCounterHighlightRow(ScrollArea area, bool on, int amount, int x, ref int y)
+        {
+            Checkbox box = AddCheckBox(area, ResGumps.HighlightRedWhenBelow, on, x, y);
+
+            InputField field = AddInputField
+            (
+                area,
+                x + box.Width + 5,
+                y,
+                50,
+                TEXTBOX_HEIGHT,
+                null,
+                50,
+                false,
+                true,
+                999
+            );
+
+            field.SetText(amount.ToString());
+            y += field.Height + 2;
+
+            return (box, field);
         }
 
         // shows, hides or opens counter bar 1 or 2 after Apply, and gives it the cell size
@@ -3958,6 +3977,8 @@ namespace ClassicUO.Game.UI.Gumps
                     _cellSize.Value = 40;
                     _highlightOnAmount.IsChecked = false;
                     _highlightAmount.SetText("5");
+                    _highlightOnAmount2.IsChecked = false;
+                    _highlightAmount2.SetText("5");
                     _abbreviatedAmount.SetText("1000");
 
                     break;
@@ -4399,6 +4420,14 @@ namespace ClassicUO.Game.UI.Gumps
             }
             _currentProfile.CounterBarAbbreviatedAmount = v;
             _currentProfile.CounterBarHighlightOnAmount = _highlightOnAmount.IsChecked;
+
+            if (!int.TryParse(_highlightAmount2.Text, out v))
+            {
+                v = 5;
+                _highlightAmount2.SetText("5");
+            }
+            _currentProfile.CounterBar2HighlightAmount = v;
+            _currentProfile.CounterBar2HighlightOnAmount = _highlightOnAmount2.IsChecked;
             _currentProfile.CounterBarDisplayAbbreviatedAmount = _enableAbbreviatedAmount.IsChecked;
 
             ApplyCounterBar(1, before, _currentProfile.CounterBarEnabled, 200, 200);

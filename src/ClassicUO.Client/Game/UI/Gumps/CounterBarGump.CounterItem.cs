@@ -413,8 +413,7 @@ namespace ClassicUO.Game.UI.Gumps
                 Texture2D color = SolidColorTextureCache.GetTexture(
                     MouseIsOver
                         ? Color.Yellow
-                        : ProfileManager.CurrentProfile.CounterBarHighlightOnAmount
-                        && CalculateDisplayAmount() < ProfileManager.CurrentProfile.CounterBarHighlightAmount
+                        : CounterBarGump.HighlightsBelow(_gump.Bar, CalculateDisplayAmount())
                         && Graphic != 0
                             ? Color.Red
                             : Color.Gray

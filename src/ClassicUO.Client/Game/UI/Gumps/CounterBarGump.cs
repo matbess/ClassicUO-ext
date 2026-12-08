@@ -37,6 +37,12 @@ namespace ClassicUO.Game.UI.Gumps
         public static bool IsBarEnabled(int bar) =>
             bar == 2 ? ProfileManager.CurrentProfile.CounterBar2Enabled : ProfileManager.CurrentProfile.CounterBarEnabled;
 
+        // each bar has its own "Highlight red when amount is below"
+        public static bool HighlightsBelow(int bar, int amount) =>
+            bar == 2
+                ? ProfileManager.CurrentProfile.CounterBar2HighlightOnAmount && amount < ProfileManager.CurrentProfile.CounterBar2HighlightAmount
+                : ProfileManager.CurrentProfile.CounterBarHighlightOnAmount && amount < ProfileManager.CurrentProfile.CounterBarHighlightAmount;
+
         public static CounterBarGump Find(int bar) =>
             UIManager.Gumps.OfType<CounterBarGump>().FirstOrDefault(g => !g.IsDisposed && g.Bar == bar);
 

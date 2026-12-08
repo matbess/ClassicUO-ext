@@ -230,6 +230,8 @@ namespace ClassicUO.Configuration
 
         public bool CounterBarEnabled { get; set; }
         public bool CounterBar2Enabled { get; set; } // the fork's second counter bar
+        public bool CounterBar2HighlightOnAmount { get; set; } // bar 2's own red highlight below an amount
+        public int CounterBar2HighlightAmount { get; set; } = 5;
         public bool CounterBarHighlightOnChange { get; set; } = true;
         public bool CounterBarHighlightOnAmount { get; set; }
         public bool CounterBarDisplayAbbreviatedAmount { get; set; }

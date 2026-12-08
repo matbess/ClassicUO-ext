@@ -56,7 +56,7 @@ This is the user's fork of ClassicUO (github.com/matbess/ClassicUO-ext). All of 
 | Buff tracker: works out buffs and debuffs on servers that send no buff packets (UOSA), from stat changes, flags, light, body, spell sounds and effects, words and messages | `track_buffs` (on by default) | `Game/Managers/BuffTracker.cs` |
 | Option to hide the buff bar frame and rotate gem | `buff_bar_frame` (on by default) | buff gump |
 | Tip of the day hidden at login (the user, 2026-12-05: "I don't want to see Tips when I log into CUO"); tick it in Options > Experimental to see them again | `show_tips` (off by default) | `Network/PacketHandlers.cs` TipWindow |
-| Two counter bars (the user, 2026-12-07): Options > Counters has Enable Counters 1 and Enable Counters 2; the other counter settings apply to both, and the UseCounterBarSlot macro uses bar 1 | `counter_bar2_enabled` | `Game/UI/Gumps/CounterBarGump.cs`, `OptionsGump.cs` |
+| Two counter bars (the user, 2026-12-07): Options > Counters has Enable Counters 1 and Enable Counters 2, each with its own "Highlight red when amount is below"; the other counter settings apply to both, and the UseCounterBarSlot macro uses bar 1 | `counter_bar2_enabled`, `counter_bar2_highlight_on_amount`, `counter_bar2_highlight_amount` | `Game/UI/Gumps/CounterBarGump.cs`, `OptionsGump.cs` |
 | Effect recorder for studying buff signals (logs to `Logs/Effects`); can be dropped once the tracker is settled | `record_effects` | `Network/EffectRecorder.cs` |
 | **Agent bridge**: a local HTTP API that lets an agent such as Claude see the game and act as one character | `agent_bridge` (Options > Experimental) | `Game/Managers/AgentBridge.cs`, hooks in `World.cs` and `Network/PacketHandlers.cs` |
 
