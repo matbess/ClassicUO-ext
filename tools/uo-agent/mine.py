@@ -1249,6 +1249,15 @@ class Miner:
             raise Stop('McGee is nowhere in sight; Icepick is on foot')
         # (not on the "yourPet" flag alone: the client only learns it from a status the server may not have sent
         # since a login.) He stops listening: keep_mcgee comes back for him and the mount below tells.
+        if h['distance'] > 1 and not mining.in_areas(mining.load_rules()['areas'], h['x'], h['y']):
+            # he has wandered off the agent's area, where the bridge won't walk (2026-12-11 06:27: McGee at
+            # 1194,1899 by the south end of the route, "403: that spot is outside the agent's area"): call him in
+            self.ice.call('POST', '/say', text='all follow me')
+            for _ in range(10):
+                time.sleep(1)
+                h = self.mcgee() or h
+                if h['distance'] <= 1 or mining.in_areas(mining.load_rules()['areas'], h['x'], h['y']):
+                    break
         if h['distance'] > 1:
             self.ice.walk(h['x'], h['y'], 1)
         r = {'messages': []}
