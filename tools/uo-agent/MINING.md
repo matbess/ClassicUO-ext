@@ -88,7 +88,7 @@ can pick it up. The newest decisions are near the bottom; where an earlier note 
   user in the next update. **If the loop stopped anyway**, do it by hand at once, without asking (it's routine):
   1. Wait until both bridges answer again (about 04:19; the clients log back in on their own).
   2. Anyone in sight is hidden at once (`uo --char Icepick skill 21`; a second try 10 s later if it fails).
-     Icepick on foot gets on McGee first (`uo --char Icepick mount 0x00042FCB`).
+     Icepick on foot gets on McGee first (`uo --char Icepick mount 0x0003EBF1`).
   3. Don't open packs or bags by hand (it halted Icepick's bridge on 2026-11-04): the start-up does that. Check
      `halted` in both statuses, and `uo --char NAME resume` where it's set.
   4. Find the save point: the ingots Burgers holds match one handoff line in the log, the last one before the save
@@ -144,7 +144,7 @@ can pick it up. The newest decisions are near the bottom; where an earlier note 
   that trip brings him back (2026-11-04: turned on at the bank, it raised an alarm over Sharri there).
 - **Gate.** When Icepick is far from the forge (towards the northern end), Burgers opens a Gate Travel towards the
   middle of the mountain so Icepick gets to and from the forge faster. That needs a rune marked there.
-- **Always ride when not mining** (the user, 2026-11-01): Icepick gets off his horse McGee (0x00042FCB) only to dig,
+- **Always ride when not mining** (the user, 2026-11-01): Icepick gets off his horse McGee (0x0003EBF1) only to dig,
   and back on before going anywhere, even a short way, so the horse is never left behind. On 2026-11-01 Claude walked
   him on foot to the bottom end and back to the forge (McGee followed, but that's not to be relied on).
 - **Travel takes short cuts** (the user: following the canyon in and out to reach the forge "looks silly and wastes

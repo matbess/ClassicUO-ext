@@ -22,7 +22,7 @@ FORGE = '0x400BF6E0'          # the forge at 1148,1859 (an item)
 FORGE_SPOT = (1147, 1857)      # where Icepick stands to smelt and trade (Burgers waits at 1147,1856)
 BURGERS_SPOT = (1147, 1856)
 RUNES = {'bank': '0x406EDA8E', 'start': '0x406EBB72', 'forge': '0x406EDA9E', 'gate': '0x406EC754'}
-HORSE = '0x00042FCB'           # Icepick's horse
+HORSE = '0x0003EBF1'           # Icepick's horse McGee (a new one since 2026-12; the first, 0x00042FCB, was lost)
 SHOVELS = ('0x0F39', '0x0F3A')
 ORE = ('0x19B7', '0x19B8', '0x19B9', '0x19BA')
 

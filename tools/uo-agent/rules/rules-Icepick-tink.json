@@ -22,7 +22,7 @@
                    "0x184C"],
   // Hiding pointed down once Tinkering reaches 99.9 (the user, 2026-12-04; bridge 17)
   "skillLocks": true,
-  "mounts": ["0x00042FCB"],
+  "mounts": ["0x0003EBF1"],
   // full speed (the user, 2026-11-05)
   "pacing": { "gap": [1100, 1100], "burst": 1000, "break": [1100, 1100], "aim": [0, 0] }
 }

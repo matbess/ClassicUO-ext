@@ -18,7 +18,7 @@
   // ore (smelted at the forge), and the tools for crafting: smith's hammers (the user's from now on), the one sledge
   // hammer and tongs, used from his pack
   "useFromBackpack": ["0x19B7", "0x19B8", "0x19B9", "0x19BA", "0x13E3", "0x13E4", "0x0FB4", "0x0FB5", "0x0FBB", "0x0FBC"],
-  "mounts": ["0x00042FCB"],
+  "mounts": ["0x0003EBF1"],
   // as fast as the server allows (the user, 2026-11-05: no pacing for blacksmithing); the bridge never goes below
   // 1.1 s between actions
   "pacing": { "gap": [1100, 1200], "burst": 1000, "break": [1100, 1200], "aim": [0, 0] }

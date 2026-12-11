@@ -22,7 +22,7 @@
   "dropOnGround": ["0x097B"],
   // raw fish steaks, double-clicked in his pack and aimed at the forge
   "useFromBackpack": ["0x097A"],
-  "mounts": ["0x00042FCB"],
+  "mounts": ["0x0003EBF1"],
   // full speed (the user, 2026-11-05)
   "pacing": { "gap": [1100, 1100], "burst": 1000, "break": [1100, 1100], "aim": [0, 0] }
 }
