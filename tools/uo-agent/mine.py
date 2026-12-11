@@ -2129,10 +2129,16 @@ class Miner:
         return (sum(i.get('amount', 1) for i in bars if not i.get('hue')), sum(i.get('amount', 1) for i in bars))
 
     def bank_shovels(self, bags):
-        if not bags.get('shovels'):
-            return []
-        return [i['serial'] for i in self.bur.call('GET', '/contents', serial=bags['shovels'])['items']
-                if i.get('graphic') in mining.SHOVELS]
+        """The shovels in the bank's shovel bag, or once that's empty, any in the ingot bag (2026-12-10: the empty
+        ingot bag went home with the top-up's empty backpacks, and a bag of 50 shovels became the ingot bag)."""
+        for kind in ('shovels', 'ingots'):
+            if not bags.get(kind):
+                continue
+            found = [i['serial'] for i in self.bur.call('GET', '/contents', serial=bags[kind])['items']
+                     if i.get('graphic') in mining.SHOVELS]
+            if found:
+                return found
+        return []
 
     def bank_shovel_total(self, bank, bags):
         """Every shovel in the bank box: loose and in every bag in it, opened to count (the user, 2026-11-22: "always
@@ -2142,7 +2148,7 @@ class Miner:
         for item in self.bur.call('GET', '/contents', serial=bank)['items']:
             if item.get('graphic') in mining.SHOVELS:
                 total += 1
-            elif item.get('container') and item['serial'] != bags.get('ingots'):
+            elif item.get('container'):  # the ingot bag too: it can hold shovels (bank_shovels)
                 self.bur.call('POST', '/open', serial=item['serial'])
                 total += sum(1 for i in self.bur.call('GET', '/contents', serial=item['serial'])['items']
                              if i.get('graphic') in mining.SHOVELS)
