@@ -40,6 +40,8 @@ BIGGEST_DIG = 24            # usually adds 12 but can bring two ore, so he stops
 SHOVELS_WANTED = 3          # Icepick carries this many (the user: 5 at first, then 2, then 3 after he ran out, 2026-11-02)
 BURGERS_SPARES = 40         # Burgers keeps this many in his pack, from the shovel bag in his bank (the user: 20 on
                             # 2026-11-01, 40 on 2026-11-05; 40 shovels weigh about 200 stones, well under his 390)
+INGOT_STONES, SHOVEL_STONES = 0.12, 5  # what an ingot and a shovel weigh, about (312 ingots took 35 stones off him)
+WEIGHT_SPARE = 10           # the handoff never takes Burgers closer than this to his max (2026-12-14)
 BANK_AT_INGOTS = 300        # Burgers banks when he holds this many ingots (the user, 2026-11-01; ingots weigh
                             # next to nothing), when he's low on shovels, and at the end of every pass
 # Burgers' four reagents (Recall: black pearl, blood moss, mandrake root; Gate Travel: black pearl, mandrake root,
@@ -2042,6 +2044,16 @@ class Miner:
         need = max(0, SHOVELS_WANTED - len(self.shovels()))
         spares = self.burgers_shovels()[0][:need] if need else []
         cures = self.cure_potions(self.bur)[:max(0, CURES_WANTED - len(self.cure_potions(self.ice)))]
+        # never past his weight (2026-12-14: at 403 of 390 he couldn't recall to the bank or step out for a trade,
+        # and was stuck at the forge): Icepick keeps it all until Burgers has banked (the next trip is a must at
+        # weightMax - 40, once he has the mana)
+        b = self.bur.status()
+        adds = sum(INGOT_STONES * i.get('amount', 1) if 'ingot' in (i.get('type') or '') else 0 for i in bars) \
+            + SHOVEL_STONES * len(surplus) - SHOVEL_STONES * len(spares)
+        if bars and b['weight'] + adds > b['weightMax'] - WEIGHT_SPARE:
+            log(f"Burgers is too heavy for the ingots ({b['weight']}/{b['weightMax']} stones, these add about "
+                f"{round(adds)}): Icepick keeps them until Burgers has banked")
+            bars = []
         if not bars and not spares and not cures:
             return
         # Icepick rides up to Burgers' spot, away from the forge (the user, 2026-11-02)
@@ -2297,6 +2309,13 @@ class Miner:
                        '; the bank has none left (the user needs to put more in)'))
                 # an empty bank isn't worth a trip at every handoff: look again in half an hour (2026-11-02 20:15)
                 self.state['bank_out_of_shovels'] = None if spare else time.time()
+            elif want < 0:
+                # more than he keeps (2026-12-14: the top-up's third bag left him at 380 of 390 stones, the ingots took
+                # him over and he couldn't recall): the rest into the bank's shovel bag, or loose in the bank box
+                extra = self.burgers_shovels()[0][:-want]
+                for shovel in extra:
+                    self.bur.call('POST', '/move', serial=shovel, to=bags.get('shovels') or bank)
+                log(f'Burgers put {len(extra)} spare shovels in the bank (he keeps {BURGERS_SPARES} in his pack)')
             # the bank's shovels, for the handoff lines (the user, 2026-11-08)
             self.state['bank_shovels'] = {'count': self.bank_shovel_total(bank, bags),
                                           'time': time.strftime('%H:%M')}
