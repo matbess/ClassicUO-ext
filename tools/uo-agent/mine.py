@@ -2053,13 +2053,21 @@ class Miner:
         # never past his weight (2026-12-14: at 403 of 390 he couldn't recall to the bank or step out for a trade,
         # and was stuck at the forge): Icepick keeps it all until Burgers has banked (the next trip is a must at
         # weightMax - 40, once he has the mana)
+        # The piles that fit go (biggest first); the rest wait with Icepick for the bank trip.
         b = self.bur.status()
-        adds = sum(INGOT_STONES * i.get('amount', 1) if 'ingot' in (i.get('type') or '') else 0 for i in bars) \
-            + SHOVEL_STONES * len(surplus) - SHOVEL_STONES * len(spares)
-        if bars and b['weight'] + adds > b['weightMax'] - WEIGHT_SPARE:
-            log(f"Burgers is too heavy for the ingots ({b['weight']}/{b['weightMax']} stones, these add about "
-                f"{round(adds)}): Icepick keeps them until Burgers has banked")
-            bars = []
+        room = b['weightMax'] - WEIGHT_SPARE - b['weight'] + SHOVEL_STONES * len(spares)
+        fit, kept = [], 0
+        for bar in sorted(bars, key=lambda i: -i.get('amount', 1)):
+            stones = SHOVEL_STONES if bar in surplus else INGOT_STONES * bar.get('amount', 1)
+            if stones <= room:
+                fit.append(bar)
+                room -= stones
+            else:
+                kept += bar.get('amount', 1)
+        if kept:
+            log(f"Burgers has no room for all the ingots ({b['weight']}/{b['weightMax']} stones): Icepick keeps "
+                f"{kept} until Burgers has banked")
+            bars = fit
             self.too_heavy = True
         if not bars and not spares and not cures:
             return
