@@ -2322,10 +2322,19 @@ class Miner:
             elif want < 0:
                 # more than he keeps (2026-12-14: the top-up's third bag left him at 380 of 390 stones, the ingots took
                 # him over and he couldn't recall): the rest into the bank's shovel bag, or loose in the bank box
+                # (the bank box takes 125 items in all, bags' contents included, and shovels don't stack: with 100
+                # in it, it was full at 119 and refused them, "That container cannot hold more items.")
                 extra = self.burgers_shovels()[0][:-want]
+                put = 0
                 for shovel in extra:
                     self.bur.call('POST', '/move', serial=shovel, to=bags.get('shovels') or bank)
-                log(f'Burgers put {len(extra)} spare shovels in the bank (he keeps {BURGERS_SPARES} in his pack)')
+                    if shovel in self.burgers_shovels()[0]:
+                        log("the bank box is full (it holds 125 items, and shovels don't stack): "
+                            f"Burgers keeps {self.burgers_spares()} spare shovels")
+                        break
+                    put += 1
+                if put:
+                    log(f'Burgers put {put} spare shovels in the bank (he keeps {BURGERS_SPARES} in his pack)')
             # the bank's shovels, for the handoff lines (the user, 2026-11-08)
             self.state['bank_shovels'] = {'count': self.bank_shovel_total(bank, bags),
                                           'time': time.strftime('%H:%M')}
