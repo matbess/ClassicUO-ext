@@ -387,6 +387,7 @@ class Char:
 class Miner:
     def __init__(self, args):
         self.args = args
+        self.too_heavy = False  # a handoff left the ingots with Icepick: Burgers must bank first (handoff)
         self.ice = Char('Icepick')
         self.bur = Char('Burgers')
         self.points = mining.route()
@@ -1875,6 +1876,8 @@ class Miner:
         end_of_pass = why == 'the end of the route'
         if self.burgers_should_bank(where=None if end_of_pass else here):
             self.bank_trip()
+            if self.ingots(self.ice):
+                self.handoff()  # the ingots he was too heavy for
         if not self.shovels():
             self.handoff()  # shovels fetched on that trip
         if not self.shovels():
@@ -1887,6 +1890,9 @@ class Miner:
     def saving_mana_for_bank(self):
         """Out of spare shovels, Burgers keeps his mana for the bank (two Recalls) instead of a gate: in the north half
         every gate takes all of it, so the bank trip never came (2026-11-02 20:15, Icepick down to 2 shovels)."""
+        if self.too_heavy:
+            log("no gate: Burgers keeps his mana for a bank trip (he was too heavy for Icepick's ingots)")
+            return True
         if self.burgers_spares() > 0 or self.bank_known_empty():
             return False
         log("no gate: Burgers keeps his mana for a bank trip (he has no spare shovels)")
@@ -2054,6 +2060,7 @@ class Miner:
             log(f"Burgers is too heavy for the ingots ({b['weight']}/{b['weightMax']} stones, these add about "
                 f"{round(adds)}): Icepick keeps them until Burgers has banked")
             bars = []
+            self.too_heavy = True
         if not bars and not spares and not cures:
             return
         # Icepick rides up to Burgers' spot, away from the forge (the user, 2026-11-02)
@@ -2110,6 +2117,8 @@ class Miner:
         b = self.bur.status()
         if b['mana'] < 22:
             return False
+        if self.too_heavy:  # Icepick holds ingots Burgers had no room for: a must, wherever Icepick is
+            return True
         held = sum(i.get('amount', 1) for i in self.ingots(self.bur))
         spares = self.burgers_spares()
         reagents, _ = self.burgers_reagents()
@@ -2267,6 +2276,7 @@ class Miner:
     def bank_trip(self):
         """Burgers to the Ocllo bank and back. The bank is relaxed (the user): his guard is off while he's there."""
         self.stats['bank trips'] += 1
+        self.too_heavy = False
         self.reagents_stop(2, only_if_bank_short=False)  # a recall there and one back
         log('Burgers takes the ingots to the bank')
         self.bur.call('POST', '/guard', on=0)
