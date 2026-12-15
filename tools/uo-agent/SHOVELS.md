@@ -89,7 +89,7 @@ tinker visit) and `vendors.json` (the NPCs and players seen). Newer notes win wh
   since 2026-11-24): from 935,2327 unlock, open, in to 935,2324 (the north corridor), lock ("You lock it."), close;
   shovels.py checks it stands shut. Then the tools room (`tools_room.put(['shovels'], leave=False)`: every bag
   recounted, new backpacks from the spare backpacks chest as bags fill), the user's table locked again from behind
-  it, and he waits at the stand (945,2346). First done 16:22:35-16:22:42.
+  it, and he waits at the stand (946,2347; 945,2346 until 2026-12-14). First done 16:22:35-16:22:42.
 - **Batching** (the user, 2026-11-24: "yes, add the batching"): when another town comes due within 5 minutes of
   the first one due, he waits for it and does both in one trip (`plan_trip`); a few minutes late costs a town nothing.
 - **Blocked spot** ("That location is blocked.", someone standing on the rune's spot; Magincia, 16:18): again after
@@ -142,7 +142,7 @@ tinker visit) and `vendors.json` (the NPCs and players seen). Newer notes win wh
   hold ("we're not going to do axes right now, we're goign to do shovels instead, so put the axe stacks on hold for
   now, we might find another place for them"). Built 2026-11-25 01:55 at 3,396 shovels (tools_room.KINDS
   'shovels' 'rows', `next_spot`): y 2346, x 944-947, filled only once every first-row stack is 20 high; the axes keep
-  only 944,2347-2348. Clem's stand stays 945,2346 (bags don't block him). Both rows full (8,000) stops and asks.
+  only 944,2347-2348. Clem's stand is 946,2347 (the user, 2026-12-14). Both rows full (8,000) stops and asks.
 
 ## What to tell the user
 

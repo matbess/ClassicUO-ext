@@ -84,7 +84,7 @@ BACKPACK = '0x0E75'
 # open those ones"); the 3 there are offLimits in his rules too
 CONTAINERS = {'0x0E75', '0x0E76', '0x09B0', '0x0E7D', '0x09AA', '0x09A8', '0x0E3D', '0x0E3E', '0x0E3F'}
 ROOM = (943, 2344, 947, 2348)
-STAND = (945, 2346)  # within 2 of every stack, both walls
+STAND = (946, 2347)  # where the user put Clem (2026-12-14: "put him on the square that he's on right now"); within 2 of every stack
 OUT = (944, 2348)    # the room's side on the castle's routes (zone east): where a sort carries on from
 SPARE_BACKPACKS = '0x406ED0AA'  # 938 3rd, the spare backpacks chest (castle_plan; 938 floor until 2026-11-23)
 SPARE_STAND = (939, 2349)       # in front of it, on the south walkway (the tables are up at the forge since 2026-11-20)

@@ -284,7 +284,7 @@ castle now").
   **Saws stay** in the tools chests by the forge ("we'll leave the saws where they are for now").
 - **When the user brings tools home**, find every one of these kinds in Clem's pack, loose or in any bag in it, and put
   them away: `python3 -I tools_room.py put` (or `shovels` / `axes` for one kind). Only plain axes are taken from
-  his pack (a single click checks the name). Clem stands at 945,2346, within
+  his pack (a single click checks the name). Clem stands at 946,2347, within
   reach of all 7 stacks. From the entrance room, courtyard or front he comes in first (`castle.go_in`), and from
   in front of the tables he goes round past them and locks the table again on the way out. Bags fill bottom layer
   first, west to east, up to 50 each. `tools_room.py show` lists the bags.
@@ -308,7 +308,7 @@ castle now").
   hold ("we're not going to do axes right now, we're goign to do shovels instead, so put the axe stacks on hold for
   now, we might find another place for them"). Built 2026-11-25 01:55 at 3,396 shovels (tools_room.KINDS
   'shovels' 'rows', `next_spot`): y 2346, x 944-947, filled only once every first-row stack is 20 high; the axes keep
-  only 944,2347-2348. Clem's stand stays 945,2346 (bags don't block him). Both rows full (8,000) stops and asks.
+  only 944,2347-2348. Clem's stand is 946,2347 (the user, 2026-12-14). Both rows full (8,000) stops and asks.
 - Clem's rules area "castle tools room (the backpack stacks)": x 943-947, y 2344-2348.
 
 ## Topping up the entrance reagent chest (the user, 2026-11-22)
