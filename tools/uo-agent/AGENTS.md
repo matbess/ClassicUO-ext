@@ -95,8 +95,9 @@ tool and every session:
 - check `takenOver` (or catch `uo.TakenOver`) and stop at once: send nothing more to that character (no park, no
   hide, no recall, no "going home"), and don't act on the others in a way that depends on them;
 - never resume over it. Only the user hands a character back: `uo --char NAME handback`, or a tool's `--resume`
-  (which passes `handback=True`), run only when the user says so. The login routine (and fight.py's checked Razor
-  double-clicks) are the only automatic resumes;
+  (which passes `handback=True`), run only when the user says so. The login routine (and the checked Razor
+  double-clicks: fight.py's, and mine.py's `razor_corpse`, a corpse Razor opens before the client knows it,
+  2026-12-16) are the only automatic resumes;
 - one-off scripts too: never reuse a loop's park or "leave safe" step for a character the script didn't move
   (2026-11-14 11:59: a script's park recalled Burgers from the bank while the user was using him there).
 mine.py and lumber.py stop on a takeover of either Icepick or Burgers (`UserHas`, a Stop that touches nobody);
