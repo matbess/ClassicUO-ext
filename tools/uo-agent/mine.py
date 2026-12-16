@@ -210,6 +210,38 @@ class UserHas(Stop):
     sends nothing more to either of them; only the user hands a character back (uo --char NAME handback)."""
 
 
+def razor_corpse(info, taken):
+    """Why a "double-click at HH:MM:SS" takeover is Razor opening a corpse, not the user (the user, 2026-12-16:
+    "razor auto searches corpses, you should expect a double click in that situation and not assume it's me"), or
+    None. The bridge already lets a click on a corpse it knows go by, but Razor reads the server's packets before the
+    client does, so its click can go out before the client knows the corpse (00:59:35: a guard killed a water
+    elemental by Icepick and the click on its new corpse stopped the loop). It's Razor's when the clicked thing is a
+    corpse now, or an item the client didn't know when it was clicked (the event has no name: the user can only
+    double-click what their client shows), and nothing the user gives (a step, a spell, another double-click...)
+    went after it."""
+    if not (taken or '').startswith('a double-click at '):
+        return None
+    when = taken[len('a double-click at '):]
+    events = uo.call(info, 'GET', '/events', after=0)['events']
+    clicks = [e for e in events if e.get('kind') == 'sent double-click' and e['time'].startswith(when)]
+    if not clicks:
+        return None
+    click = clicks[-1]
+    if any(e['id'] > click['id'] and e.get('kind', '').startswith('sent ')
+           and e['kind'] not in ('sent single-click', 'sent pick up', 'sent drop') for e in events):
+        return None
+    serial = click.get('serial') or ''
+    try:
+        item = uo.call(info, 'GET', '/item', serial=serial)['item']
+    except uo.BridgeError:
+        item = None
+    if item and (int(str(item.get('graphic') or '0'), 16) == 0x2006 or 'corpse' in (item.get('name') or '').lower()):
+        return f"Razor opening a corpse ({serial}, {item.get('name') or 'a corpse'})"
+    if not click.get('name') and int(serial, 16) >= 0x40000000:
+        return f'Razor opening {serial}, which the client did not know yet when it was clicked'
+    return None
+
+
 def check_taken_over(c, st=None):
     """Raise UserHas while the user has this character; the client's login routine counts as no takeover."""
     taken = (st if st is not None else c.status()).get('takenOver')
@@ -218,6 +250,11 @@ def check_taken_over(c, st=None):
     if uo.login_routine(c.info, taken):
         uo.call(c.info, 'POST', '/resume')
         log(f"{c.name}: the client's login routine counted as a takeover ({taken}); resumed")
+        return
+    why = razor_corpse(c.info, taken)
+    if why:
+        uo.call(c.info, 'POST', '/resume', handback=True)  # Razor's click, checked in razor_corpse
+        log(f'{c.name}: {why} counted as a takeover ({taken}); not the user: handed back')
         return
     raise UserHas(f'the user took {c.name} over ({taken}); the loop has stopped and sends nothing more to either '
                   'character until they hand him back')
