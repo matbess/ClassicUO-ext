@@ -42,6 +42,7 @@ BURGERS_SPARES = 40         # Burgers keeps this many in his pack, from the shov
                             # 2026-11-01, 40 on 2026-11-05; 40 shovels weigh about 200 stones, well under his 390)
 INGOT_STONES, SHOVEL_STONES = 0.12, 5  # what an ingot and a shovel weigh, about (312 ingots took 35 stones off him)
 WEIGHT_SPARE = 10           # the handoff never takes Burgers closer than this to his max (2026-12-14)
+MAX_PILE = 60000            # the most one pile of ingots holds (2026-12-18)
 BANK_AT_INGOTS = 300        # Burgers banks when he holds this many ingots (the user, 2026-11-01; ingots weigh
                             # next to nothing), when he's low on shovels, and at the end of every pass
 # Burgers' four reagents (Recall: black pearl, blood moss, mandrake root; Gate Travel: black pearl, mandrake root,
@@ -2348,7 +2349,10 @@ class Miner:
                     self.bur.call('POST', '/open', serial=bag)
             in_bag = self.bur.call('GET', '/contents', serial=bags['ingots'])['items']
             for bar in self.ingots(self.bur):
-                same = next((i for i in in_bag if i.get('graphic') == bar.get('graphic') and i.get('hue') == bar.get('hue')), None)
+                # onto a pile of the same kind that has room (a pile holds 60,000: 2026-12-18 03:23 the iron pile
+                # reached 60,000 and 19 ingots stayed in his pack), else loose into the bag as a new pile
+                same = next((i for i in in_bag if i.get('graphic') == bar.get('graphic') and i.get('hue') == bar.get('hue')
+                             and i.get('amount', 1) + bar.get('amount', 1) <= MAX_PILE), None)
                 self.bur.call('POST', '/move', serial=bar['serial'], to=same['serial'] if same else bags['ingots'])
             for pile in [i for i in self.bur.pack() if i.get('graphic') in mining.ORE]:
                 self.bur.call('POST', '/move', serial=pile['serial'], to=bank)
