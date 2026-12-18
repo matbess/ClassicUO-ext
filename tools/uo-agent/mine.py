@@ -1307,6 +1307,9 @@ class Miner:
             if 'already riding' not in (e.message or ''):
                 raise
         if not self.ice.status()['mounted']:
+            time.sleep(1.5)  # the mount can land a moment late (2026-12-17 19:42: "gone wild", yet he was riding)
+            if self.ice.status()['mounted']:
+                return
             said = [m['text'] for m in r.get('messages', [])][-1:]
             h = self.mcgee()
             if h and h['distance'] > 1:
@@ -1346,6 +1349,9 @@ class Miner:
                        "(Animal Taming), then tell me to carry on. From the next client build Icepick does it himself")
         for attempt in range(1, TAME_TRIES + 1):
             self.check_guard()
+            if self.ice.status()['mounted']:
+                log('McGee: Icepick is riding him after all; not wild, carrying on')
+                return
             h = self.mcgee()
             if not h:
                 raise Stop('McGee has gone wild and wandered out of sight; Icepick is on foot')
