@@ -1312,6 +1312,18 @@ class Miner:
             if self.ice.status()['mounted']:
                 return
             said = [m['text'] for m in r.get('messages', [])][-1:]
+            if any('must wait' in s for s in said):
+                # the action cooldown, not McGee refusing (2026-12-18 10:51: "gone wild" on "You must wait to
+                # perform another action."; the taming said "looks tame already"): wait it out and mount again
+                time.sleep(2)
+                try:
+                    r = self.ice.call('POST', '/mount', serial=mining.HORSE)
+                except uo.BridgeError as e:
+                    if 'already riding' not in (e.message or ''):
+                        raise
+                if self.ice.status()['mounted']:
+                    return
+                said = [m['text'] for m in r.get('messages', [])][-1:]
             h = self.mcgee()
             if h and h['distance'] > 1:
                 # a step away when the mount came (he wanders): not wild, try once more
