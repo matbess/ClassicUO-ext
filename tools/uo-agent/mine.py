@@ -1857,6 +1857,12 @@ class Miner:
             if any('worn out' in t.lower() for t in texts):
                 tools = self.shovels()
                 log(f'a shovel wore out; {len(tools)} left')
+            if not answers and any('must wait' in t.lower() for t in texts):
+                # the action cooldown: a double-click sent again straight away gets no answer at all and the
+                # bridge then stops after 30 s as if the server went quiet (2026-12-19 13:43, and likely most of
+                # the "server went quiet" stops since 2026-12-18 15:17); let the cooldown pass first
+                time.sleep(2)
+                continue
             if not answers:
                 # only other messages ("It begins to rain."): the dig's own answer came later; dig on
                 quiet += 1
