@@ -2584,7 +2584,14 @@ class Miner:
     def run(self):
         os.makedirs(WORK, exist_ok=True)
         start = time.time()
-        self.preflight()
+        while True:
+            # a client logging in again during the checks (its login double-clicks, resumed) raises Again: check
+            # again (2026-12-18 10:22 and 2026-12-19 06:25 the start died on it right after a reconnect)
+            try:
+                self.preflight()
+                break
+            except Again:
+                log('a login routine was resumed during the start checks; checking again')
         first = self.args.start if self.args.start is not None else self.state.get('next', 0)
         last = self.args.end if self.args.end is not None else len(self.targets) - 1
         for p in range(self.args.passes):
