@@ -313,6 +313,32 @@ def cheb(a, b):
 LAG_STOPS = []  # times the bridge stopped on a late answer (server lag); three in 10 minutes means real trouble
 
 
+def stopped_on_cooldown(info, error):
+    """The bridge retries a double-click once on "You must wait to perform another action", half a second later;
+    the server drops that retry without a word and the bridge stops as if the server went quiet (2026-12-19 13:43
+    and 14:54, most of the dozen such stops since 2026-12-18 15:17). If the server's last word before the stop was
+    that "must wait", it was the cooldown: resume. Returns True when it did."""
+    if error.code != 423 or 'no answer when using' not in (error.message or ''):
+        return False
+    import re
+    m = re.search(r'at (\d\d):(\d\d):(\d\d)\)', error.message or '')
+    if not m:
+        return False
+    stop = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+
+    def secs(t):
+        h, mi, s = t[:8].split(':')
+        return int(h) * 3600 + int(mi) * 60 + int(s)
+    recent = [x for x in uo.call(info, 'GET', '/messages')['messages'][-10:]
+              if x['type'] != 'Label' and 0 <= stop - secs(x['time']) <= 10]
+    if recent and 'must wait' in recent[-1]['text'].lower():
+        uo.call(info, 'POST', '/cancel')
+        uo.call(info, 'POST', '/resume')
+        time.sleep(2)
+        return True
+    return False
+
+
 def answered_late(info, error, name=None):
     """The bridge stops when the server doesn't answer within a few seconds. If an answer turned up afterwards
     (2026-11-02 02:08: "Where do you wish to dig?" came 13 s late), it was lag: cancel the cursor it left, resume,
@@ -371,6 +397,10 @@ class Char:
             if e.code == 409 and text.startswith('alarm'):
                 raise Alarm(f'{self.name}: {text}')
             if e.code == 423:
+                if stopped_on_cooldown(self.info, e):
+                    log(f'{self.name}: the bridge stopped on the action cooldown ("You must wait"), not the server; '
+                        f'carrying on')
+                    raise Again()
                 late = answered_late(self.info, e, self.name)
                 if late is not None:
                     now = time.time()
