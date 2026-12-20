@@ -3090,9 +3090,9 @@
  ],
  "castle_updated": "2026-11-23T11:21:01-0800",
  "tools_room": {
-  "updated": "2026-12-19T22:08:47-0800",
-  "bags": 25,
-  "in_use": 25,
+  "updated": "2026-12-20T04:41:29-0800",
+  "bags": 24,
+  "in_use": 24,
   "tools": [
    {
     "name": "double axes",
@@ -3100,7 +3100,7 @@
    },
    {
     "name": "shovels",
-    "amount": 1101
+    "amount": 1051
    }
   ]
  }
