@@ -394,6 +394,14 @@ def razor_opened(serial):
         secs0 = lambda t: sum(float(x) * m for x, m in zip(t.split(':'), (3600, 60, 1)))  # noqa: E731
         # Razor says "Queuing action request ..." just before a click it sends itself (2026-11-21 17:17:57: it opened
         # the tower chest again right after a bag from it landed in his pack): such a click is Razor's
+        # Razor opens corpses by itself (the user, 2026-12-16: "razor auto searches corpses, you should expect a double
+        # click in that situation and not assume it's me"; mine.py's razor_corpse). 2026-12-21 11:18:06 at the
+        # Serpent's Hold tinker: Mindy killed a giant serpent by Clem and Razor's click on its corpse stopped the
+        # shovel round. The event names the corpse when the client knew it.
+        if clicks and 'corpse' in (clicks[-1].get('name') or '').lower():
+            uo.call(info, 'POST', '/resume', handback=True)  # Razor's click on a corpse, checked above
+            say(f"Razor opened a corpse ({clicks[-1].get('serial')}, {took}): not the user; resumed")
+            return True
         if clicks:
             c0 = secs0(clicks[-1]['time'])
             queued = [e for e in events if e.get('kind') == 'message' and str(e.get('text', '')).startswith('Queuing ')
