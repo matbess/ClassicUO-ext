@@ -398,6 +398,14 @@ def razor_opened(serial):
         # click in that situation and not assume it's me"; mine.py's razor_corpse). 2026-12-21 11:18:06 at the
         # Serpent's Hold tinker: Mindy killed a giant serpent by Clem and Razor's click on its corpse stopped the
         # shovel round. The event names the corpse when the client knew it.
+        # The client's auto_open_doors opens a door he stands by when it isn't walking (the bridge counts that as the
+        # user unless a walk of its own runs: AgentBridgeDialogs.UserCommand, "opening a door"). 2026-12-21 11:24:45:
+        # the skara recall put him by the north door and the client opened it. A user who takes over gives more than
+        # a door: their next step, click or spell stops him again as theirs.
+        if took.startswith('opening a door at '):
+            uo.call(info, 'POST', '/resume', handback=True)  # the client's own door opening
+            say(f"the client opened a door by itself ({took}, auto_open_doors): not the user; resumed")
+            return True
         if clicks and 'corpse' in (clicks[-1].get('name') or '').lower():
             uo.call(info, 'POST', '/resume', handback=True)  # Razor's click on a corpse, checked above
             say(f"Razor opened a corpse ({clicks[-1].get('serial')}, {took}): not the user; resumed")
