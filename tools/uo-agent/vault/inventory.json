@@ -3090,17 +3090,53 @@
  ],
  "castle_updated": "2026-11-23T11:21:01-0800",
  "tools_room": {
-  "updated": "2026-12-21T11:04:07-0800",
+  "updated": "2026-12-21T11:12:58-0800",
   "bags": 15,
   "in_use": 15,
   "tools": [
+   {
+    "name": "0x097bs",
+    "amount": 1
+   },
+   {
+    "name": "0x097es",
+    "amount": 1
+   },
+   {
+    "name": "0x0b2cs",
+    "amount": 1
+   },
+   {
+    "name": "0x0b33s",
+    "amount": 1
+   },
+   {
+    "name": "0x0b7cs",
+    "amount": 1
+   },
+   {
+    "name": "0x0e2es",
+    "amount": 1
+   },
+   {
+    "name": "0x0e3es",
+    "amount": 1
+   },
+   {
+    "name": "0x0e75s",
+    "amount": 2
+   },
    {
     "name": "double axes",
     "amount": 56
    },
    {
+    "name": "large battle axes",
+    "amount": 1
+   },
+   {
     "name": "shovels",
-    "amount": 601
+    "amount": 600
    }
   ]
  }
