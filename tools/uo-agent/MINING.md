@@ -71,7 +71,11 @@ can pick it up. The newest decisions are near the bottom; where an earlier note 
   hours: "The game always shuts down at night and you restart the mining when it comes back up and reconnects").
   When the game goes away between 04:05 and 04:35 (`ServerDown`: a bridge can't be reached or doesn't answer, or the
   server says "The server has shut down"), `mine_on` in mine.py:
-  1. waits up to 30 minutes for both bridges to answer again, then a minute for the logins to settle;
+  1. waits for both bridges to answer again, then a minute for the logins to settle. Not back 15 minutes after the
+     server went, it kills every client and logs Icepick, Burgers and Clem in again with the saved password
+     (`relaunch.py restart`, log line "relaunch"), and again every 15 minutes, for up to 4 hours (the user,
+     2026-12-20: "if the log-in fails after the nightly reboot then you'll have to kill them all and re-login about
+     15 minutes later and try every 15 min");
   2. hands each back from the login's double-click (a takeover dated after the shutdown; any other takeover stops
      it), resumes a halted bridge, and hides both;
   3. opens the packs and runs `Miner.rolled_back`: Burgers' iron matches the "carrying N more" of one handoff line
@@ -82,7 +86,7 @@ can pick it up. The newest decisions are near the bottom; where an earlier note 
      window goes in `rolled_back` for colours.py;
   4. mines on, and a stop in the first five minutes after (the server still slow) gets one more try a minute later.
 
-  It stops and logs STOPPED if the server isn't back in 30 minutes, if Burgers' iron matches no point in the log,
+  It stops and logs STOPPED if the server isn't back in 4 hours, if Burgers' iron matches no point in the log,
   or if the user took a character over. Outages at any other time stop as before. Keep the Monitor running through
   the night: its lines "the nightly reboot …", "are back", "handed back" and "mining on" say how it went; tell the
   user in the next update. **If the loop stopped anyway**, do it by hand at once, without asking (it's routine):

@@ -291,7 +291,11 @@ class ServerDown(Stop):
 # the server's nightly reboot: it shuts down at about 04:15, the clients log back in by themselves at about 04:19, and
 # the world comes back as it was at the save about 15 minutes before the shutdown (MINING.md "The nightly reboot")
 NIGHTLY_REBOOT = ('04:05', '04:35')   # a server that goes away between these times is the reboot
-REBOOT_WAIT = 30 * 60                 # how long to wait for it to come back before stopping for the user
+REBOOT_WAIT = 4 * 60 * 60             # how long to wait for it to come back before stopping for the user
+# not back this long after the server went: kill every client and log the three in again (relaunch.py), and again
+# every 15 minutes (the user, 2026-12-20: "if the log-in fails after the nightly reboot then you'll have to kill them
+# all and re-login about 15 minutes later and try every 15 min")
+RELAUNCH_EVERY = 15 * 60
 SAVE_BEFORE = 15 * 60                 # the save it comes back to, before the shutdown (seen 14 to 17 minutes)
 
 
@@ -2798,6 +2802,23 @@ def main():
             os.remove(PID_FILE)
 
 
+def relaunch_clients(down):
+    """Kill every client and log Icepick, Burgers and Clem in again with the saved password (relaunch.py)."""
+    import subprocess
+    gone = int((time.time() - down) // 60)
+    log(f'Icepick and Burgers are not back {gone} minutes after the server went: relaunch, killing every client and '
+        f'logging the three in again')
+    try:
+        r = subprocess.run([sys.executable, '-I', os.path.join(os.path.dirname(os.path.realpath(__file__)),
+                                                               'relaunch.py'), 'restart'],
+                           capture_output=True, text=True, timeout=20 * 60)
+        lines = (r.stdout or r.stderr or '').strip().splitlines()
+        log(f'relaunch {"done" if r.returncode == 0 else "failed"}: {lines[-1] if lines else r.returncode}'
+            + ('' if r.returncode == 0 else f'; again in {RELAUNCH_EVERY // 60} minutes'))
+    except subprocess.TimeoutExpired:
+        log(f'relaunch failed: it took over 20 minutes; again in {RELAUNCH_EVERY // 60} minutes')
+
+
 def back_after_reboot(down):
     """The nightly reboot (MINING.md): wait for both characters' bridges to answer again (the clients log back in by
     themselves at about 04:19), then hand each back from the login's double-click, resume a bridge that halted, and
@@ -2805,10 +2826,14 @@ def back_after_reboot(down):
     log(f"the server went away at {time.strftime('%H:%M', time.localtime(down))}: the nightly reboot. Waiting up to "
         f'{REBOOT_WAIT // 60} minutes for it to come back')
     chars = None
+    next_relaunch = down + RELAUNCH_EVERY
     while not chars:
         if time.time() > down + REBOOT_WAIT:
             raise Stop(f"the server went away at {time.strftime('%H:%M', time.localtime(down))} (the nightly reboot, "
                        f"it seemed) and Icepick and Burgers aren't back after {REBOOT_WAIT // 60} minutes")
+        if time.time() >= next_relaunch:
+            relaunch_clients(down)
+            next_relaunch = time.time() + RELAUNCH_EVERY
         time.sleep(20)
         try:
             chars = [Char(name) for name in ('Icepick', 'Burgers')]

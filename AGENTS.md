@@ -8,7 +8,11 @@ This is the user's fork of ClassicUO (github.com/matbess/ClassicUO-ext). All of 
 
 - They play Ultima Online on an Intel Mac through the Sikarugir Wine wrapper `~/Applications/Sikarugir/ClassicUO-Wine10.app`.
   The client lives in its Wine prefix at `drive_c/ClassicUO`, with Razor CE (`~/Games/Razor`); `Play.bat` starts several
-  clients sharing one `settings.json`.
+  clients sharing one `settings.json`. The accounts are burgers (Icepick), burgers2 (Burgers) and burgers3 (Clem).
+  **`tools/uo-agent/relaunch.py`** kills every client and logs the three in again with the saved password (the user,
+  2026-12-20: for frozen clients and failed logins after the nightly reboot): `ClassicUO.exe -username ACCOUNT
+  -autologin true -skiploginscreen`, the wrapper's own Wine and settings; autologin is put back to false after.
+  `wineserver -k` doesn't close the wrapper's wineserver from outside (seen 2026-12-20), so it SIGKILLs what's left.
 - The server is a private one based on the UOSA (Second Age, T2A-era) server code, hosted elsewhere by someone who no
   longer plays. Besides the user's brother (who cooperates) there are now a couple of other players (2026-11-01).
   There's no moderation now. Mining and lumberjacking out in town had a slow, human-like pacing in case old rules come
