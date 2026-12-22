@@ -1,4 +1,14 @@
 {
- "0x000270F2": {"name": "Halbu", "why": "the user, 2026-11-26: a thief, tried to snoop Clem; stay hidden while he's around, and if he reveals you recall away or run and keep trying to hide"},
- "0x00029B13": {"name": "Swearengen", "why": "the user, 2026-11-27: a player killer, tried to kill the user once; stay away from him and stay hidden, and if he reveals you recall away or run and keep trying to hide"}
+ "0x000270F2": {
+  "name": "Halbu",
+  "why": "the user, 2026-11-26: a thief, tried to snoop Clem; stay hidden while he's around, and if he reveals you recall away or run and keep trying to hide"
+ },
+ "0x00029B13": {
+  "name": "Swearengen",
+  "why": "the user, 2026-11-27: a player killer, tried to kill the user once; stay away from him and stay hidden, and if he reveals you recall away or run and keep trying to hide"
+ },
+ "0x00041874": {
+  "name": "Ulani",
+  "why": "Claude, 2026-12-22 01:22 (the user away): stood 1 tile from Burgers at the Ocllo bank while 35 black pearl and 26 mandrake vanished from his pack (stolen, it seems); a player (no title); stay hidden while she's around"
+ }
 }
