@@ -3090,9 +3090,9 @@
  ],
  "castle_updated": "2026-11-23T11:21:01-0800",
  "tools_room": {
-  "updated": "2026-12-22T00:02:35-0800",
-  "bags": 17,
-  "in_use": 17,
+  "updated": "2026-12-22T00:04:00-0800",
+  "bags": 16,
+  "in_use": 16,
   "tools": [
    {
     "name": "0x097bs",
@@ -3136,7 +3136,7 @@
    },
    {
     "name": "shovels",
-    "amount": 671
+    "amount": 621
    }
   ]
  }
