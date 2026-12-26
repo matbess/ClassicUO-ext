@@ -192,6 +192,7 @@ namespace ClassicUO.Game.Managers
             try
             {
                 e = ReadSent(data);
+                bridge.NoteSentForTownGuard(data);
 
                 if (bridge._userActed == null && UserCommand(bridge, data) is string what)
                 {

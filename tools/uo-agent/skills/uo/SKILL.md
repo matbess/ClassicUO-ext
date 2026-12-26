@@ -73,6 +73,14 @@ symlink to `tools/uo-agent`). This skill lives at `tools/uo-agent/skills/uo/SKIL
   themselves makes its bridge refuse everything (423, `takenOver`). Scripts catch `uo.TakenOver` and stop at once,
   sending nothing more to that character. Never resume over it on your own. **But** any request from the user that
   needs a character *is* the handback: run `uo --char NAME handback` and do it, no asking, and mention it in a line.
+- **Attacked or robbed in town: yell "Guards!"** (the user, 2026-12-23: "a general over-arching rule that is always
+  in effect: if someone attacks or steals from you while you're inside town (within the protection of the guards)
+  then you yell guards!"). Every character, every tool, every one-off script, loop running or not. Bridge 19 (build
+  cuo-agent42) does it by itself whatever the rules say: hits going down, the server's "attacking you" or "steal
+  from you", or something gone from the backpack that nothing the character sent explains (`guardsCalled` in
+  /status, "guards called" in /events). When you drive a character by hand in a fight or a theft, yell first too
+  (`uo --char NAME say "Guards!"`), before recalling or hiding, and again while it goes on. (2026-12-22: Burgers was
+  robbed and then killed by a criminal troll at the Ocllo bank while recalls fizzled and nobody called the guards.)
 - **Stop and tell on problems.** When something doesn't match the plan (an item missing, an unexpected answer), the
   script stops and Claude tells the user what it found. No workarounds, no fallbacks, no changing the user's tables
   on its own: offer, then wait. Routine recoveries (world saves, lag, the ~04:15 nightly reboot) carry on.

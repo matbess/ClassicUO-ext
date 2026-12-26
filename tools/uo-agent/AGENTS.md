@@ -106,6 +106,18 @@ The guard goes off with the takeover too (bridge 13, cuo-agent32): before that, 
 kept using Hiding on Burgers while the user played him (2026-11-16 23:30). With an older client, turn the guard off
 (`uo --char NAME guard off` works over a takeover) when a loop stops other than by parking.
 
+**Attacked or robbed in town: "Guards!" (every character, every tool, always; the user, 2026-12-23).** "If someone
+attacks or steals from you while you're inside town (within the protection of the guards) then you yell guards!"
+Bridge 19 (`AgentBridgeTownGuard.cs`, build cuo-agent42) has the town guard call always on, whatever the rules, the
+guard's on/off or a takeover: it says "Guards!" (the guard's `callGuards` words if set) the moment the character loses
+hits, when the server says someone is attacking or stealing from him, and when something in his backpack goes missing
+or a stack shrinks that nothing he sent explains (a double-click, pick-up, drop, equip or target on it in the last
+15 s, a spell's one reagent of each in the last 10 s, or any craft, sale, purchase or trade in the last 15 s). At most
+every 2 s; outside town the words do nothing. /status shows `guardsCalled`, /events "guards called". A session driving
+a character by hand yells first too (`uo --char NAME say "Guards!"`). Why: 2026-12-22 01:43, a thief took Burgers'
+black pearl at the Ocllo bank and a criminal troll killed him while his recalls fizzled; mine.py's stop had turned the
+guard off, so nobody yelled.
+
 **To sort loot, follow `skills/uo-sort/SKILL.md`.** It has the procedure, the safety rules, everything learned about
 the server, and the user's keep rules. It's installed as the user-level skill `uo-sort` through a symlink
 (`~/.claude/skills/uo-sort/SKILL.md` -> this repo's `tools/uo-agent/skills/uo-sort/SKILL.md`), so edit it here and

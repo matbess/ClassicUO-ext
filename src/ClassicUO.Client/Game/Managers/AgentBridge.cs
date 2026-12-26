@@ -39,7 +39,7 @@ namespace ClassicUO.Game.Managers
     {
         private const int FIRST_PORT = 7780;
         private const int LAST_PORT = 7789;
-        private const int VERSION = 18; // 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35); 17: /skilllock?id=&lock=up|down|locked sets one of the character's own skill locks when the rules have "skillLocks" (Icepick's Hiding pointed down for the end of Tinkering; the user, 2026-12-04); 18: /steps walks an exact path of tiles, each step straight to the client's walking, no path finder, in one action (playing back the user's own walks; the user, 2026-12-07)
+        private const int VERSION = 19; // 19: the town guard call, always on whatever the rules or the guard say: "Guards!" the moment the character loses hits, the server says someone is attacking or stealing from him, or something goes missing from his backpack that nothing he sent explains (the user, 2026-12-23, after Burgers was robbed and killed at the Ocllo bank; AgentBridgeTownGuard.cs); 3: /skill takes a target (Animal Taming on the character's own horse); 4: no staff alarm (the user, 2026-11-04: staff get the normal guard); 5: a walk that starts outside the area may go back in; 6: menus, gumps, target cursor, skills and the event log (AgentBridgeDialogs.cs); 7: fights (creatures' health, skills and spells aimed at creatures, running walks that don't wait, doors and keys; the user takes over by giving a command of their own); 8: /cast wait=0 answers at once and the bridge aims the spell's cursor itself when it comes, so the agent keeps moving and looking while the spell goes off, and reads the outcome from the messages (the user, 2026-11-06: "Cast .. then do all the other normal stuff and when a result from the spell shows up result=success/fail"); cursor=0 for a spell with no target (Magic Reflection); 9: /use wait=0 double-clicks and answers at once (a trapped pouch to break paralysis goes off without a word, and waiting for one stopped the bridge); 10: bandages: "useOnGround" kinds are double-clicked where they lie (the pile of bandages on the tower floor) and /use aims at a "patients" character (Isabel's ghost, to train Healing; the user, 2026-11-08); 11: the guard yells for the town guards ("callGuards") the moment the character loses hits (the guards only come for a creature once it has hit someone), and watches creatures: one close by that turns on someone (Criminal, Murderer, Enemy), or a kind to keep away from ("avoid"), sets off the alarm (the user, 2026-11-08, after a creature hit Icepick in town); 12: vendors: /shop says "<name> buy|sell" to a vendor whose title the rules allow and reads his window, /buy and /sell deal in the rules' goods only, /paperdoll reads people's titles (an NPC's "Cador the mapmaker"; a single click shows only the name here) (Clem's trips to the mapmaker, the user, 2026-11-08; AgentBridgeShop.cs); 13: the user taking over switches the guard off (it kept hiding Burgers under the user, 2026-11-16); 14: Recall on any recall rune within reach, not only carried ones (a box, a chest, the bank): the castle's courtyard rune stays in the secure box in its entrance room (the user, 2026-11-18: "You should be able to recall from any rune"); 15: /move ground=1 puts an item down on any spot within reach (x, y), not only at the feet, and the item may lie on the ground already (the castle's south-east table moved aside; the user, 2026-11-18); 16: "aimAt" names the user's own characters that spells, skills and target cursors may be aimed at (training together: Icepick's spells at Bananas for his Resisting Spells, Bananas' Eval Int on Machete; the user, 2026-11-28), /status gives str, dex and int and their locks, and /statlock sets a lock when the rules have "statLocks" (Bananas' Dex locked at 35); 17: /skilllock?id=&lock=up|down|locked sets one of the character's own skill locks when the rules have "skillLocks" (Icepick's Hiding pointed down for the end of Tinkering; the user, 2026-12-04); 18: /steps walks an exact path of tiles, each step straight to the client's walking, no path finder, in one action (playing back the user's own walks; the user, 2026-12-07)
         private const int GUARD_INTERVAL = 250;  // milliseconds between the guard's checks
         private const int GUARDS_GAP = 2000;     // milliseconds: no yelling for the guards more often than this
         private const int ALARM_FILE_INTERVAL = 1000;
@@ -222,6 +222,16 @@ namespace ClassicUO.Game.Managers
             if (_listener != null)
             {
                 TakeSent();
+                _inWork = true;
+
+                try
+                {
+                    TownGuardTick();
+                }
+                finally
+                {
+                    _inWork = false;
+                }
             }
 
             if (_listener != null && _guardOn && _logoutRequest == null)
@@ -346,6 +356,7 @@ namespace ClassicUO.Game.Managers
             _seenCarried.Clear();
             _alarm = null;
             _threat = null;
+            ResetTownGuard();
 
             if (_sending == this)
             {
@@ -492,6 +503,8 @@ namespace ClassicUO.Game.Managers
             }
 
             AddEvent("message", ("text", e.Text), ("type", e.Type.ToString()), ("serial", serial != 0 ? Hex(serial) : null), ("from", e.Name));
+
+            CheckTownGuardMessage(e);
 
             if (_guardOn)
             {
@@ -3269,7 +3282,7 @@ namespace ClassicUO.Game.Managers
                 {
                     // any hits lost: yell for the guards at once, every time (the user, 2026-11-08: "As soon as an
                     // enemy attacks him and he loses any HP then he needs to yell Guards!")
-                    bool yelled = CallGuards(g, now);
+                    bool yelled = CallGuards(g, now) || (now - _lastGuardsCall).TotalMilliseconds < GUARDS_GAP; // the town guard call may have yelled first
                     // a creature that went after him turned Criminal before its first blow: anywhere in sight, it's the likely
                     // one (a caster hits from 10 tiles or more), before any person close by
                     Mobile near = NearestEnemy(rules, 18) ?? NearestStranger(rules, 12);
@@ -4695,6 +4708,11 @@ namespace ClassicUO.Game.Managers
             if (_takenOver != null)
             {
                 w.WriteString("takenOver", _takenOver);
+            }
+
+            if (_lastGuardsReason != null)
+            {
+                w.WriteString("guardsCalled", _lastGuardsReason);
             }
 
             w.WriteString("character", ProfileManager.CurrentProfile?.CharacterName ?? p.Name);
