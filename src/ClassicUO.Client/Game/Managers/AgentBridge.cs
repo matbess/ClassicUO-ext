@@ -5335,6 +5335,7 @@ namespace ClassicUO.Game.Managers
             public bool SkillLocks; // may set its own skill locks (/skilllock: Icepick's Hiding down for Tinkering, the user, 2026-12-04)
             public bool Fight; // may aim skills and spells at creatures anybody may attack, and at itself, and walk without waiting
             public bool HandOver; // a command the user gives themselves (a step, a spell, a skill, a click, a target) stops all actions until /resume
+            public bool GuardsOnHits = true; // the town guard call yells at lost hits (bridge 19); false only where the hits are training (Bananas under Icepick's spells)
             public bool PauseForPeople = true;
             public GuardRules Guard;
 
@@ -5474,6 +5475,11 @@ namespace ClassicUO.Game.Managers
                 if (root.TryGetProperty("handOver", out JsonElement handOver))
                 {
                     rules.HandOver = handOver.GetBoolean();
+                }
+
+                if (root.TryGetProperty("guardsOnHits", out JsonElement guardsOnHits))
+                {
+                    rules.GuardsOnHits = guardsOnHits.GetBoolean();
                 }
 
                 if (root.TryGetProperty("pauseForPeople", out JsonElement pause))
@@ -5675,6 +5681,7 @@ namespace ClassicUO.Game.Managers
                 w.WriteBoolean("statLocks", StatLocks);
                 w.WriteBoolean("skillLocks", SkillLocks);
                 w.WriteBoolean("handOver", HandOver);
+                w.WriteBoolean("guardsOnHits", GuardsOnHits);
 
                 if (Guard != null)
                 {

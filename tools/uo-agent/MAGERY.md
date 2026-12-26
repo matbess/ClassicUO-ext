@@ -51,7 +51,9 @@ want it locked at 90".
 
 ## Safety
 
-- **Bananas' rules have no guard.** A guard's "callGuards" would yell for the guards at every hit he takes.
+- **Bananas' rules have no guard.** A guard's "callGuards" would yell for the guards at every hit he takes. For the
+  same reason they have `"guardsOnHits": false`: bridge 19's always-on town guard call (AGENTS.md) would otherwise
+  yell at every one of Icepick's hits.
 - Icepick checks Bananas' hits right before every cast. If Machete's loop stops for any reason, all three stop:
   Icepick never casts without a healer.
 - The user taking over any of the three stops all three, and nothing more is sent to anyone.

@@ -112,7 +112,9 @@ Bridge 19 (`AgentBridgeTownGuard.cs`, build cuo-agent42) has the town guard call
 guard's on/off or a takeover: it says "Guards!" (the guard's `callGuards` words if set) the moment the character loses
 hits, when the server says someone is attacking or stealing from him, and when something in his backpack goes missing
 or a stack shrinks that nothing he sent explains (a double-click, pick-up, drop, equip or target on it in the last
-15 s, a spell's one reagent of each in the last 10 s, or any craft, sale, purchase or trade in the last 15 s). At most
+15 s, a spell's one reagent of each in the last 10 s, or any craft, sale, purchase or trade in the last 15 s). A bag's contents count as handled when the
+bag was (the sorting session, 2026-12-26: moving a bag of shovels out of the pack). Rules `"guardsOnHits": false`
+leaves out the lost hits only where they're training (Bananas under Icepick's spells, MAGERY.md). At most
 every 2 s; outside town the words do nothing. /status shows `guardsCalled`, /events "guards called". A session driving
 a character by hand yells first too (`uo --char NAME say "Guards!"`). Why: 2026-12-22 01:43, a thief took Burgers'
 black pearl at the Ocllo bank and a criminal troll killed him while his recalls fizzled; mine.py's stop had turned the

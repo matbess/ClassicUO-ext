@@ -6,7 +6,9 @@
   "areas": [
     { "name": "castle magery corner", "box": [930, 2332, 940, 2340], "z": [0, 20] }
   ],
-  // NO guard: it would yell "Guards!" at every hit Icepick lands on him
+  // NO guard: it would yell "Guards!" at every hit Icepick lands on him; and the bridge's town guard call (bridge 19)
+  // leaves his lost hits out for the same reason (it still yells at a theft or "attacking you")
+  "guardsOnHits": false,
   "pauseForPeople": false,
   // Evaluating Intelligence, aimed only at Machete (bridge 16)
   "skills": [16],

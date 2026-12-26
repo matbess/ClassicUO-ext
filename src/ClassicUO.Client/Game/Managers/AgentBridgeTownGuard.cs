@@ -19,7 +19,9 @@ namespace ClassicUO.Game.Managers
     //   - the moment the character loses hits;
     //   - when the server says someone is attacking him, or that he noticed someone trying to steal from him;
     //   - when something in his backpack goes missing, or a stack in it gets smaller, that nothing he sent explains
-    //     (a steal that worked says nothing: Ulani's took 35 black pearl from Burgers' pack without a word).
+    //     (a steal that worked says nothing: Ulani's took 35 black pearl from Burgers' pack without a word). What he
+    //     handled himself is a double-click, pick-up, drop, equip or target on the item or on a bag it was in.
+    // Rules "guardsOnHits": false leaves out the lost hits, only where they're training (Bananas, MAGERY.md).
     // Outside the guards' protection the words do nothing, so it doesn't try to tell town from country.
     internal sealed partial class AgentBridge
     {
@@ -29,7 +31,7 @@ namespace ClassicUO.Game.Managers
 
         private int _townLastHits = -1;
         private DateTime _nextTownCheck;
-        private Dictionary<uint, int> _packAmounts; // what the backpack held at the last check (serial -> amount)
+        private Dictionary<uint, (int Amount, uint Parent)> _packAmounts; // what the backpack held at the last check, and in which container
         private readonly Dictionary<uint, DateTime> _touched = new Dictionary<uint, DateTime>(); // UTC
         private DateTime _lastSpellSent = DateTime.MinValue; // UTC
         private DateTime _lastBulkSent = DateTime.MinValue;  // UTC
@@ -126,7 +128,8 @@ namespace ClassicUO.Game.Managers
 
             if (p.HitsMax > 0)
             {
-                if (_townLastHits >= 0 && p.Hits < _townLastHits)
+                // not where the hits are training: Bananas under Icepick's spells ("guardsOnHits": false; MAGERY.md)
+                if (_townLastHits >= 0 && p.Hits < _townLastHits && _rules?.GuardsOnHits != false)
                 {
                     Rules rules = _rules;
                     Mobile near = rules == null ? null : NearestEnemy(rules, 18) ?? NearestStranger(rules, 12);
@@ -168,7 +171,7 @@ namespace ClassicUO.Game.Managers
                 return;
             }
 
-            var amounts = new Dictionary<uint, int>();
+            var amounts = new Dictionary<uint, (int Amount, uint Parent)>();
             AddPackAmounts(pack, amounts, 0);
 
             if (_packAmounts != null)
@@ -177,29 +180,32 @@ namespace ClassicUO.Game.Managers
                 bool spell = (now - _lastSpellSent).TotalMilliseconds < SPELL_WINDOW;
                 string missing = null;
 
-                foreach (KeyValuePair<uint, int> kv in _packAmounts)
+                foreach (KeyValuePair<uint, (int Amount, uint Parent)> kv in _packAmounts)
                 {
-                    amounts.TryGetValue(kv.Key, out int left);
+                    int left = amounts.TryGetValue(kv.Key, out (int Amount, uint Parent) now2) ? now2.Amount : 0;
+                    int was = kv.Value.Amount;
 
-                    if (left >= kv.Value || bulk)
+                    if (left >= was || bulk)
                     {
                         continue;
                     }
 
-                    if (_touched.TryGetValue(kv.Key, out DateTime at) && (now - at).TotalMilliseconds < TOUCH_WINDOW)
+                    // the item, or a bag it was in or is in now, was handled by the character: moving a bag of shovels
+                    // out of the pack takes everything in it along (the sorting session, 2026-12-26)
+                    if (HandledRecently(kv.Key, now))
                     {
                         continue;
                     }
 
                     // a spell uses up one of each of its reagents
-                    if (spell && left == kv.Value - 1)
+                    if (spell && left == was - 1)
                     {
                         continue;
                     }
 
                     Item item = _world.Items.Get(kv.Key);
                     string name = item?.Name ?? (item != null ? item.ItemData.Name : null) ?? Hex(kv.Key);
-                    missing = (missing == null ? "" : missing + ", ") + $"{kv.Value - left} {name}";
+                    missing = (missing == null ? "" : missing + ", ") + $"{was - left} {name}";
                 }
 
                 if (missing != null)
@@ -213,7 +219,48 @@ namespace ClassicUO.Game.Managers
             _packAmounts = amounts;
         }
 
-        private void AddPackAmounts(Item container, Dictionary<uint, int> amounts, int depth)
+        // the item itself, any container it was in at the last check, or any container it's in now, touched lately
+        private bool HandledRecently(uint serial, DateTime now)
+        {
+            int depth = 0;
+
+            for (uint s = serial; depth < 8; depth++)
+            {
+                if (TouchedRecently(s, now))
+                {
+                    return true;
+                }
+
+                if (_packAmounts == null || !_packAmounts.TryGetValue(s, out (int Amount, uint Parent) was))
+                {
+                    break;
+                }
+
+                s = was.Parent;
+            }
+
+            Item item = _world.Items.Get(serial);
+            depth = 0;
+
+            for (uint parent = item?.Container ?? 0; SerialHelper.IsValid(parent) && depth < 8; depth++)
+            {
+                if (TouchedRecently(parent, now))
+                {
+                    return true;
+                }
+
+                parent = _world.Get(parent) is Item container ? container.Container : 0;
+            }
+
+            return false;
+        }
+
+        private bool TouchedRecently(uint serial, DateTime now)
+        {
+            return _touched.TryGetValue(serial, out DateTime at) && (now - at).TotalMilliseconds < TOUCH_WINDOW;
+        }
+
+        private void AddPackAmounts(Item container, Dictionary<uint, (int Amount, uint Parent)> amounts, int depth)
         {
             if (depth > 6)
             {
@@ -224,16 +271,20 @@ namespace ClassicUO.Game.Managers
             {
                 if (i is Item item && !item.IsDestroyed)
                 {
-                    amounts[item.Serial] = Math.Max((int) item.Amount, 1);
+                    amounts[item.Serial] = (Math.Max((int) item.Amount, 1), container.Serial);
                     AddPackAmounts(item, amounts, depth + 1);
                 }
             }
         }
 
-        // the server: "You see X attacking you!", "You notice X trying to steal from you."
+        // the server: "You see X attacking you!", "You notice X trying to steal from you." Either may come as a system
+        // message or over the attacker's head (RunUO sends "attacking you" over the aggressor), so any speaker but
+        // the character himself
         private void CheckTownGuardMessage(MessageEventArgs e)
         {
-            if (e.Parent != null || string.IsNullOrEmpty(e.Text) || _world.Player == null || _world.Player.IsDead)
+            PlayerMobile p = _world.Player;
+
+            if (string.IsNullOrEmpty(e.Text) || p == null || p.IsDead || e.Parent == p || e.Type == MessageType.Label)
             {
                 return;
             }
