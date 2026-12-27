@@ -2992,7 +2992,7 @@
   "items": 0,
   "label": "castle: free (east 2329, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:40"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406CB34A": {
   "bags": [
@@ -3119,7 +3119,7 @@
   "items": 2,
   "label": "castle: maces & staves (east 2329, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406D171A": {
   "bags": [],
@@ -3133,12 +3133,7 @@
    {
     "kind": "knives",
     "known": 0,
-    "marker": {
-     "name": "a surpassingly accurate butcher knife of vanquishing",
-     "serial": "0x407AB988",
-     "x": 20,
-     "y": 128
-    },
+    "marker": null,
     "serial": "0x409397C9",
     "x": 24,
     "y": 106
@@ -3170,10 +3165,10 @@
     "y": 105
    }
   ],
-  "items": 6,
+  "items": 5,
   "label": "castle: swords (east 2329, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406D313E": {
   "bags": [],
@@ -3242,7 +3237,7 @@
   "items": 6,
   "label": "castle: axes (east 2329, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406D570B": {
   "bags": [],
