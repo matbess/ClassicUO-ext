@@ -372,7 +372,7 @@
   "items": 0,
   "label": "castle: free (east 2335, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B3D52": {
   "bags": [
@@ -443,7 +443,7 @@
    },
    {
     "kind": "spellbooks",
-    "known": 3,
+    "known": 0,
     "marker": {
      "name": "Energy Fied Scroll",
      "serial": "0x406FFAB1",
@@ -471,7 +471,7 @@
   "items": 14,
   "label": "castle: scrolls, circles 1-4 (east 2336, top)",
   "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B4455": {
   "bags": [],
@@ -494,19 +494,32 @@
     "serial": "0x407FE366",
     "x": 18,
     "y": 105
+   },
+   {
+    "kind": "fencing",
+    "known": 0,
+    "marker": {
+     "name": "a kryss of force",
+     "serial": "0x40668CD4",
+     "x": 42,
+     "y": 128
+    },
+    "serial": "0x40802559",
+    "x": 36,
+    "y": 105
    }
   ],
-  "items": 2,
+  "items": 4,
   "label": "castle: best weapons (east 2334, top)",
   "loose": [],
-  "recorded": "2026-11-27 01:27"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B5A69": {
   "bags": [],
   "items": 0,
-  "label": "castle: best armour (east 2334, 2nd) [secure]",
+  "label": "castle: best armour (east 2334, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B630F": {
   "bags": [],
@@ -1550,23 +1563,23 @@
  "0x406B84A2": {
   "bags": [],
   "items": 0,
-  "label": "castle: deeds 3 (east 2335, 3rd) [secure]",
+  "label": "castle: deeds 3 (east 2335, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B8B00": {
   "bags": [],
   "items": 0,
   "label": "castle: studded (east 2333, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B9124": {
   "bags": [],
   "items": 0,
   "label": "castle: shields (east 2333, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406B996B": {
   "bags": [],
@@ -1576,36 +1589,11 @@
   "recorded": "2026-11-20 18:42"
  },
  "0x406BA1AC": {
-  "bags": [
-   {
-    "kind": "GM set 1",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40687509",
-    "x": 18,
-    "y": 105
-   },
-   {
-    "kind": "GM set 2",
-    "known": 0,
-    "marker": null,
-    "serial": "0x404005BF",
-    "x": 68,
-    "y": 105
-   },
-   {
-    "kind": "GM set 3",
-    "known": 0,
-    "marker": null,
-    "serial": "0x403FBB5F",
-    "x": 118,
-    "y": 105
-   }
-  ],
-  "items": 3,
-  "label": "castle: GM armour sets (east 2333, 3rd) [secure]",
+  "bags": [],
+  "items": 0,
+  "label": "castle: GM armour sets (east 2333, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406BB2E2": {
   "bags": [
@@ -2100,7 +2088,7 @@
   "items": 4,
   "label": "castle: plain gear (east 2333, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:52"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406BE5CF": {
   "bags": [],
@@ -2238,7 +2226,7 @@
   "items": 8,
   "label": "castle: chain & ring + coifs (east 2332, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C08EB": {
   "bags": [],
@@ -2328,9 +2316,9 @@
  "0x406C2CF8": {
   "bags": [],
   "items": 0,
-  "label": "castle: deeds 1 (east 2335, top) [secure]",
+  "label": "castle: deeds 1 (east 2335, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C374C": {
   "bags": [
@@ -2351,14 +2339,14 @@
   "items": 2,
   "label": "castle: helms (east 2332, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C3CEA": {
   "bags": [],
   "items": 0,
-  "label": "castle: deeds 2 (east 2335, 2nd) [secure]",
+  "label": "castle: deeds 2 (east 2335, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C4DA6": {
   "bags": [],
@@ -2700,7 +2688,7 @@
    }
   ],
   "items": 3,
-  "label": "castle: attack wands (east 2331, top) [secure]",
+  "label": "castle: attack wands (east 2331, top)",
   "loose": [
    {
     "amount": 1,
@@ -2710,14 +2698,14 @@
     "y": 132
    }
   ],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406C5FE8": {
   "bags": [],
   "items": 0,
   "label": "castle: leather + caps (east 2332, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C6A1A": {
   "bags": [
@@ -2844,28 +2832,23 @@
    }
   ],
   "items": 2,
-  "label": "castle: jewellery (east 2331, 3rd) [secure]",
+  "label": "castle: jewellery (east 2331, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406C7AEA": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2334, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:41"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C80EE": {
   "bags": [
    {
     "kind": "plate tunics",
     "known": 0,
-    "marker": {
-     "name": "a platemail tunic of invulnerability",
-     "serial": "0x4073B9ED",
-     "x": 18,
-     "y": 129
-    },
+    "marker": null,
     "serial": "0x409397BD",
     "x": 18,
     "y": 105
@@ -2873,12 +2856,7 @@
    {
     "kind": "plate arms",
     "known": 0,
-    "marker": {
-     "name": "durable platemail arms of guarding",
-     "serial": "0x406E5B90",
-     "x": 47,
-     "y": 128
-    },
+    "marker": null,
     "serial": "0x4098CCED",
     "x": 48,
     "y": 105
@@ -2886,12 +2864,7 @@
    {
     "kind": "plate gloves",
     "known": 0,
-    "marker": {
-     "name": "platemail gloves of guarding",
-     "serial": "0x407E710E",
-     "x": 74,
-     "y": 128
-    },
+    "marker": null,
     "serial": "0x409397B8",
     "x": 73,
     "y": 105
@@ -2899,12 +2872,7 @@
    {
     "kind": "plate legs",
     "known": 0,
-    "marker": {
-     "name": "durable platemail legs of guarding",
-     "serial": "0x40624230",
-     "x": 98,
-     "y": 128
-    },
+    "marker": null,
     "serial": "0x409397D0",
     "x": 102,
     "y": 105
@@ -2912,21 +2880,32 @@
    {
     "kind": "plate gorgets",
     "known": 0,
-    "marker": {
-     "name": "a platemail gorget of guarding",
-     "serial": "0x4073B9FC",
-     "x": 131,
-     "y": 128
-    },
+    "marker": null,
     "serial": "0x409397C8",
     "x": 118,
     "y": 105
+   },
+   {
+    "kind": "plate tunics",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4080251D",
+    "x": 18,
+    "y": 105
    }
   ],
-  "items": 10,
+  "items": 7,
   "label": "castle: plate (east 2332, top)",
-  "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "loose": [
+   {
+    "amount": 1,
+    "name": "a female plate of hardening",
+    "serial": "0x406666B1",
+    "x": 18,
+    "y": 105
+   }
+  ],
+  "recorded": "2026-12-26 17:28"
  },
  "0x406C8AC2": {
   "bags": [],
@@ -2947,9 +2926,9 @@
    }
   ],
   "items": 1,
-  "label": "castle: healing wands (east 2331, 2nd) [secure]",
+  "label": "castle: healing wands (east 2331, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406C9B38": {
   "bags": [
@@ -2973,12 +2952,25 @@
     "serial": "0x4098CD10",
     "x": 72,
     "y": 105
+   },
+   {
+    "kind": "hats",
+    "known": 0,
+    "marker": {
+     "name": "a magical wizard's hat",
+     "serial": "0x401420AD",
+     "x": 113,
+     "y": 128
+    },
+    "serial": "0x4098E04E",
+    "x": 118,
+    "y": 105
    }
   ],
-  "items": 3,
-  "label": "castle: magic clothing (east 2331, floor) [secure]",
+  "items": 5,
+  "label": "castle: magic clothing (east 2331, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406CA3C4": {
   "bags": [],
@@ -3013,7 +3005,7 @@
   "items": 2,
   "label": "castle: polearms (east 2330, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406CBA5B": {
   "bags": [
@@ -3034,7 +3026,7 @@
   "items": 2,
   "label": "castle: fencing (east 2330, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406CBEE6": {
   "bags": [],
@@ -3075,7 +3067,7 @@
   "items": 4,
   "label": "castle: archery (east 2330, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:51"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406CEC4A": {
   "bags": [
@@ -3089,16 +3081,16 @@
    }
   ],
   "items": 1,
-  "label": "castle: treasure maps (east 2334, 3rd) [secure]",
+  "label": "castle: treasure maps (east 2334, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:52"
+  "recorded": "2026-12-26 17:28"
  },
  "0x406CF6F8": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2330, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:40"
+  "recorded": "2026-12-26 17:27"
  },
  "0x406CFDBC": {
   "bags": [
