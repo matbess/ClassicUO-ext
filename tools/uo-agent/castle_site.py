@@ -309,7 +309,10 @@ def hall_floor(p):
 
 def table_crossing(pts3):
     """The index k of the route's stretch pts3[k] -> pts3[k+1] that passes the user's tables (the ground floor's
-    corridor at y 2323 across x 941-944, between the stand in front and the one behind), or None."""
+    corridor at y 2323 across x 941-944, between the stand in front and the one behind), or None. None with no table
+    gate (castle.TABLE_GATE, the user's new layout 2026-12-26)."""
+    if not castle.TABLE_GATE:
+        return None
     fx, bx = castle.TABLE_STAND[0], castle.TABLE_STAND_BEHIND[0]
     for k, (a, b) in enumerate(zip(pts3, pts3[1:])):
         if a[2] or b[2] or a[1] != castle.TABLE_STAND[1] or b[1] != castle.TABLE_STAND[1]:
@@ -556,7 +559,7 @@ class Mover:
         raise self.uo.BridgeError(0, f"could not get within {reach} of {serial} at {spot['x']},{spot['y']}")
 
     def open_table(self):
-        if self.table_opened:
+        if self.table_opened or not castle.TABLE_GATE:
             return
         castle.info = self.info
         # next to the table first: from the far end of the user's vault the tables are out of his client's sight
@@ -592,6 +595,8 @@ class Mover:
         The sorting steps (look, idall, plan, sortbatch) pass final=False and leave it aside: the user, 2026-11-20:
         "Remove the table once at the start then wait until the very end after you put all the empty bags away then
         lock the table back down". finish.py closes it."""
+        if not castle.TABLE_GATE:
+            return
         if not final:
             if self.table_opened:
                 self.say('the table stays aside until the sort is finished (finish.py puts it back)')

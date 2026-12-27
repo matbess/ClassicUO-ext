@@ -93,6 +93,8 @@ class Trip:
     # what he knows
     def open_blocked(self):
         b = dict(self.site.blocking)
+        if not S.TABLE_GATE:  # no gate (2026-12-26): the furniture as it stands
+            return b
         b.pop((S.TABLE_HOME[0], S.TABLE_HOME[1], 'g'), None)
         b[(S.TABLE_ASIDE[0], S.TABLE_ASIDE[1], 'g')] = S.TABLE
         return b

@@ -1,5 +1,5 @@
 {
-"about": "Make sorter/castle_map.json: the castle's floor plan from the game's own data, and its furniture.",
+"about": "Make sorter/castle_map.json: the castle's floor plan from the game's own data, and its furniture. The tables corrected by hand on 2026-12-26 for the user's new layout (no table gate; the row along the north wall, 929-942,2322).",
 "origin": [
 920,
 2320
@@ -128,8 +128,8 @@
 "serial": "0x405E7C85",
 "type": "table",
 "graphic": "0x0B34",
-"x": 943,
-"y": 2323,
+"x": 929,
+"y": 2322,
 "z": 6,
 "blocks": true,
 "height": 6
@@ -318,8 +318,8 @@
 "serial": "0x40781C66",
 "type": "table",
 "graphic": "0x0B35",
-"x": 936,
-"y": 2349,
+"x": 940,
+"y": 2322,
 "z": 6,
 "blocks": true,
 "height": 6
@@ -638,8 +638,8 @@
 "serial": "0x408793A4",
 "type": "table",
 "graphic": "0x0B34",
-"x": 943,
-"y": 2324,
+"x": 942,
+"y": 2322,
 "z": 6,
 "blocks": true,
 "height": 6
@@ -1188,9 +1188,9 @@
 "serial": "0x40908E5D",
 "type": "table",
 "graphic": "0x0B34",
-"x": 925,
-"y": 2350,
-"z": 6,
+"x": 940,
+"y": 2336,
+"z": 26,
 "blocks": true,
 "height": 6
 },
@@ -1198,9 +1198,9 @@
 "serial": "0x40909037",
 "type": "table",
 "graphic": "0x0B34",
-"x": 927,
-"y": 2350,
-"z": 6,
+"x": 939,
+"y": 2335,
+"z": 26,
 "blocks": true,
 "height": 6
 },
@@ -3163,6 +3163,36 @@
 "z": 14,
 "blocks": true,
 "height": 4
+},
+{
+"serial": "0x407BDEC4",
+"type": "table",
+"graphic": "0x0B35",
+"x": 941,
+"y": 2322,
+"z": 6,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405B2CD6",
+"type": "table",
+"graphic": "0x0B34",
+"x": 938,
+"y": 2336,
+"z": 26,
+"blocks": true,
+"height": 6
+},
+{
+"serial": "0x405B31D1",
+"type": "table",
+"graphic": "0x0B34",
+"x": 939,
+"y": 2337,
+"z": 26,
+"blocks": true,
+"height": 6
 }
 ],
 "walked": [

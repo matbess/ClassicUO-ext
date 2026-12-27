@@ -185,8 +185,8 @@ class Walker:
 
     def enter(self):
         """Behind the tables: to the stand in front, the table aside, through. Nothing to do if he's behind already
-        (or the table is aside: then straight through)."""
-        if self.is_behind():
+        (or the table is aside: then straight through). With no table gate, nothing: the way is open."""
+        if not S.TABLE_GATE or self.is_behind():
             return
         self.go(S.TABLE_FRONT, "to the user's table")
         self.open_table()
@@ -195,6 +195,8 @@ class Walker:
     def open_table(self):
         """The table released and put aside (from in front or from behind: both are in reach of it and of the
         spot aside), unless it stands aside already."""
+        if not S.TABLE_GATE:
+            return
         if self.table_at() == S.TABLE_HOME:
             if self.locked(S.TABLE):
                 self.house('i wish to release this', 'no longer locked down')
@@ -206,6 +208,9 @@ class Walker:
 
     def leave(self, park=S.PARK):
         """Out past the tables, the table back and locked down from in front as he passes it, then to park."""
+        if not S.TABLE_GATE:
+            self.go(park, 'to the middle of the great hall')
+            return
         if self.is_behind():
             self.go(S.TABLE_BEHIND, "to the user's table")
             self.open_table()  # he may have started behind it, with the table locked in its place (2026-12-05)
@@ -214,6 +219,8 @@ class Walker:
         self.go(park, 'to the middle of the great hall')
 
     def close_table(self):
+        if not S.TABLE_GATE:
+            return
         at = self.table_at()
         here = self.here()[:2]
         if here not in (S.TABLE_FRONT, S.TABLE_BEHIND):

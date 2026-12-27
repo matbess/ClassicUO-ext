@@ -14,6 +14,7 @@ def setup(**kw):
 
 
 class TestWalking(unittest.TestCase):
+    @unittest.skipUnless(S.TABLE_GATE, 'no table gate since 2026-12-26 (the user\'s new layout)')
     def test_in_and_out_past_the_table(self):
         castle, bridge, w = setup(loot=False)
         w.enter()
@@ -29,6 +30,21 @@ class TestWalking(unittest.TestCase):
         self.assertEqual(castle.events('PATHFINDER'), [], 'every hop should be a straight line he can walk')
         # 2026-12-06: a ride through the gap past the tables went nowhere, 60 times over: a step at a time there
         self.assertEqual(castle.events('TABLE GAP'), [])
+
+    def test_no_table_to_move_with_the_new_layout(self):
+        # the user, 2026-12-26: the tables stand in a row along the north wall, the way to the forge is open: "yes
+        # that's my new layout, update the scripts". In along the corridor past 943,2323, out again, no table touched
+        if S.TABLE_GATE:
+            self.skipTest('the table gate is on')
+        castle, bridge, w = setup(loot=False)
+        w.enter()
+        w.go(S.TABLE_BEHIND)
+        w.go(S.DEPOT)
+        w.leave()
+        self.assertEqual(castle.here(), S.PARK)
+        self.assertEqual(castle.events('house'), [])
+        self.assertEqual([e for e in castle.events('move') if e[2] in (S.TABLE, S.TABLE_OTHER)], [])
+        self.assertEqual(castle.events('PATHFINDER'), [])
 
     def test_up_the_west_stairs_and_off_them(self):
         # 2026-12-07 12:26: at the top of the west stairs a ride east took him back down beside the top step,
@@ -59,6 +75,7 @@ class TestWalking(unittest.TestCase):
         self.assertEqual(castle.events('steps'), [])
         self.assertTrue(castle.events('travel'))
 
+    @unittest.skipUnless(S.TABLE_GATE, 'no table gate since 2026-12-26 (the user\'s new layout)')
     def test_the_table_is_locked_from_in_front_as_he_passes(self):
         # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE. Don't go to the great hall and then back"
         castle, bridge, w = setup(loot=False)
@@ -94,9 +111,11 @@ class TestWalking(unittest.TestCase):
 
     def test_a_takeover_stops_at_once(self):
         castle, bridge, w = setup(loot=False)
-        castle.faults.append((castle.actions + 3, 'takeover', 'a step at 12:00:00'))
+        castle.faults.append((castle.actions + 2, 'takeover', 'a step at 12:00:00'))
         with self.assertRaises(UserHas):
             w.enter()
+            w.go(S.TABLE_BEHIND)
+            w.go(S.DEPOT)
         steps = len(castle.events('step'))
         with self.assertRaises(UserHas):
             w.go((935, 2338))
@@ -108,6 +127,8 @@ class TestWalking(unittest.TestCase):
         castle.faults.append((castle.actions + 2, 'quiet', 'no answer when opening'))
         with self.assertRaises(Stop) as e:
             w.enter()
+            w.go(S.TABLE_BEHIND)
+            w.go(S.DEPOT)
         self.assertIn('no answer', str(e.exception))
         self.assertTrue(castle.halted)
 

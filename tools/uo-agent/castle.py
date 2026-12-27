@@ -57,7 +57,13 @@ HALL = (935, 2338)               # where he's left inside: the great hall, by th
 # east wall, the user's vault and the east intake chests. Clem moves only the one at 943,2323, on his route's row
 # (y 2323): aside to 942,2324, out of that row, and back and locked down at the end; the one at 943,2324 is never
 # moved. He works it from in front (941,2323) or from behind (944,2323): both spots within reach from either.
-TABLE = '0x405E7C85'             # the table at 943,2323
+# The table gate (CASTLE.md "The tables"): from 2026-11-20 to 2026-12-26 two locked-down tables across the corridor at
+# 943,2323-2324 shut off the forge, the east wall and the user's vault, and Clem released and moved one to get past.
+# The user, 2026-12-26: their tables now stand in one row along the north corridor's north wall (929-942,2322), and
+# the corridor to the forge is open: "yes that's my new layout, update the scripts". No table is moved or locked now;
+# set this back to True (and the places below) if a gate comes back.
+TABLE_GATE = False
+TABLE = '0x405E7C85'             # the table at 943,2323 (now 929,2322, in the row)
 TABLE_OTHER = '0x408793A4'       # the one at 943,2324, checked locked down
 TABLE_HOME, TABLE_ASIDE = (943, 2323), (942, 2324)
 TABLE_STAND = (941, 2323)        # in front (the great hall side), on the route
@@ -405,6 +411,9 @@ def go_out():
 
 
 def table(action):
+    if not TABLE_GATE:
+        say(f'no table to {action}: the way to the forge is open (the tables are in a row by the north wall, 2026-12-26)')
+        return
     at = spot_or_none(TABLE)
     if action == 'open':
         if at != TABLE_HOME:  # aside already, at 942,2324 or wherever the user put it (941,2324, 2026-11-21)

@@ -31,10 +31,10 @@ the short version: what each job is, the command, and what to tell the user.
 
 ## Rules that are always on
 
-- **Doors always end locked and closed. The user's table** (943,2323) stands across the corridor and shuts off the
-  forge corner, the east wall, the user's vault and the dump chests: a job that pushes it aside ends with it back
-  and locked down ("LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE"). `finish.py --side east --floor` does that and parks
-  Clem in the middle of the great hall (933,2336). If a job stops early: `python3 -I castle.py table close`.
+- **Doors always end locked and closed.** **No table gate since 2026-12-26:** the user's tables stand in one row
+  along the north corridor's north wall and the way to the forge, the east wall, the user's vault and the dump chests
+  is open ("yes that's my new layout, update the scripts"); nothing moves or locks a table (`castle.TABLE_GATE`,
+  CASTLE.md "The tables"). `finish.py --side east --floor` parks Clem in the middle of the great hall (933,2336).
 - **Never leave Clem outside**; park him inside. Gray creatures aren't hostile. His fight logic is weak (fix later).
 - **Never open a pouch in Clem's pack**: the user's 3 trapped pouches (offLimits in his rules; `uo.call` refuses).
 - **The user's loot bag stays in Clem's pack** (0x409167C6 on 2026-11-24): never move it out, empty it away or offer

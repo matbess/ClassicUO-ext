@@ -205,7 +205,17 @@ into its castle chest at its tower spot, back by castle.py out. What was learned
 - Loose crafting things went to the forge (cloth & leather, tools, boards & logs, ingots), not where they lay.
 - The **user's table** never had to move: the y 2350 row runs round it to the user's vault (the user was told).
 
-## The tables (from 2026-11-20)
+## The tables (from 2026-11-20; no gate since 2026-12-26)
+
+**2026-12-26: no table gate.** The user moved their tables into one row along the north corridor's north wall
+(929-942,2322: the old gate table 0x405E7C85 is at 929,2322, 0x408793A4 at 942,2322), so the corridor at 943,2323-2324
+is open and the forge, the east wall, the user's vault and the east intake chests are reached without moving
+anything: "yes that's my new layout, update the scripts". `castle.TABLE_GATE` and `sorter/site.py TABLE_GATE` are
+False: no table is released, moved or locked (`castle.py table` says so and does nothing), and the sorter's map has
+the tables where they stand now. What follows is how the gate worked, kept for if one comes back (set both flags to
+True, the places in castle.py and site.py, and the furniture in sorter/castle_map.json; the gate's tests skip while
+it's off).
+
 
 The user moved their two tables to the west end of the forge corner: locked down across the corridor at 943,2323
 and 943,2324 ("the forge area is blocked off now too"; at 948-949,2328 the east wall's 2329 stack could be reached

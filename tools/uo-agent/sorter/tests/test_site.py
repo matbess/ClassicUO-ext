@@ -102,6 +102,7 @@ class TestRoutes(unittest.TestCase):
         self.assertEqual(stairs[-1].end, (921, 2327))
         self.assertEqual(legs[-1].end, S.TABLE_FRONT)
 
+    @unittest.skipUnless(S.TABLE_GATE, 'no table gate since 2026-12-26 (the user\'s new layout)')
     def test_behind_the_tables_only_with_the_table_aside(self):
         self.assertIsNone(SITE.route(node(S.TABLE_FRONT), node(S.TABLE_BEHIND)))
         aside = dict(SITE.blocking)

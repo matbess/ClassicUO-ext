@@ -29,14 +29,24 @@ def trip_for(castle, state=None):
                 save_label=lambda s, t: castle.labels.__setitem__(s, t))
 
 
+def assert_tables(test, castle):
+    """With the table gate (to 2026-12-26): the table back in its place, locked down. Without it (the user's new
+    layout): no table touched, no house command said."""
+    t = castle.items[S.TABLE]
+    if S.TABLE_GATE:
+        test.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
+        return
+    test.assertEqual(castle.events('house'), [])
+    test.assertEqual([e for e in castle.events('move') if e[2] in (S.TABLE, S.TABLE_OTHER)], [])
+
+
 def assert_done(test, castle, report):
     for ch in INTAKE:
         test.assertEqual(castle.children(ch), [], ch)
     test.assertEqual(castle.events('OVERWEIGHT'), [])
     test.assertEqual(castle.events('PATHFINDER'), [])
     test.assertEqual(castle.here(), S.PARK)
-    t = castle.items[S.TABLE]
-    test.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
+    assert_tables(test, castle)
     for k in ('NO ROOM', 'could not put away', 'left where it was', 'bags still holding things'):
         test.assertEqual(report.get(k, []), [], k)
 
@@ -100,6 +110,7 @@ class TestStopping(unittest.TestCase):
         self.assertGreater(len(c.events('step')), steps)
         assert_done(self, c, report)
 
+    @unittest.skipUnless(S.TABLE_GATE, 'no table gate since 2026-12-26 (the user\'s new layout)')
     def test_any_other_stop_still_locks_the_table_on_the_way_out(self):
         # the user, 2026-11-20: "LOCK THE TABLE DOWN RIGHT WHEN YOU LEAVE": doors and the table always end locked
         c = world.build()
@@ -148,6 +159,7 @@ class TestKeepRules(unittest.TestCase):
 
 
 class TestWhereHeStarts(unittest.TestCase):
+    @unittest.skipUnless(S.TABLE_GATE, 'no table gate since 2026-12-26 (the user\'s new layout)')
     def test_behind_the_table_with_it_locked_in_its_place(self):
         # 2026-12-05: another job left Clem at the dump chests, behind the table, and locked the table at home: he
         # goes out by moving it aside from behind, and locks it back as he passes

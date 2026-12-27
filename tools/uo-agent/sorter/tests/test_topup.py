@@ -73,10 +73,14 @@ class TestTopUp(unittest.TestCase):
         report = trip_for(both).run(sort=True, topup=True)
         assert_done(self, both, report)
         self.assertEqual(counts(both, ENTRANCE)[BY_NAME['garlic']], TOPUP)
-        # never back to the great hall in the middle, the table opened once
+        # never back to the great hall in the middle (with the table gate: the table opened once)
         hall = [k for k, e in enumerate(both.log) if e[1] == 'step' and e[2][:2] == S.PARK]
-        self.assertTrue(hall and min(hall) > max(k for k, e in enumerate(both.log) if e[1] == 'house'))
-        self.assertEqual([e[2] for e in both.events('house')], ['i wish to release this', 'i wish to lock this down'])
+        if S.TABLE_GATE:
+            self.assertTrue(hall and min(hall) > max(k for k, e in enumerate(both.log) if e[1] == 'house'))
+            self.assertEqual([e[2] for e in both.events('house')], ['i wish to release this', 'i wish to lock this down'])
+        else:
+            dump = [k for k, e in enumerate(both.log) if e[1] == 'step' and e[2][:2] == S.DEPOT]
+            self.assertTrue(hall and dump and min(hall) > max(dump), 'back to the great hall only at the end')
         # and less walking than the two done one after the other
         one, two = stocked(), world.build()
         trip_for(one).run(sort=False, topup=True)

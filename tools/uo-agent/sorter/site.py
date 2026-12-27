@@ -35,6 +35,9 @@ ROUTE = [(934, 2338, 6), (933, 2338, 6), (933, 2333, 6), (928, 2332, 26), (928, 
          (939, 2350, 6)]
 
 # places (ground floor)
+# no table gate since 2026-12-26 (castle.TABLE_GATE): the user's tables stand in one row along the north corridor's
+# north wall (929-942,2322) and the way to the forge is open; nothing below is moved or locked while this is False
+TABLE_GATE = False
 TABLE = '0x405E7C85'            # the user's table Clem moves (castle.TABLE)
 TABLE_OTHER = '0x408793A4'      # the one beside it, never moved
 TABLE_HOME, TABLE_ASIDE = (943, 2323), (942, 2324)

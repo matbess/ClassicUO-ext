@@ -24,6 +24,10 @@ them apart into small straight lines."
 
 ## The castle as the sorter sees it
 
+**No table gate since 2026-12-26** (`site.TABLE_GATE` False, the user's new layout: the tables in a row along the
+north wall, the corridor at 943,2323 open): `enter`, `open_table`, `close_table` do nothing and `leave` just walks to
+park; the gate's tests skip. The rest of this section describes the gate as it was.
+
 Everything the sorter touches lies **behind the user's table** (943,2323), along one walkway:
 
 ```

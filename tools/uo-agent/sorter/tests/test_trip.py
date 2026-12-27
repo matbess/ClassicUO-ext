@@ -9,6 +9,7 @@ from sorter import site as S
 from sorter.bridge import Bridge, Stop, UserHas
 from sorter.tests import world
 from sorter.trip import Trip
+from sorter.tests.test_regressions import assert_tables
 
 PLAN = castle_plan.plan()
 
@@ -50,9 +51,9 @@ class TestASort(unittest.TestCase):
     def test_he_ends_in_the_great_hall_with_the_table_locked(self):
         c = self.castle
         self.assertEqual(c.here(), S.PARK)
-        t = c.items[S.TABLE]
-        self.assertEqual(((t['x'], t['y']), t['locked']), (S.TABLE_HOME, True))
+        assert_tables(self, c)
 
+    @unittest.skipUnless(S.TABLE_GATE, 'no table gate since 2026-12-26 (the user\'s new layout)')
     def test_the_table_is_opened_once_and_closed_once(self):
         house = [e[2] for e in self.castle.events('house')]
         self.assertEqual(house, ['i wish to release this', 'i wish to lock this down'])
