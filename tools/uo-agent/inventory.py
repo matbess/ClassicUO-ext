@@ -248,7 +248,11 @@ def castle_chests(info, labels, names, known, every):
         try:
             if serial not in plan:  # a bag: opened straight, so a bag that never answers isn't waited on as a save
                 uo.walk_near(info, serial)
-                items = uo.call(info, 'POST', '/open', serial=serial)['contents']['items']
+                opened = uo.call(info, 'POST', '/open', serial=serial)
+                if 'contents' not in opened:  # 2026-12-26: a bag in the best armour chest came back without them
+                    say(f'{serial} opened without its contents ({opened}); counted as unopened')
+                    return []
+                items = opened['contents']['items']
                 uo.call(info, 'POST', '/close', serial=serial)
                 return items
             return look.open_once(info, serial)
