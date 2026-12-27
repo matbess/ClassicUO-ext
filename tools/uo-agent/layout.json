@@ -8,31 +8,38 @@
  },
  "0x40589C3C": {
   "bags": [],
-  "items": 2,
+  "items": 3,
   "label": "castle: cooking (forge 2326, floor)",
   "loose": [
    {
-    "amount": 59499,
-    "name": "fish steaks",
-    "serial": "0x4059BBD1",
-    "x": 18,
-    "y": 124
+    "amount": 252,
+    "name": "252 cut of raw ribs",
+    "serial": "0x4061D3B8",
+    "x": 108,
+    "y": 105
+   },
+   {
+    "amount": 59493,
+    "name": "59493 fish steak",
+    "serial": "0x407B024F",
+    "x": 51,
+    "y": 145
    },
    {
     "amount": 57334,
     "name": "57334 raw fish steak",
     "serial": "0x409E0FE0",
-    "x": 42,
-    "y": 119
+    "x": 43,
+    "y": 122
    }
   ],
-  "recorded": "2026-11-21 16:37"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058A89F": {
   "bags": [
    {
     "kind": "smith's hammer",
-    "known": 32,
+    "known": 0,
     "marker": {
      "name": "smith's hammer",
      "serial": "0x40952B65",
@@ -45,7 +52,7 @@
    },
    {
     "kind": "saw",
-    "known": 52,
+    "known": 0,
     "marker": {
      "name": "saw",
      "serial": "0x407E82D6",
@@ -60,44 +67,38 @@
   "items": 4,
   "label": "castle: tools (forge 2327, 3rd)",
   "loose": [],
-  "recorded": "2026-11-21 18:01"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058B001": {
-  "bags": [],
-  "items": 1,
+  "bags": [
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40421211",
+    "x": 94,
+    "y": 146
+   }
+  ],
+  "items": 2,
   "label": "castle: boards & logs (forge 2326, 2nd)",
   "loose": [
    {
-    "amount": 7996,
-    "name": "boards",
-    "serial": "0x4058FA6F",
+    "amount": 6967,
+    "name": "6967 board",
+    "serial": "0x407F85A9",
     "x": 55,
     "y": 130
    }
   ],
-  "recorded": "2026-11-21 16:37"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058C67C": {
   "bags": [],
-  "items": 2,
+  "items": 0,
   "label": "castle: ingots (forge 2326, top)",
-  "loose": [
-   {
-    "amount": 516,
-    "name": "iron ingots",
-    "serial": "0x404DD3CA",
-    "x": 23,
-    "y": 128
-   },
-   {
-    "amount": 1,
-    "name": "iron ingot",
-    "serial": "0x4080065F",
-    "x": 33,
-    "y": 108
-   }
-  ],
-  "recorded": "2026-11-21 16:37"
+  "loose": [],
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058CCBA": {
   "bags": [],
@@ -105,28 +106,28 @@
   "label": "castle: cloth & leather (forge 2326, 3rd)",
   "loose": [
    {
-    "amount": 2329,
-    "name": "cut cloth",
+    "amount": 2330,
+    "name": "cut cloth (2330 yards)",
     "serial": "0x404734B8",
     "x": 68,
     "y": 114
    },
    {
-    "amount": 517,
-    "name": "417 pieces of leather",
+    "amount": 728,
+    "name": "728 pieces of leather",
     "serial": "0x40891EA1",
-    "x": 23,
-    "y": 130
+    "x": 18,
+    "y": 120
    }
   ],
-  "recorded": "2026-11-27 01:11"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058D51C": {
   "bags": [],
   "items": 0,
   "label": "castle: smelting 2 (forge 2322, 2nd)",
   "loose": [],
-  "recorded": "2026-11-21 16:37"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058DAD8": {
   "bags": [],
@@ -140,13 +141,13 @@
   "items": 0,
   "label": "castle: smelting 3 (forge 2322, 3rd)",
   "loose": [],
-  "recorded": "2026-11-21 16:37"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058E8DE": {
   "bags": [
    {
     "kind": "saw",
-    "known": 34,
+    "known": 0,
     "marker": {
      "name": "saw",
      "serial": "0x407BE551",
@@ -159,7 +160,7 @@
    },
    {
     "kind": "saw",
-    "known": 54,
+    "known": 0,
     "marker": {
      "name": "saw",
      "serial": "0x407BF1DB",
@@ -172,7 +173,7 @@
    },
    {
     "kind": "saw",
-    "known": 26,
+    "known": 0,
     "marker": {
      "name": "saw",
      "serial": "0x408C50AA",
@@ -187,14 +188,14 @@
   "items": 6,
   "label": "castle: tools 2 (forge 2327, floor)",
   "loose": [],
-  "recorded": "2026-11-21 18:01"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4058EDBE": {
   "bags": [],
   "items": 0,
   "label": "castle: smelting 4 (forge 2322, floor)",
   "loose": [],
-  "recorded": "2026-11-21 16:37"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4059020A": {
   "bags": [
@@ -222,10 +223,529 @@
  },
  "0x40590715": {
   "bags": [],
-  "items": 0,
+  "items": 74,
   "label": "castle: smelting 1 (forge 2322, top)",
-  "loose": [],
-  "recorded": "2026-11-21 16:37"
+  "loose": [
+   {
+    "amount": 1,
+    "name": "a war mace of might",
+    "serial": "0x407035A3",
+    "x": 79,
+    "y": 120
+   },
+   {
+    "amount": 1,
+    "name": "a war mace of might",
+    "serial": "0x4072B956",
+    "x": 74,
+    "y": 122
+   },
+   {
+    "amount": 1,
+    "name": "a surpassingly accurate axe",
+    "serial": "0x408BC346",
+    "x": 36,
+    "y": 137
+   },
+   {
+    "amount": 1,
+    "name": "a durable maul",
+    "serial": "0x408FBBA1",
+    "x": 48,
+    "y": 117
+   },
+   {
+    "amount": 1,
+    "name": "a platemail gorget of defense",
+    "serial": "0x407D73FA",
+    "x": 18,
+    "y": 108
+   },
+   {
+    "amount": 1,
+    "name": "ringmail gloves of defense",
+    "serial": "0x409019CA",
+    "x": 118,
+    "y": 141
+   },
+   {
+    "amount": 1,
+    "name": "a short spear of clumsiness (30 charges)",
+    "serial": "0x409A2180",
+    "x": 110,
+    "y": 121
+   },
+   {
+    "amount": 1,
+    "name": "a durable, accurate viking sword",
+    "serial": "0x4048B4C8",
+    "x": 32,
+    "y": 139
+   },
+   {
+    "amount": 1,
+    "name": "a plate helm of guarding",
+    "serial": "0x405B6672",
+    "x": 71,
+    "y": 138
+   },
+   {
+    "amount": 1,
+    "name": "katana",
+    "serial": "0x40960C32",
+    "x": 18,
+    "y": 134
+   },
+   {
+    "amount": 1,
+    "name": "a durable, accurate bardiche",
+    "serial": "0x4074E13E",
+    "x": 67,
+    "y": 128
+   },
+   {
+    "amount": 1,
+    "name": "ringmail leggings of defense and night eyes (11 charges)",
+    "serial": "0x4078284E",
+    "x": 18,
+    "y": 121
+   },
+   {
+    "amount": 1,
+    "name": "a helmet of defense",
+    "serial": "0x4094257A",
+    "x": 18,
+    "y": 112
+   },
+   {
+    "amount": 1,
+    "name": "a buckler of guarding",
+    "serial": "0x4086FD50",
+    "x": 67,
+    "y": 111
+   },
+   {
+    "amount": 1,
+    "name": "katana",
+    "serial": "0x408B7BAF",
+    "x": 86,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a substantial dagger",
+    "serial": "0x4088122D",
+    "x": 108,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a massive war hammer of mage's bane and might (15 charges)",
+    "serial": "0x408B9C9C",
+    "x": 18,
+    "y": 145
+   },
+   {
+    "amount": 1,
+    "name": "durable ringmail leggings of defense",
+    "serial": "0x408BAB4B",
+    "x": 76,
+    "y": 123
+   },
+   {
+    "amount": 1,
+    "name": "a fortified, accurate mace",
+    "serial": "0x4080EAA7",
+    "x": 41,
+    "y": 107
+   },
+   {
+    "amount": 1,
+    "name": "a surpassingly accurate battle axe of feeblemindedness and might (40 charges)",
+    "serial": "0x408108BC",
+    "x": 22,
+    "y": 148
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x40985703",
+    "x": 100,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a large battle axe",
+    "serial": "0x4074BE8A",
+    "x": 96,
+    "y": 125
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x407D352D",
+    "x": 18,
+    "y": 145
+   },
+   {
+    "amount": 1,
+    "name": "platemail legs of guarding",
+    "serial": "0x408739DF",
+    "x": 107,
+    "y": 134
+   },
+   {
+    "amount": 1,
+    "name": "a norse helm of guarding",
+    "serial": "0x40870E3C",
+    "x": 48,
+    "y": 130
+   },
+   {
+    "amount": 1,
+    "name": "a substantial close helmet of guarding",
+    "serial": "0x40888D63",
+    "x": 34,
+    "y": 125
+   },
+   {
+    "amount": 1,
+    "name": "a chainmail coif of defense",
+    "serial": "0x4088BDA0",
+    "x": 23,
+    "y": 127
+   },
+   {
+    "amount": 1,
+    "name": "a fortified, eminently accurate two handed axe",
+    "serial": "0x408D75BD",
+    "x": 40,
+    "y": 140
+   },
+   {
+    "amount": 1,
+    "name": "an accurate broadsword of might",
+    "serial": "0x408DCDF8",
+    "x": 20,
+    "y": 115
+   },
+   {
+    "amount": 1,
+    "name": "a massive, accurate war hammer of ruin",
+    "serial": "0x408D1655",
+    "x": 18,
+    "y": 144
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x40941CAC",
+    "x": 51,
+    "y": 138
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x4093FC53",
+    "x": 95,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x40944B43",
+    "x": 36,
+    "y": 122
+   },
+   {
+    "amount": 1,
+    "name": "a war mace",
+    "serial": "0x409053EF",
+    "x": 52,
+    "y": 147
+   },
+   {
+    "amount": 1,
+    "name": "a war mace",
+    "serial": "0x4093CBE6",
+    "x": 18,
+    "y": 142
+   },
+   {
+    "amount": 1,
+    "name": "a war mace",
+    "serial": "0x4090D1BE",
+    "x": 86,
+    "y": 132
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x4014F669",
+    "x": 118,
+    "y": 116
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x409343A7",
+    "x": 18,
+    "y": 146
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x409383CC",
+    "x": 18,
+    "y": 146
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x4092B23F",
+    "x": 50,
+    "y": 135
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x4092C252",
+    "x": 38,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x4093597F",
+    "x": 85,
+    "y": 115
+   },
+   {
+    "amount": 1,
+    "name": "a durable, accurate katana of might",
+    "serial": "0x408EFC42",
+    "x": 34,
+    "y": 131
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x409313D6",
+    "x": 18,
+    "y": 110
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x4092F7A6",
+    "x": 86,
+    "y": 109
+   },
+   {
+    "amount": 1,
+    "name": "a durable mace of ruin",
+    "serial": "0x4093D799",
+    "x": 71,
+    "y": 140
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword",
+    "serial": "0x409292C3",
+    "x": 28,
+    "y": 108
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x40812FB3",
+    "x": 26,
+    "y": 141
+   },
+   {
+    "amount": 1,
+    "name": "a supremely accurate longsword",
+    "serial": "0x4094F978",
+    "x": 80,
+    "y": 132
+   },
+   {
+    "amount": 1,
+    "name": "a durable norse helm of defense",
+    "serial": "0x4093DC09",
+    "x": 80,
+    "y": 140
+   },
+   {
+    "amount": 1,
+    "name": "a female plate of defense",
+    "serial": "0x40932152",
+    "x": 104,
+    "y": 118
+   },
+   {
+    "amount": 1,
+    "name": "a massive double axe of might",
+    "serial": "0x40768A63",
+    "x": 26,
+    "y": 127
+   },
+   {
+    "amount": 1,
+    "name": "a silver war fork of feeblemindedness (27 charges)",
+    "serial": "0x4085BDAE",
+    "x": 25,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "an eminently accurate kryss",
+    "serial": "0x4087895E",
+    "x": 18,
+    "y": 116
+   },
+   {
+    "amount": 1,
+    "name": "chainmail leggings of guarding",
+    "serial": "0x40858F86",
+    "x": 78,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a norse helm of defense",
+    "serial": "0x408696CA",
+    "x": 85,
+    "y": 107
+   },
+   {
+    "amount": 1,
+    "name": "a tear kite shield of guarding",
+    "serial": "0x408D5CF7",
+    "x": 88,
+    "y": 128
+   },
+   {
+    "amount": 1,
+    "name": "a substantial bardiche of weakness and ruin (31 charges)",
+    "serial": "0x408DD6E4",
+    "x": 80,
+    "y": 113
+   },
+   {
+    "amount": 1,
+    "name": "a broadsword of might",
+    "serial": "0x408C8D04",
+    "x": 45,
+    "y": 123
+   },
+   {
+    "amount": 1,
+    "name": "kryss",
+    "serial": "0x40253986",
+    "x": 59,
+    "y": 109
+   },
+   {
+    "amount": 1,
+    "name": "kryss",
+    "serial": "0x409C0BBB",
+    "x": 47,
+    "y": 141
+   },
+   {
+    "amount": 1,
+    "name": "an indestructible metal kite shield",
+    "serial": "0x408F482B",
+    "x": 100,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a kryss of ruin",
+    "serial": "0x409096B9",
+    "x": 109,
+    "y": 117
+   },
+   {
+    "amount": 1,
+    "name": "a war hammer",
+    "serial": "0x4096484C",
+    "x": 81,
+    "y": 110
+   },
+   {
+    "amount": 1,
+    "name": "a surpassingly accurate war fork of might",
+    "serial": "0x409224B3",
+    "x": 114,
+    "y": 133
+   },
+   {
+    "amount": 1,
+    "name": "a short spear of clumsiness (38 charges)",
+    "serial": "0x40933D4B",
+    "x": 100,
+    "y": 114
+   },
+   {
+    "amount": 1,
+    "name": "an accurate kryss of ruin",
+    "serial": "0x408F9172",
+    "x": 79,
+    "y": 108
+   },
+   {
+    "amount": 1,
+    "name": "a halberd of ruin",
+    "serial": "0x40905BC7",
+    "x": 30,
+    "y": 123
+   },
+   {
+    "amount": 1,
+    "name": "a durable metal shield of defense",
+    "serial": "0x40906F9C",
+    "x": 87,
+    "y": 122
+   },
+   {
+    "amount": 1,
+    "name": "chainmail leggings of defense",
+    "serial": "0x409058A6",
+    "x": 109,
+    "y": 124
+   },
+   {
+    "amount": 1,
+    "name": "an accurate longsword of might",
+    "serial": "0x40955A27",
+    "x": 77,
+    "y": 115
+   },
+   {
+    "amount": 1,
+    "name": "a durable metal shield of guarding",
+    "serial": "0x40957070",
+    "x": 47,
+    "y": 144
+   },
+   {
+    "amount": 1,
+    "name": "a surpassingly accurate war hammer",
+    "serial": "0x405F8948",
+    "x": 18,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "a metal kite shield of defense",
+    "serial": "0x405F2FA5",
+    "x": 18,
+    "y": 105
+   }
+  ],
+  "recorded": "2026-12-26 17:42"
  },
  "0x406753EE": {
   "bags": [],
@@ -372,7 +892,7 @@
   "items": 0,
   "label": "castle: free (east 2335, floor)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B3D52": {
   "bags": [
@@ -471,14 +991,14 @@
   "items": 14,
   "label": "castle: scrolls, circles 1-4 (east 2336, top)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B4455": {
   "bags": [],
   "items": 0,
   "label": "castle: poison potions 3 (east 2342, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406B4D0D": {
   "bags": [
@@ -512,14 +1032,14 @@
   "items": 4,
   "label": "castle: best weapons (east 2334, top)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B5A69": {
   "bags": [],
   "items": 0,
   "label": "castle: best armour (east 2334, 2nd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B630F": {
   "bags": [],
@@ -772,7 +1292,7 @@
     "y": 115
    }
   ],
-  "recorded": "2026-11-21 22:26"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406B68FC": {
   "bags": [],
@@ -1235,14 +1755,14 @@
     "y": 145
    }
   ],
-  "recorded": "2026-11-20 18:52"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406B6F43": {
   "bags": [],
   "items": 0,
-  "label": "castle: free (east 2337, top) [secure]",
+  "label": "castle: free (east 2337, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406B75B0": {
   "bags": [],
@@ -1558,42 +2078,42 @@
     "y": 141
    }
   ],
-  "recorded": "2026-11-20 18:52"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406B84A2": {
   "bags": [],
   "items": 0,
   "label": "castle: deeds 3 (east 2335, 3rd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B8B00": {
   "bags": [],
   "items": 0,
   "label": "castle: studded (east 2333, top)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B9124": {
   "bags": [],
   "items": 0,
   "label": "castle: shields (east 2333, 2nd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406B996B": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2338, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BA1AC": {
   "bags": [],
   "items": 0,
   "label": "castle: GM armour sets (east 2333, 3rd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406BB2E2": {
   "bags": [
@@ -1682,14 +2202,14 @@
   "items": 12,
   "label": "castle: scrolls, circles 5-8 (east 2336, 2nd)",
   "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406BC073": {
   "bags": [],
   "items": 0,
   "label": "castle: refresh potions 2 (east 2340, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BC7BC": {
   "bags": [],
@@ -2040,21 +2560,232 @@
     "y": 115
    }
   ],
-  "recorded": "2026-11-21 22:26"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BCE69": {
   "bags": [],
   "items": 0,
   "label": "castle: explosion potions 1 (east 2342, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BD592": {
   "bags": [],
-  "items": 0,
+  "items": 30,
   "label": "castle: strength potions 1 (east 2341, top)",
-  "loose": [],
-  "recorded": "2026-12-06 17:42"
+  "loose": [
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408FAC68",
+    "x": 74,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408FDFA5",
+    "x": 82,
+    "y": 106
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4081950B",
+    "x": 68,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x40735E21",
+    "x": 50,
+    "y": 117
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x407F859D",
+    "x": 105,
+    "y": 118
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4093A9A9",
+    "x": 18,
+    "y": 107
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408A248D",
+    "x": 40,
+    "y": 111
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408743D4",
+    "x": 76,
+    "y": 138
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x40857D47",
+    "x": 115,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408F026F",
+    "x": 118,
+    "y": 114
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4094BAA8",
+    "x": 21,
+    "y": 127
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x403E9F5C",
+    "x": 68,
+    "y": 136
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4083E01A",
+    "x": 77,
+    "y": 105
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x407FF2A1",
+    "x": 57,
+    "y": 137
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x40952C28",
+    "x": 35,
+    "y": 126
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x40891642",
+    "x": 118,
+    "y": 136
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408ADBC9",
+    "x": 77,
+    "y": 108
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408BE36C",
+    "x": 31,
+    "y": 110
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408F7E34",
+    "x": 18,
+    "y": 127
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4090FAA6",
+    "x": 70,
+    "y": 138
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x409179B7",
+    "x": 18,
+    "y": 116
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408D1339",
+    "x": 108,
+    "y": 112
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x408ECBBA",
+    "x": 118,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4070A635",
+    "x": 74,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x407FF72D",
+    "x": 31,
+    "y": 119
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x40822F8F",
+    "x": 79,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4093EC46",
+    "x": 118,
+    "y": 143
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4094B415",
+    "x": 29,
+    "y": 123
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4088B319",
+    "x": 18,
+    "y": 111
+   },
+   {
+    "amount": 1,
+    "name": "White Potion",
+    "serial": "0x4074FEBE",
+    "x": 60,
+    "y": 105
+   }
+  ],
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BDBD7": {
   "bags": [
@@ -2088,7 +2819,7 @@
   "items": 4,
   "label": "castle: plain gear (east 2333, floor)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406BE5CF": {
   "bags": [],
@@ -2096,77 +2827,77 @@
   "label": "castle: reagents (east 2336, 3rd)",
   "loose": [
    {
-    "amount": 527,
-    "name": "Spider's Silk",
-    "serial": "0x406FF9B6",
-    "x": 72,
-    "y": 133
-   },
-   {
-    "amount": 378,
-    "name": "17 Mandrake Root",
-    "serial": "0x40938941",
-    "x": 18,
-    "y": 133
-   },
-   {
-    "amount": 351,
-    "name": "Blood Moss",
-    "serial": "0x4084DAC4",
-    "x": 52,
-    "y": 107
-   },
-   {
-    "amount": 1123,
+    "amount": 1165,
     "name": "Ginseng",
     "serial": "0x408CBF91",
     "x": 97,
     "y": 107
    },
    {
-    "amount": 327,
-    "name": "Black Pearls",
-    "serial": "0x407A3574",
-    "x": 18,
-    "y": 107
-   },
-   {
-    "amount": 279,
+    "amount": 303,
     "name": "Garlic",
     "serial": "0x40959692",
     "x": 79,
     "y": 107
    },
    {
-    "amount": 524,
+    "amount": 399,
+    "name": "17 Mandrake Root",
+    "serial": "0x40938941",
+    "x": 18,
+    "y": 133
+   },
+   {
+    "amount": 393,
+    "name": "Blood Moss",
+    "serial": "0x4084DAC4",
+    "x": 52,
+    "y": 107
+   },
+   {
+    "amount": 177,
+    "name": "Nightshade",
+    "serial": "0x406965C0",
+    "x": 50,
+    "y": 133
+   },
+   {
+    "amount": 51,
     "name": "Sulfurous Ash",
-    "serial": "0x406FF9C6",
+    "serial": "0x4069BCAA",
     "x": 95,
     "y": 133
    },
    {
-    "amount": 1653,
-    "name": "Nightshade",
-    "serial": "0x4082CE9B",
-    "x": 50,
+    "amount": 57,
+    "name": "Spider's Silk",
+    "serial": "0x4069C322",
+    "x": 72,
     "y": 133
+   },
+   {
+    "amount": 266,
+    "name": "Black Pearls",
+    "serial": "0x408A1279",
+    "x": 18,
+    "y": 107
    }
   ],
-  "recorded": "2026-11-27 01:27"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BEF1A": {
   "bags": [],
   "items": 0,
   "label": "castle: explosion potions 2 (east 2342, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406BF924": {
   "bags": [],
   "items": 0,
   "label": "castle: heal potions 2 (east 2339, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C01AD": {
   "bags": [
@@ -2226,28 +2957,28 @@
   "items": 8,
   "label": "castle: chain & ring + coifs (east 2332, 3rd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406C08EB": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2338, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C0FB3": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2336, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C1A08": {
   "bags": [],
   "items": 0,
   "label": "castle: agility potions 2 (east 2340, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C2406": {
   "bags": [
@@ -2311,14 +3042,14 @@
     "y": 105
    }
   ],
-  "recorded": "2026-11-20 18:52"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C2CF8": {
   "bags": [],
   "items": 0,
   "label": "castle: deeds 1 (east 2335, top)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406C374C": {
   "bags": [
@@ -2339,18 +3070,18 @@
   "items": 2,
   "label": "castle: helms (east 2332, 2nd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406C3CEA": {
   "bags": [],
   "items": 0,
   "label": "castle: deeds 2 (east 2335, 2nd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406C4DA6": {
   "bags": [],
-  "items": 45,
+  "items": 43,
   "label": "castle: cure potions 1 (east 2339, 3rd)",
   "loose": [
    {
@@ -2387,13 +3118,6 @@
     "serial": "0x408129C5",
     "x": 60,
     "y": 124
-   },
-   {
-    "amount": 1,
-    "name": "an unknown orange potion",
-    "serial": "0x408EEA57",
-    "x": 45,
-    "y": 136
    },
    {
     "amount": 1,
@@ -2643,13 +3367,6 @@
    {
     "amount": 1,
     "name": "Orange Potion",
-    "serial": "0x40942F62",
-    "x": 31,
-    "y": 117
-   },
-   {
-    "amount": 1,
-    "name": "Orange Potion",
     "serial": "0x40947E1F",
     "x": 37,
     "y": 110
@@ -2669,7 +3386,7 @@
     "y": 115
    }
   ],
-  "recorded": "2026-11-21 22:26"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C57AE": {
   "bags": [
@@ -2698,20 +3415,20 @@
     "y": 132
    }
   ],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406C5FE8": {
   "bags": [],
   "items": 0,
   "label": "castle: leather + caps (east 2332, floor)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406C6A1A": {
   "bags": [
    {
     "kind": "ID wands & staves (spares)",
-    "known": 6,
+    "known": 0,
     "marker": null,
     "serial": "0x4049D6B8",
     "x": 18,
@@ -2813,7 +3530,7 @@
     "y": 139
    }
   ],
-  "recorded": "2026-12-07 11:33"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C71AF": {
   "bags": [
@@ -2834,14 +3551,14 @@
   "items": 2,
   "label": "castle: jewellery (east 2331, 3rd)",
   "loose": [],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406C7AEA": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2334, floor)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406C80EE": {
   "bags": [
@@ -2905,14 +3622,14 @@
     "y": 105
    }
   ],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406C8AC2": {
   "bags": [],
   "items": 0,
   "label": "castle: cure potions 2 (east 2339, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406C9241": {
   "bags": [
@@ -2928,7 +3645,7 @@
   "items": 1,
   "label": "castle: healing wands (east 2331, 2nd)",
   "loose": [],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406C9B38": {
   "bags": [
@@ -2970,14 +3687,14 @@
   "items": 5,
   "label": "castle: magic clothing (east 2331, floor)",
   "loose": [],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406CA3C4": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2338, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406CA946": {
   "bags": [],
@@ -3026,14 +3743,14 @@
   "items": 2,
   "label": "castle: fencing (east 2330, 2nd)",
   "loose": [],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406CBEE6": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2338, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406CD208": {
   "bags": [
@@ -3067,7 +3784,7 @@
   "items": 4,
   "label": "castle: archery (east 2330, 3rd)",
   "loose": [],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406CEC4A": {
   "bags": [
@@ -3083,14 +3800,14 @@
   "items": 1,
   "label": "castle: treasure maps (east 2334, 3rd)",
   "loose": [],
-  "recorded": "2026-12-26 17:28"
+  "recorded": "2026-12-26 17:40"
  },
  "0x406CF6F8": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2330, floor)",
   "loose": [],
-  "recorded": "2026-12-26 17:27"
+  "recorded": "2026-12-26 17:39"
  },
  "0x406CFDBC": {
   "bags": [
@@ -3118,7 +3835,7 @@
   "items": 0,
   "label": "castle: poison potions 2 (east 2341, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406D22C9": {
   "bags": [
@@ -3175,14 +3892,14 @@
     "y": 105
    }
   ],
-  "recorded": "2026-12-07 11:33"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406D3AC9": {
   "bags": [],
   "items": 0,
   "label": "castle: strength potions 2 (east 2341, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406D42BB": {
   "bags": [
@@ -3236,155 +3953,114 @@
   "items": 0,
   "label": "castle: free (east 2342, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406DD7D0": {
   "bags": [],
   "items": 0,
   "label": "castle: gold (my vault 941, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:45"
  },
  "0x406DF442": {
   "bags": [],
-  "items": 12,
-  "label": "castle: yours: reagents and supplies (my vault 942, 3rd)",
-  "loose": [
-   {
-    "amount": 1,
-    "name": "Gate Travel Scroll",
-    "serial": "0x4075E393",
-    "x": 118,
-    "y": 111
-   },
-   {
-    "amount": 227,
-    "name": "227 clean bandage",
-    "serial": "0x4090ADE0",
-    "x": 27,
-    "y": 135
-   },
-   {
-    "amount": 5,
-    "name": "lockpicks",
-    "serial": "0x4088BD44",
-    "x": 46,
-    "y": 150
-   },
-   {
-    "amount": 173,
-    "name": "173 Sulfurous Ash",
-    "serial": "0x409220AD",
-    "x": 94,
-    "y": 143
-   },
-   {
-    "amount": 11,
-    "name": "Recall",
-    "serial": "0x4094D3FD",
-    "x": 18,
-    "y": 146
-   },
-   {
-    "amount": 22,
-    "name": "Garlic",
-    "serial": "0x4084DC09",
-    "x": 41,
-    "y": 118
-   },
-   {
-    "amount": 234,
-    "name": "Spider's Silk",
-    "serial": "0x4084DC64",
-    "x": 110,
-    "y": 121
-   },
-   {
-    "amount": 264,
-    "name": "64 Ginseng",
-    "serial": "0x4084DC72",
-    "x": 84,
-    "y": 119
-   },
-   {
-    "amount": 129,
-    "name": "129 Nightshade",
-    "serial": "0x40877AED",
-    "x": 18,
-    "y": 105
-   },
-   {
-    "amount": 214,
-    "name": "Mandrake Roots",
-    "serial": "0x40901E7A",
-    "x": 62,
-    "y": 121
-   },
-   {
-    "amount": 239,
-    "name": "Blood Moss",
-    "serial": "0x40901ED8",
-    "x": 65,
-    "y": 148
-   },
-   {
-    "amount": 160,
-    "name": "Black Pearls",
-    "serial": "0x40901F45",
-    "x": 118,
-    "y": 155
-   }
-  ],
-  "recorded": "2026-11-20 19:03"
+  "items": 0,
+  "label": "castle: free (my vault 942, 3rd)",
+  "loose": [],
+  "recorded": "2026-12-26 17:45"
  },
  "0x406E2570": {
   "bags": [],
   "items": 0,
   "label": "castle: house deeds (my vault 939, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 19:02"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E2D98": {
   "bags": [],
   "items": 0,
   "label": "castle: gold (my vault 941, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:45"
  },
  "0x406E34E8": {
   "bags": [],
-  "items": 0,
+  "items": 1,
   "label": "castle: gold (my vault 941, top)",
-  "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "loose": [
+   {
+    "amount": 15000,
+    "name": "22418 gold coin",
+    "serial": "0x407D12CC",
+    "x": 58,
+    "y": 122
+   }
+  ],
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E3BFC": {
   "bags": [],
   "items": 0,
   "label": "castle: reagents (my vault 940, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E4F2F": {
   "bags": [],
   "items": 0,
   "label": "castle: valuables overflow (my vault 939, top)",
   "loose": [],
-  "recorded": "2026-11-20 19:02"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E5DAB": {
   "bags": [],
   "items": 0,
   "label": "castle: reagents (my vault 940, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E6A20": {
   "bags": [],
-  "items": 0,
+  "items": 5,
   "label": "castle: intake (east) (intake 938,2349, floor)",
-  "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "loose": [
+   {
+    "amount": 1822,
+    "name": "1822 lockpick",
+    "serial": "0x405965B2",
+    "x": 18,
+    "y": 138
+   },
+   {
+    "amount": 1,
+    "name": "Yellow Potion",
+    "serial": "0x40767CA0",
+    "x": 33,
+    "y": 126
+   },
+   {
+    "amount": 1,
+    "name": "empty bottle",
+    "serial": "0x40606600",
+    "x": 55,
+    "y": 126
+   },
+   {
+    "amount": 1,
+    "name": "Green Potion",
+    "serial": "0x40716B7D",
+    "x": 63,
+    "y": 123
+   },
+   {
+    "amount": 1,
+    "name": "robe",
+    "serial": "0x406ADAFA",
+    "x": 106,
+    "y": 122
+   }
+  ],
+  "recorded": "2026-12-26 17:42"
  },
  "0x406E70A6": {
   "bags": [],
@@ -3398,85 +4074,45 @@
   "items": 0,
   "label": "castle: gems (my vault 939, floor)",
   "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E85EC": {
   "bags": [],
   "items": 0,
   "label": "castle: intake (east) (my vault 938, floor)",
   "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406E9CD6": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2343, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:43"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406EA395": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2343, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 18:43"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406EC384": {
   "bags": [],
   "items": 0,
   "label": "castle: scrolls (my vault 940, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406ECA50": {
   "bags": [],
   "items": 0,
   "label": "castle: valuables overflow (my vault 942, top)",
   "loose": [],
-  "recorded": "2026-11-20 19:02"
+  "recorded": "2026-12-26 17:45"
  },
  "0x406ED0AA": {
   "bags": [
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x4080250A",
-    "x": 118,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40802506",
-    "x": 115,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40802562",
-    "x": 115,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40800FAB",
-    "x": 110,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x4080100D",
-    "x": 103,
-    "y": 105
-   },
    {
     "kind": "?",
     "known": 0,
@@ -3953,48 +4589,8 @@
     "kind": "?",
     "known": 0,
     "marker": null,
-    "serial": "0x4098E051",
-    "x": 109,
-    "y": 114
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
     "serial": "0x407FE348",
     "x": 117,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x409397D1",
-    "x": 18,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x409167BC",
-    "x": 51,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x4091CFC8",
-    "x": 51,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x407FE330",
-    "x": 51,
     "y": 105
    },
    {
@@ -4092,196 +4688,278 @@
     "serial": "0x40800FA5",
     "x": 18,
     "y": 129
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x407FE30E",
+    "x": 79,
+    "y": 141
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E063",
+    "x": 118,
+    "y": 131
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E061",
+    "x": 118,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098CD25",
+    "x": 21,
+    "y": 126
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2DC",
+    "x": 114,
+    "y": 145
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E052",
+    "x": 77,
+    "y": 142
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2BE",
+    "x": 44,
+    "y": 105
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2CC",
+    "x": 78,
+    "y": 141
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x409167C0",
+    "x": 84,
+    "y": 127
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40836C0F",
+    "x": 118,
+    "y": 135
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x409167A3",
+    "x": 72,
+    "y": 105
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x409167C1",
+    "x": 18,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x400F8748",
+    "x": 18,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40836C22",
+    "x": 103,
+    "y": 105
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2E4",
+    "x": 18,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40832F7E",
+    "x": 68,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40836C02",
+    "x": 18,
+    "y": 139
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40832F86",
+    "x": 18,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2D9",
+    "x": 98,
+    "y": 118
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E04D",
+    "x": 114,
+    "y": 125
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E05F",
+    "x": 29,
+    "y": 114
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E055",
+    "x": 77,
+    "y": 128
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E04F",
+    "x": 18,
+    "y": 125
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098E049",
+    "x": 82,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2E1",
+    "x": 50,
+    "y": 146
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x4098F2DB",
+    "x": 118,
+    "y": 113
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x407D0B9F",
+    "x": 69,
+    "y": 105
+   },
+   {
+    "kind": "?",
+    "known": 0,
+    "marker": null,
+    "serial": "0x40802562",
+    "x": 35,
+    "y": 145
    }
   ],
-  "items": 82,
+  "items": 100,
   "label": "castle: spare backpacks (my vault 938, 3rd) [secure]",
   "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "recorded": "2026-12-26 17:42"
  },
  "0x406EDB9B": {
   "bags": [],
   "items": 0,
   "label": "castle: free (my vault 940, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406EE45B": {
-  "bags": [
-   {
-    "kind": "?",
-    "known": 14,
-    "marker": null,
-    "serial": "0x40832F92",
-    "x": 118,
-    "y": 146
-   },
-   {
-    "kind": "?",
-    "known": 3,
-    "marker": null,
-    "serial": "0x408874AF",
-    "x": 118,
-    "y": 123
-   },
-   {
-    "kind": "?",
-    "known": 2,
-    "marker": null,
-    "serial": "0x403CFDB3",
-    "x": 100,
-    "y": 145
-   },
-   {
-    "kind": "?",
-    "known": 3,
-    "marker": null,
-    "serial": "0x40604A8A",
-    "x": 84,
-    "y": 148
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x404E22DE",
-    "x": 62,
-    "y": 152
-   },
-   {
-    "kind": "?",
-    "known": 6,
-    "marker": null,
-    "serial": "0x40872291",
-    "x": 31,
-    "y": 146
-   },
-   {
-    "kind": "?",
-    "known": 1,
-    "marker": null,
-    "serial": "0x409167EA",
-    "x": 49,
-    "y": 146
-   },
-   {
-    "kind": "recall rune",
-    "known": 0,
-    "marker": {
-     "name": "a recall rune for Mining Start",
-     "serial": "0x408C9AD0",
-     "x": 31,
-     "y": 125
-    },
-    "serial": "0x4027921D",
-    "x": 18,
-    "y": 107
-   },
-   {
-    "kind": "?",
-    "known": 6,
-    "marker": null,
-    "serial": "0x40766101",
-    "x": 18,
-    "y": 148
-   }
-  ],
-  "items": 19,
-  "label": "castle: yours: runes and bags (my vault 942, 2nd)",
-  "loose": [
-   {
-    "amount": 1,
-    "name": "Mark Scroll",
-    "serial": "0x407FD204",
-    "x": 81,
-    "y": 106
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Air Elementals",
-    "serial": "0x406EDA87",
-    "x": 95,
-    "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Mining House",
-    "serial": "0x406EBB17",
-    "x": 106,
-    "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Mining House",
-    "serial": "0x406EBB35",
-    "x": 106,
-    "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Outpost",
-    "serial": "0x406EAA90",
-    "x": 117,
-    "y": 106
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Fire Dungeon Exit",
-    "serial": "0x406EDAC4",
-    "x": 45,
-    "y": 111
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Delucia",
-    "serial": "0x406EDACD",
-    "x": 57,
-    "y": 110
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Mining gate location",
-    "serial": "0x408C98E7",
-    "x": 42,
-    "y": 126
-   },
-   {
-    "amount": 1,
-    "name": "a recall rune for Mining Forge",
-    "serial": "0x408C9783",
-    "x": 54,
-    "y": 124
-   }
-  ],
-  "recorded": "2026-11-20 19:03"
+  "bags": [],
+  "items": 0,
+  "label": "castle: free (my vault 942, 2nd)",
+  "loose": [],
+  "recorded": "2026-12-26 17:45"
  },
  "0x406EEA7B": {
   "bags": [],
   "items": 0,
   "label": "castle: free (my vault 939, 2nd)",
   "loose": [],
-  "recorded": "2026-11-20 19:02"
+  "recorded": "2026-12-26 17:44"
  },
  "0x406EF58B": {
   "bags": [],
   "items": 0,
   "label": "castle: gold (my vault 941, floor)",
   "loose": [],
-  "recorded": "2026-11-20 18:45"
+  "recorded": "2026-12-26 17:45"
  },
  "0x406F02E2": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2343, top)",
   "loose": [],
-  "recorded": "2026-11-20 18:42"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406F0BF5": {
   "bags": [],
   "items": 0,
   "label": "castle: free (east 2343, 3rd)",
   "loose": [],
-  "recorded": "2026-11-20 18:43"
+  "recorded": "2026-12-26 17:41"
  },
  "0x406F2466": {
   "bags": [],
@@ -4291,101 +4969,18 @@
   "recorded": "2026-11-20 18:45"
  },
  "0x406F29C0": {
-  "bags": [
-   {
-    "kind": "sewing kit",
-    "known": 20,
-    "marker": {
-     "name": "map",
-     "serial": "0x4083EC42",
-     "x": 110,
-     "y": 144
-    },
-    "serial": "0x4092B7DD",
-    "x": 97,
-    "y": 149
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x4063658C",
-    "x": 18,
-    "y": 142
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40163DB4",
-    "x": 37,
-    "y": 121
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x4016337A",
-    "x": 18,
-    "y": 123
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x40761A3B",
-    "x": 18,
-    "y": 105
-   },
-   {
-    "kind": "?",
-    "known": 0,
-    "marker": null,
-    "serial": "0x407B4809",
-    "x": 36,
-    "y": 105
-   }
-  ],
-  "items": 11,
-  "label": "castle: yours: runebooks and maps (my vault 942, floor)",
-  "loose": [
-   {
-    "amount": 1,
-    "name": "map",
-    "serial": "0x4083EC33",
-    "x": 118,
-    "y": 130
-   },
-   {
-    "amount": 1,
-    "name": "spyglass",
-    "serial": "0x407687AE",
-    "x": 87,
-    "y": 147
-   },
-   {
-    "amount": 1,
-    "name": "dyeing tub",
-    "serial": "0x40895A32",
-    "x": 112,
-    "y": 105
-   },
-   {
-    "amount": 1,
-    "name": "dyes",
-    "serial": "0x40895A39",
-    "x": 115,
-    "y": 105
-   }
-  ],
-  "recorded": "2026-11-20 19:03"
+  "bags": [],
+  "items": 0,
+  "label": "castle: free (my vault 942, floor)",
+  "loose": [],
+  "recorded": "2026-12-26 17:45"
  },
  "0x406F31E5": {
   "bags": [],
   "items": 0,
   "label": "castle: intake (east) (intake 938,2350, floor)",
   "loose": [],
-  "recorded": "2026-12-06 18:23"
+  "recorded": "2026-12-26 17:42"
  },
  "0x4080C375": {
   "bags": [
